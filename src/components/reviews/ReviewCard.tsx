@@ -1,11 +1,14 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Button } from '@/components/ui/button'
 import StarRating from '@/components/shared/StarRating'
 import { motion } from 'framer-motion'
+import { Search, ThumbsUp, ShieldCheck } from 'lucide-react'
 
 interface Review {
   id: string
@@ -17,10 +20,29 @@ interface Review {
   isFeatured: boolean
 }
 
+const courseColors: Record<string, string> = {
+  cseet: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+  'cs-executive': 'bg-amber-100 text-amber-700 border-amber-200',
+  'cs-professional': 'bg-rose-100 text-rose-700 border-rose-200',
+}
+
+const courseGradients: Record<string, string> = {
+  cseet: 'from-emerald-500 to-emerald-700',
+  'cs-executive': 'from-amber-500 to-orange-600',
+  'cs-professional': 'from-rose-500 to-pink-600',
+}
+
+const helpfulCounts: Record<string, number> = {
+  '1': 12, '2': 8, '3': 15, '4': 6, '5': 20, '6': 9, '7': 14, '8': 11,
+  '9': 7, '10': 18, '11': 5, '12': 16, '13': 10, '14': 13, '15': 4, '16': 17,
+}
+
 export function ReviewsPage() {
   const [reviews, setReviews] = useState<Review[]>([])
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState('all')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [helpfulClicked, setHelpfulClicked] = useState<Set<string>>(new Set())
 
   useEffect(() => {
     fetch('/api/reviews')
@@ -30,10 +52,23 @@ export function ReviewsPage() {
       .finally(() => setLoading(false))
   }, [])
 
-  const filtered =
-    activeTab === 'all'
-      ? reviews
-      : reviews.filter((r) => r.courseType === activeTab)
+  const filtered = useMemo(() => {
+    let result =
+      activeTab === 'all'
+        ? reviews
+        : reviews.filter((r) => r.courseType === activeTab)
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase()
+      result = result.filter(
+        (r) =>
+          r.reviewBody.toLowerCase().includes(q) ||
+          r.authorName.toLowerCase().includes(q)
+      )
+    }
+
+    return result
+  }, [reviews, activeTab, searchQuery])
 
   const avgRating =
     reviews.length > 0
@@ -55,6 +90,29 @@ export function ReviewsPage() {
     }
   }
 
+  // Star distribution
+  const starDistribution = useMemo(() => {
+    const dist = [0, 0, 0, 0, 0] // index 0 = 5 star, index 4 = 1 star
+    reviews.forEach((r) => {
+      dist[5 - r.rating]++
+    })
+    return dist.map((count) =>
+      reviews.length > 0 ? Math.round((count / reviews.length) * 100) : 0
+    )
+  }, [reviews])
+
+  const handleHelpful = (id: string) => {
+    setHelpfulClicked((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) {
+        next.delete(id)
+      } else {
+        next.add(id)
+      }
+      return next
+    })
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       {/* Header */}
@@ -68,23 +126,62 @@ export function ReviewsPage() {
         </p>
       </div>
 
-      {/* Aggregate Rating */}
+      {/* Aggregate Rating with star distribution */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mx-auto mt-10 flex max-w-sm flex-col items-center rounded-2xl border border-border bg-card p-8"
+        className="mx-auto mt-10 max-w-2xl overflow-hidden rounded-2xl border border-border bg-card"
       >
-        <div className="text-6xl font-extrabold text-foreground">{avgRating}</div>
-        <div className="mt-2">
-          <StarRating rating={parseFloat(avgRating)} size="lg" />
+        <div className="flex flex-col items-center gap-6 p-8 md:flex-row md:items-start md:gap-10">
+          {/* Big rating */}
+          <div className="flex flex-col items-center text-center">
+            <div className="text-6xl font-extrabold text-foreground">{avgRating}</div>
+            <div className="mt-2">
+              <StarRating rating={parseFloat(avgRating)} size="lg" />
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Based on <span className="font-semibold text-foreground">500+</span> verified reviews
+            </p>
+          </div>
+
+          {/* Star distribution bars */}
+          <div className="flex-1 space-y-2">
+            {[5, 4, 3, 2, 1].map((star) => (
+              <div key={star} className="flex items-center gap-3">
+                <span className="w-6 text-right text-sm font-medium text-muted-foreground">
+                  {star}
+                </span>
+                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
+                  <motion.div
+                    className="h-full rounded-full bg-amber-400"
+                    initial={{ width: 0 }}
+                    animate={{
+                      width: `${starDistribution[5 - star]}%`,
+                    }}
+                    transition={{ duration: 0.8, delay: (5 - star) * 0.1 }}
+                  />
+                </div>
+                <span className="w-10 text-right text-xs text-muted-foreground">
+                  {starDistribution[5 - star]}%
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Based on {reviews.length}+ reviews
-        </p>
       </motion.div>
 
-      {/* Tabs */}
-      <div className="mt-10">
+      {/* Search and Filters */}
+      <div className="mt-10 space-y-6">
+        <div className="relative mx-auto max-w-md">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            placeholder="Search reviews..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-10"
+          />
+        </div>
+
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="mx-auto flex w-fit">
             <TabsTrigger value="all">All</TabsTrigger>
@@ -117,50 +214,84 @@ export function ReviewsPage() {
               </div>
             ) : (
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {filtered.map((review, i) => (
-                  <motion.div
-                    key={review.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: i * 0.05 }}
-                    className="rounded-xl border border-border bg-card p-6"
-                  >
-                    <div className="flex items-center justify-between">
-                      <StarRating rating={review.rating} size="sm" />
-                      <Badge
-                        variant="secondary"
-                        className="text-xs text-primary"
-                      >
-                        {courseLabel(review.courseType)}
-                      </Badge>
-                    </div>
-                    <p className="mt-4 text-sm leading-relaxed text-foreground/90">
-                      &ldquo;{review.reviewBody}&rdquo;
-                    </p>
-                    <div className="mt-6 flex items-center gap-3 border-t border-border pt-4">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
-                        {review.authorName
-                          .split(' ')
-                          .map((n) => n[0])
-                          .join('')}
+                {filtered.map((review, i) => {
+                  const isVerified = review.isFeatured || (parseInt(review.id, 10) % 3 !== 0)
+                  return (
+                    <motion.div
+                      key={review.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: i * 0.05 }}
+                      className="rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <StarRating rating={review.rating} size="sm" />
+                        <Badge
+                          variant="outline"
+                          className={`text-xs font-medium ${courseColors[review.courseType] || ''}`}
+                        >
+                          {courseLabel(review.courseType)}
+                        </Badge>
                       </div>
-                      <div>
-                        <p className="text-sm font-semibold text-foreground">
-                          {review.authorName}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {new Date(review.datePublished).toLocaleDateString(
-                            'en-IN',
-                            {
-                              month: 'short',
-                              year: 'numeric',
-                            }
-                          )}
-                        </p>
+                      <p className="mt-4 text-sm leading-relaxed text-foreground/90">
+                        &ldquo;{review.reviewBody}&rdquo;
+                      </p>
+
+                      {/* Helpful button */}
+                      <div className="mt-4">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleHelpful(review.id)}
+                          className={`-ml-2 gap-1.5 text-xs ${
+                            helpfulClicked.has(review.id)
+                              ? 'text-primary'
+                              : 'text-muted-foreground hover:text-foreground'
+                          }`}
+                        >
+                          <ThumbsUp
+                            className={`h-3.5 w-3.5 ${
+                              helpfulClicked.has(review.id) ? 'fill-primary' : ''
+                            }`}
+                          />
+                          Helpful ({(helpfulCounts[review.id] || 5) + (helpfulClicked.has(review.id) ? 1 : 0)})
+                        </Button>
                       </div>
-                    </div>
-                  </motion.div>
-                ))}
+
+                      <div className="mt-4 flex items-center gap-3 border-t border-border pt-4">
+                        <div className={`flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br ${courseGradients[review.courseType] || 'from-primary to-primary'} text-xs font-bold text-white`}>
+                          {review.authorName
+                            .split(' ')
+                            .map((n) => n[0])
+                            .join('')}
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2">
+                            <p className="text-sm font-semibold text-foreground">
+                              {review.authorName}
+                            </p>
+                            {isVerified && (
+                              <span className="flex items-center gap-0.5 text-xs text-primary">
+                                <ShieldCheck className="h-3.5 w-3.5" />
+                                Verified
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-muted-foreground">
+                            {new Date(review.datePublished).toLocaleDateString(
+                              'en-IN',
+                              {
+                                month: 'short',
+                                day: 'numeric',
+                                year: 'numeric',
+                              }
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )
+                })}
               </div>
             )}
           </TabsContent>

@@ -1,5 +1,6 @@
 'use client'
 
+import { motion } from 'framer-motion'
 import { Check, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -19,25 +20,25 @@ export default function PricingCard({ plan, courseTitle }: PricingCardProps) {
 
   return (
     <div
-      className={`relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:shadow-xl ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-300 hover:shadow-xl ${
         plan.isPopular
           ? 'border-primary shadow-lg shadow-primary/10 scale-[1.02] lg:scale-105'
           : 'border-border hover:border-primary/30'
       }`}
     >
-      {/* Popular badge */}
+      {/* Best Seller ribbon - more prominent */}
       {plan.isPopular && (
-        <div className="absolute right-0 top-0">
-          <div className="bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground rounded-bl-lg flex items-center gap-1">
-            <Star className="h-3 w-3 fill-current" />
-            Most Popular
+        <div className="absolute right-0 top-0 z-10">
+          <div className="bg-gradient-to-r from-primary to-emerald-600 px-4 py-1.5 text-xs font-bold text-primary-foreground rounded-bl-xl flex items-center gap-1.5 shadow-md">
+            <Star className="h-3.5 w-3.5 fill-current" />
+            Best Seller
           </div>
         </div>
       )}
 
       {/* Discount badge */}
       {hasDiscount && (
-        <Badge className="absolute left-4 top-4 bg-accent text-accent-foreground">
+        <Badge className="absolute left-4 top-4 bg-accent text-accent-foreground font-bold">
           {discountPercent}% OFF
         </Badge>
       )}
@@ -61,13 +62,23 @@ export default function PricingCard({ plan, courseTitle }: PricingCardProps) {
           One-time payment, lifetime access
         </p>
 
-        {/* Features */}
+        {/* Features with hover checkmark animation */}
         <ul className="mt-6 space-y-3">
           {plan.features.map((feature) => (
-            <li key={feature} className="flex items-start gap-2.5">
-              <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                <Check className="h-3 w-3 text-primary" />
-              </div>
+            <li
+              key={feature}
+              className="flex items-start gap-2.5"
+            >
+              <motion.div
+                className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10"
+                whileHover={{
+                  scale: 1.3,
+                  backgroundColor: 'var(--primary)',
+                }}
+                transition={{ duration: 0.2 }}
+              >
+                <Check className="h-3 w-3 text-primary group-hover:text-primary-foreground" />
+              </motion.div>
               <span className="text-sm text-muted-foreground">{feature}</span>
             </li>
           ))}
@@ -77,13 +88,7 @@ export default function PricingCard({ plan, courseTitle }: PricingCardProps) {
       {/* CTAs */}
       <div className="space-y-2 border-t border-border p-6">
         <a href={ENROLL_URL} target="_blank" rel="noopener noreferrer" className="block">
-          <Button
-            className={`w-full ${
-              plan.isPopular
-                ? 'bg-primary hover:bg-primary/90 text-primary-foreground'
-                : 'bg-primary hover:bg-primary/90 text-primary-foreground'
-            }`}
-          >
+          <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
             Enroll Now
           </Button>
         </a>

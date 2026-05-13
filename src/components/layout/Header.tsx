@@ -2,10 +2,11 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { GraduationCap, Menu, X, Shield } from 'lucide-react'
+import { GraduationCap, Menu, X, Shield, Sun, Moon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
 import { useAppStore, type Page } from '@/lib/store'
+import { useTheme } from 'next-themes'
 
 const navLinks: { label: string; page: Page }[] = [
   { label: 'Home', page: 'home' },
@@ -20,6 +21,7 @@ const navLinks: { label: string; page: Page }[] = [
 export default function Header() {
   const { currentPage, navigate } = useAppStore()
   const [open, setOpen] = useState(false)
+  const { theme, setTheme } = useTheme()
 
   const handleNav = (page: Page) => {
     navigate(page)
@@ -68,6 +70,14 @@ export default function Header() {
 
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 lg:flex">
+          <button
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            className="relative rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            aria-label="Toggle dark mode"
+          >
+            <Sun className="h-4 w-4 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
+            <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
+          </button>
           <a
             href="https://missioncstestseries.com/cstestseriesschedule"
             target="_blank"

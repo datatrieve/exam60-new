@@ -14,14 +14,18 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import PageTransition from '@/components/shared/PageTransition'
 import StickyCTA from '@/components/shared/StickyCTA'
+import BackToTopButton from '@/components/shared/BackToTopButton'
 
 // Home sections
 import HeroSection from '@/components/home/HeroSection'
 import StatsBar from '@/components/home/StatsBar'
+import HowItWorksSection from '@/components/home/HowItWorksSection'
 import FeaturesGrid from '@/components/home/FeaturesGrid'
 import CoursesPreview from '@/components/home/CoursesPreview'
 import TestimonialsSection from '@/components/home/TestimonialsSection'
+import SuccessStoriesSection from '@/components/home/SuccessStoriesSection'
 import CTASection from '@/components/home/CTASection'
+import ComparePlansSection from '@/components/home/ComparePlansSection'
 import GuideSection from '@/components/home/GuideSection'
 
 // Course pages
@@ -65,10 +69,13 @@ function HomePage() {
     <>
       <HeroSection />
       <StatsBar />
+      <HowItWorksSection />
       <FeaturesGrid />
       <CoursesPreview />
       <TestimonialsSection />
+      <SuccessStoriesSection />
       <CTASection />
+      <ComparePlansSection />
       <GuideSection />
     </>
   )
@@ -135,6 +142,7 @@ export default function Home() {
       </main>
       <Footer />
       <StickyCTA />
+      <BackToTopButton />
     </div>
   )
 }

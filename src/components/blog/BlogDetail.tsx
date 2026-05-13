@@ -1,11 +1,24 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ArrowLeft, Calendar, User } from 'lucide-react'
+import { Separator } from '@/components/ui/separator'
+import {
+  ArrowLeft,
+  Calendar,
+  Clock,
+  User,
+  Home,
+  ChevronRight,
+  Twitter,
+  Linkedin,
+  Share2,
+  BookOpen,
+} from 'lucide-react'
 import { useAppStore } from '@/lib/store'
 
 interface Blog {
@@ -19,10 +32,48 @@ interface Blog {
   createdAt: string
 }
 
+interface HeadingItem {
+  id: string
+  text: string
+  level: number
+}
+
+function extractHeadings(html: string): HeadingItem[] {
+  const parser = new DOMParser()
+  const doc = parser.parseFromString(html, 'text/html')
+  const headings = doc.querySelectorAll('h2, h3')
+  const items: HeadingItem[] = []
+  headings.forEach((h) => {
+    const id = h.id || h.textContent?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `heading-${items.length}`
+    items.push({
+      id,
+      text: h.textContent || '',
+      level: h.tagName === 'H2' ? 2 : 3,
+    })
+  })
+  return items
+}
+
+function estimateReadTime(html: string): number {
+  const text = html.replace(/<[^>]*>/g, '')
+  const wordCount = text.split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.ceil(wordCount / 200))
+}
+
+function addHeadingIds(html: string): string {
+  let counter = 0
+  return html.replace(/<(h[23])([^>]*)>/gi, (_match, tag, attrs) => {
+    counter++
+    return `<${tag}${attrs} id="heading-${counter}">`
+  })
+}
+
 export function BlogDetail() {
   const { selectedBlogSlug, navigate } = useAppStore()
   const [blog, setBlog] = useState<Blog | null>(null)
+  const [allBlogs, setAllBlogs] = useState<Blog[]>([])
   const [loading, setLoading] = useState(true)
+  const [activeHeading, setActiveHeading] = useState('')
 
   useEffect(() => {
     if (!selectedBlogSlug) return
@@ -32,6 +83,73 @@ export function BlogDetail() {
       .catch(() => setBlog(null))
       .finally(() => setLoading(false))
   }, [selectedBlogSlug])
+
+  useEffect(() => {
+    fetch('/api/blogs')
+      .then((res) => res.json())
+      .then((data) => setAllBlogs(data.filter((b: Blog) => b.status === 'published')))
+      .catch(() => setAllBlogs([]))
+  }, [])
+
+  // Intersection observer for active heading tracking
+  useEffect(() => {
+    if (!blog) return
+    const html = addHeadingIds(blog.content)
+    const parser = new DOMParser()
+    const doc = parser.parseFromString(html, 'text/html')
+    const ids = Array.from(doc.querySelectorAll('h2, h3')).map((h) => `heading-${Array.from(doc.querySelectorAll('h2, h3')).indexOf(h) + 1}`)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveHeading(entry.target.id)
+          }
+        })
+      },
+      { rootMargin: '-80px 0px -60% 0px', threshold: 0 }
+    )
+
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [blog])
+
+  const headings = useMemo(() => {
+    if (!blog) return []
+    return extractHeadings(addHeadingIds(blog.content))
+  }, [blog])
+
+  const relatedArticles = useMemo(() => {
+    if (!blog || allBlogs.length === 0) return []
+    return allBlogs
+      .filter((b) => b.slug !== blog.slug)
+      .slice(0, 3)
+  }, [blog, allBlogs])
+
+  const readTime = useMemo(() => {
+    if (!blog) return 0
+    return estimateReadTime(blog.content)
+  }, [blog])
+
+  const processedContent = useMemo(() => {
+    if (!blog) return ''
+    return addHeadingIds(blog.content)
+  }, [blog])
+
+  const shareUrl = typeof window !== 'undefined' ? window.location.href : ''
+  const shareTitle = blog?.title || ''
+
+  const scrollToHeading = (id: string) => {
+    const el = document.getElementById(id)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      setActiveHeading(id)
+    }
+  }
 
   if (loading) {
     return (
@@ -69,58 +187,201 @@ export function BlogDetail() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
     >
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-        <Button
-          variant="ghost"
-          className="mb-6 gap-1 -ml-2"
-          onClick={() => navigate('blog')}
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Blog
-        </Button>
-
-        <div className="flex items-center gap-4 text-sm text-muted-foreground">
-          <span className="flex items-center gap-1">
-            <Calendar className="h-3.5 w-3.5" />
-            {new Date(blog.createdAt).toLocaleDateString('en-IN', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric',
-            })}
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        {/* Breadcrumbs */}
+        <nav className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground">
+          <button
+            onClick={() => navigate('home')}
+            className="flex items-center gap-1 transition-colors hover:text-foreground"
+          >
+            <Home className="h-3.5 w-3.5" />
+            Home
+          </button>
+          <ChevronRight className="h-3.5 w-3.5" />
+          <button
+            onClick={() => navigate('blog')}
+            className="transition-colors hover:text-foreground"
+          >
+            Blog
+          </button>
+          <ChevronRight className="h-3.5 w-3.5" />
+          <span className="max-w-[200px] truncate font-medium text-foreground">
+            {blog.title}
           </span>
-        </div>
+        </nav>
 
-        <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">
-          {blog.title}
-        </h1>
+        <div className="lg:grid lg:grid-cols-[1fr_280px] lg:gap-12">
+          {/* Main content */}
+          <div className="max-w-3xl">
+            {/* Back button */}
+            <Button
+              variant="ghost"
+              className="mb-6 gap-1 -ml-2"
+              onClick={() => navigate('blog')}
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to Blog
+            </Button>
 
-        {blog.meta_description && (
-          <p className="mt-3 text-lg text-muted-foreground">
-            {blog.meta_description}
-          </p>
-        )}
+            {/* Metadata row */}
+            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+              <span className="flex items-center gap-1.5">
+                <Calendar className="h-3.5 w-3.5" />
+                {new Date(blog.createdAt).toLocaleDateString('en-IN', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5" />
+                {readTime} min read
+              </span>
+              <span className="flex items-center gap-1.5">
+                <User className="h-3.5 w-3.5" />
+                Mission CS Team
+              </span>
+            </div>
 
-        {blog.featured_image && (
-          <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-xl">
-            <Image
-              src={blog.featured_image}
-              alt={blog.title}
-              fill
-              className="object-cover"
-              priority
+            <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">
+              {blog.title}
+            </h1>
+
+            {blog.meta_description && (
+              <p className="mt-3 text-lg text-muted-foreground">
+                {blog.meta_description}
+              </p>
+            )}
+
+            {blog.featured_image && (
+              <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-xl">
+                <Image
+                  src={blog.featured_image}
+                  alt={blog.title}
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            )}
+
+            {/* Blog content */}
+            <div
+              className="prose-custom mt-8 max-w-none scroll-mt-24"
+              dangerouslySetInnerHTML={{ __html: processedContent }}
+              style={{
+                lineHeight: '1.8',
+                color: 'var(--foreground)',
+              }}
             />
-          </div>
-        )}
 
-        {/* Blog content - supports HTML with embedded Base64 images */}
-        <div
-          className="prose-custom mt-8 max-w-none"
-          dangerouslySetInnerHTML={{ __html: blog.content }}
-          style={{
-            lineHeight: '1.8',
-            color: 'var(--foreground)',
-          }}
-        />
+            {/* Share buttons */}
+            <Separator className="my-10" />
+            <div className="flex items-center gap-3">
+              <Share2 className="h-5 w-5 text-muted-foreground" />
+              <span className="text-sm font-semibold text-foreground">Share this article</span>
+              <div className="ml-2 flex items-center gap-2">
+                <a
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareTitle)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  aria-label="Share on Twitter"
+                >
+                  <Twitter className="h-4 w-4" />
+                </a>
+                <a
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  aria-label="Share on LinkedIn"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </a>
+                <a
+                  href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${shareTitle} ${shareUrl}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-emerald-600 transition-colors hover:bg-emerald-50 hover:text-emerald-700"
+                  aria-label="Share on WhatsApp"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            {/* Related Articles */}
+            {relatedArticles.length > 0 && (
+              <>
+                <Separator className="my-10" />
+                <div>
+                  <h3 className="flex items-center gap-2 text-xl font-bold text-foreground">
+                    <BookOpen className="h-5 w-5 text-primary" />
+                    Related Articles
+                  </h3>
+                  <div className="mt-6 space-y-4">
+                    {relatedArticles.map((article) => (
+                      <button
+                        key={article.id}
+                        onClick={() => navigate('blog-detail', article.slug)}
+                        className="group block w-full rounded-xl border border-border bg-card p-4 text-left transition-all hover:border-primary/30 hover:shadow-md hover:shadow-primary/5"
+                      >
+                        <h4 className="font-semibold text-foreground transition-colors group-hover:text-primary">
+                          {article.title}
+                        </h4>
+                        <div className="mt-1.5 flex items-center gap-3 text-xs text-muted-foreground">
+                          <span className="flex items-center gap-1">
+                            <Calendar className="h-3 w-3" />
+                            {new Date(article.createdAt).toLocaleDateString('en-IN', {
+                              day: 'numeric',
+                              month: 'short',
+                              year: 'numeric',
+                            })}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Clock className="h-3 w-3" />
+                            {estimateReadTime(article.content)} min read
+                          </span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Table of Contents sidebar (desktop) */}
+          {headings.length > 0 && (
+            <aside className="hidden lg:block">
+              <div className="sticky top-24">
+                <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-muted-foreground">
+                  Table of Contents
+                </h4>
+                <nav className="space-y-1">
+                  {headings.map((heading) => (
+                    <button
+                      key={heading.id}
+                      onClick={() => scrollToHeading(heading.id)}
+                      className={`block w-full text-left text-sm transition-colors ${
+                        heading.level === 3 ? 'pl-6' : ''
+                      } ${
+                        activeHeading === heading.id
+                          ? 'font-semibold text-primary'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      {heading.text}
+                    </button>
+                  ))}
+                </nav>
+              </div>
+            </aside>
+          )}
+        </div>
       </div>
     </motion.div>
   )

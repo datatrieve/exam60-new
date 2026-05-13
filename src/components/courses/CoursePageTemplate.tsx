@@ -1,7 +1,8 @@
 'use client'
 
+import { useState, useCallback } from 'react'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -21,7 +22,16 @@ import {
   Award,
   Scale,
   TrendingUp,
+  Copy,
+  CheckCheck,
+  TargetIcon,
+  Zap,
+  MessageSquareHeart,
+  ChevronLeft,
+  ChevronRight,
+  Quote,
 } from 'lucide-react'
+import { useToast } from '@/hooks/use-toast'
 import PricingCard from './PricingCard'
 import FAQAccordion from '../faqs/FAQAccordion'
 import { type CourseData } from '@/lib/constants'
@@ -48,15 +58,80 @@ interface CoursePageTemplateProps {
   course: CourseData
 }
 
+const testimonials = [
+  {
+    name: 'Priya Sharma',
+    initials: 'PS',
+    rank: 'AIR 12 - CSEET',
+    quote: 'The test series was incredibly accurate. My mock scores matched my actual exam score within 5 marks!',
+    gradient: 'from-emerald-500 to-emerald-700',
+  },
+  {
+    name: 'Rahul Mehta',
+    initials: 'RM',
+    rank: 'AIR 8 - CS Executive',
+    quote: 'Detailed evaluation and suggested answers helped me understand exactly where I was going wrong. Highly recommend!',
+    gradient: 'from-amber-500 to-orange-600',
+  },
+  {
+    name: 'Ananya Reddy',
+    initials: 'AR',
+    rank: 'CS Professional Qualified',
+    quote: '24-48 hour turnaround is a game changer. I could improve before the next test. Best decision ever!',
+    gradient: 'from-rose-500 to-pink-600',
+  },
+]
+
 export default function CoursePageTemplate({ course }: CoursePageTemplateProps) {
+  const [codeCopied, setCodeCopied] = useState(false)
+  const [testimonialIdx, setTestimonialIdx] = useState(0)
+  const { toast } = useToast()
+
+  const handleCopyCode = useCallback(() => {
+    navigator.clipboard.writeText('MISSIONCS').then(() => {
+      setCodeCopied(true)
+      toast({
+        title: 'Code copied!',
+        description: 'MISSIONCS has been copied to your clipboard.',
+      })
+      setTimeout(() => setCodeCopied(false), 2000)
+    }).catch(() => {
+      toast({
+        title: 'Could not copy',
+        description: 'Please copy the code manually: MISSIONCS',
+      })
+    })
+  }, [toast])
+
+  const nextTestimonial = useCallback(() => {
+    setTestimonialIdx((prev) => (prev + 1) % testimonials.length)
+  }, [])
+
+  const prevTestimonial = useCallback(() => {
+    setTestimonialIdx((prev) => (prev - 1 + testimonials.length) % testimonials.length)
+  }, [])
+
   return (
     <div className="pb-20 lg:pb-8">
-      {/* Promo Banner */}
-      <div className="bg-accent/80 py-2.5 text-center">
-        <p className="text-sm font-semibold text-accent-foreground">
+      {/* Promo Banner with shimmer animation */}
+      <div className="relative overflow-hidden bg-accent/80 py-3 text-center">
+        {/* Shimmer gradient overlay */}
+        <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+        <p className="relative text-sm font-semibold text-accent-foreground">
           🎉 Limited Time: Use code{' '}
-          <span className="rounded bg-white/30 px-1.5 py-0.5 font-mono">
+          <span className="inline-flex items-center gap-1.5 rounded bg-white/30 px-2 py-0.5 font-mono font-bold">
             MISSIONCS
+            <button
+              onClick={handleCopyCode}
+              className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/30 transition-colors hover:bg-white/50"
+              aria-label="Copy coupon code"
+            >
+              {codeCopied ? (
+                <CheckCheck className="h-3 w-3" />
+              ) : (
+                <Copy className="h-3 w-3" />
+              )}
+            </button>
           </span>{' '}
           for exclusive discount!
         </p>
@@ -124,7 +199,7 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
         </div>
       </section>
 
-      {/* Features */}
+      {/* Features with course image on desktop */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -135,31 +210,105 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
               Comprehensive features designed for your success
             </p>
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {course.features.map((feature, i) => {
-              const Icon = iconMap[feature.icon] || BookOpen
-              return (
-                <motion.div
-                  key={feature.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className="flex gap-4 rounded-xl border border-border bg-card p-5"
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">
-                      {feature.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {feature.description}
-                    </p>
-                  </div>
-                </motion.div>
-              )
-            })}
+          <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_320px]">
+            <div className="grid gap-6 sm:grid-cols-2">
+              {course.features.map((feature, i) => {
+                const Icon = iconMap[feature.icon] || BookOpen
+                return (
+                  <motion.div
+                    key={feature.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: i * 0.08 }}
+                    whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                    className="group flex gap-4 rounded-xl border border-border bg-card p-5 transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-foreground">
+                        {feature.title}
+                      </h3>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {feature.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                )
+              })}
+            </div>
+            {/* Course image on desktop */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="hidden lg:block"
+            >
+              <div className="sticky top-24 overflow-hidden rounded-2xl border border-border shadow-xl">
+                <Image
+                  src={course.heroImage}
+                  alt={`${course.title} features`}
+                  width={320}
+                  height={480}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* What Makes Us Different */}
+      <section className="bg-gradient-to-br from-primary/5 via-background to-primary/5 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              What Makes Us Different
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Why 20,000+ students trust Mission CS
+            </p>
+          </div>
+          <div className="mt-12 grid gap-8 sm:grid-cols-3">
+            {[
+              {
+                icon: TargetIcon,
+                title: '4-5 Marks Accuracy',
+                description: 'Our evaluations match ICSI standards within 4-5 marks',
+                gradient: 'from-emerald-500 to-emerald-600',
+              },
+              {
+                icon: Zap,
+                title: '24-48 Hour Turnaround',
+                description: 'Fastest evaluation in the industry',
+                gradient: 'from-emerald-500 to-emerald-600',
+              },
+              {
+                icon: MessageSquareHeart,
+                title: 'Personalized Feedback',
+                description: 'Every answer gets specific improvement suggestions',
+                gradient: 'from-emerald-500 to-emerald-600',
+              },
+            ].map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: i * 0.12 }}
+                className="group rounded-2xl border border-border bg-card p-8 text-center transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+              >
+                <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white shadow-lg shadow-emerald-500/20`}>
+                  <item.icon className="h-7 w-7" />
+                </div>
+                <h3 className="mt-5 text-lg font-bold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {item.description}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -187,11 +336,124 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
               </motion.div>
             ))}
           </div>
+          {/* All plans include footer */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, delay: 0.6 }}
+            className="mt-8 text-center text-sm text-muted-foreground"
+          >
+            <span className="font-semibold text-foreground">All plans include:</span>{' '}
+            Access till next exam &nbsp;|&nbsp; Performance Dashboard &nbsp;|&nbsp; Doubt Support
+          </motion.p>
+        </div>
+      </section>
+
+      {/* Student Success Stories */}
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Student Success Stories
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Hear from students who aced their exams with us
+            </p>
+          </div>
+
+          {/* Desktop: 3 cards in a row */}
+          <div className="mt-12 hidden gap-8 md:grid md:grid-cols-3">
+            {testimonials.map((t, i) => (
+              <motion.div
+                key={t.name}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="rounded-2xl border border-border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
+              >
+                <Quote className="mb-3 h-6 w-6 text-primary/30" />
+                <p className="text-sm leading-relaxed text-foreground/90">
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+                <div className="mt-6 flex items-center gap-3 border-t border-border pt-4">
+                  <div className={`flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br ${t.gradient} text-xs font-bold text-white`}>
+                    {t.initials}
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">{t.name}</p>
+                    <p className="text-xs text-primary font-medium">{t.rank}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Mobile: Carousel */}
+          <div className="mt-12 md:hidden">
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={testimonialIdx}
+                  initial={{ opacity: 0, x: 30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -30 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <Quote className="mb-3 h-6 w-6 text-primary/30" />
+                  <p className="text-sm leading-relaxed text-foreground/90">
+                    &ldquo;{testimonials[testimonialIdx].quote}&rdquo;
+                  </p>
+                  <div className="mt-6 flex items-center gap-3 border-t border-border pt-4">
+                    <div className={`flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br ${testimonials[testimonialIdx].gradient} text-xs font-bold text-white`}>
+                      {testimonials[testimonialIdx].initials}
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">
+                        {testimonials[testimonialIdx].name}
+                      </p>
+                      <p className="text-xs text-primary font-medium">
+                        {testimonials[testimonialIdx].rank}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+              {/* Nav dots */}
+              <div className="mt-6 flex items-center justify-center gap-3">
+                <button
+                  onClick={prevTestimonial}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border transition-colors hover:bg-muted"
+                  aria-label="Previous testimonial"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <div className="flex gap-1.5">
+                  {testimonials.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setTestimonialIdx(i)}
+                      className={`h-2 rounded-full transition-all ${
+                        i === testimonialIdx ? 'w-6 bg-primary' : 'w-2 bg-muted-foreground/30'
+                      }`}
+                      aria-label={`Go to testimonial ${i + 1}`}
+                    />
+                  ))}
+                </div>
+                <button
+                  onClick={nextTestimonial}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border transition-colors hover:bg-muted"
+                  aria-label="Next testimonial"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-16 sm:py-20">
+      <section className="bg-muted/40 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-8 text-center text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Frequently Asked Questions
