@@ -159,15 +159,15 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
         </div>
       </div>
 
-      {/* Hero with gradient mesh background */}
-      <section className="relative overflow-hidden py-12 sm:py-16">
+      {/* Hero with aurora-effect background */}
+      <section className="aurora-effect relative overflow-hidden py-12 sm:py-16">
         {/* Gradient mesh background */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-background to-accent/5" />
         <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-primary/6 blur-3xl animate-blob" />
         <div className="absolute top-1/4 -right-20 h-64 w-64 rounded-full bg-accent/8 blur-3xl animate-blob animation-delay-2000" />
         <div className="absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-primary/4 blur-3xl animate-blob animation-delay-4000" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -178,8 +178,8 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
               <Badge variant="secondary" className="text-primary">
                 {course.subtitle}
               </Badge>
-              <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-                <span className="text-gradient">{course.title}</span>
+              <h1 className="text-shadow-primary text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+                <span className="gradient-text-animated">{course.title}</span>
               </h1>
               <p className="max-w-lg text-lg text-muted-foreground">
                 {course.description}
@@ -192,7 +192,7 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
                 >
                   <Button
                     size="lg"
-                    className="focus-ring gap-2 bg-primary shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5"
+                    className="btn-shine focus-ring gap-2 bg-primary shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5"
                   >
                     Enroll Now
                   </Button>
@@ -236,16 +236,23 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
       </section>
 
       {/* Features with course image on desktop */}
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <section className="relative py-16 sm:py-20">
+        <div className="absolute inset-0 dotted-pattern pointer-events-none opacity-[0.03]" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <h2 className="text-shadow-primary text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               What You&apos;ll Get
             </h2>
             <p className="mt-3 text-muted-foreground">
               Comprehensive features designed for your success
             </p>
-          </div>
+          </motion.div>
           <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_320px]">
             <div className="grid gap-6 sm:grid-cols-2">
               {course.features.map((feature, i) => {
@@ -254,16 +261,17 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
                   <motion.div
                     key={feature.title}
                     initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.08 }}
                     whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                    className="shine-effect group flex gap-4 rounded-xl border border-border bg-card p-5 transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 card-hover-lift"
+                    className="shine-effect morph-card group flex gap-4 rounded-xl border border-border bg-card p-5 transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-md group-hover:shadow-primary/25">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-foreground">
+                      <h3 className="font-semibold text-foreground transition-colors group-hover:text-primary">
                         {feature.title}
                       </h3>
                       <p className="mt-1 text-sm text-muted-foreground">
@@ -277,7 +285,8 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
             {/* Course image on desktop */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
               className="hidden lg:block"
             >
@@ -296,16 +305,23 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
       </section>
 
       {/* What Makes Us Different */}
-      <section className="bg-gradient-to-br from-primary/5 via-background to-primary/5 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <section className="relative bg-gradient-to-br from-primary/5 via-background to-primary/5 py-16 sm:py-20">
+        <div className="absolute inset-0 gradient-mesh pointer-events-none" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <h2 className="text-shadow-primary text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               What Makes Us Different
             </h2>
             <p className="mt-3 text-muted-foreground">
               Why 20,000+ students trust Mission CS
             </p>
-          </div>
+          </motion.div>
           <div className="mt-12 grid gap-8 sm:grid-cols-3">
             {[
               {
@@ -330,15 +346,16 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
               <motion.div
                 key={item.title}
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.12 }}
                 whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className="shine-effect group rounded-2xl border border-border bg-card p-8 text-center transition-all hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5"
+                className="shine-effect morph-card group rounded-2xl border border-border bg-card p-8 text-center transition-all hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5"
               >
                 <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white shadow-lg shadow-emerald-500/20 transition-transform duration-300 group-hover:scale-110 group-hover:shadow-xl group-hover:shadow-emerald-500/30`}>
                   <item.icon className="h-7 w-7" />
                 </div>
-                <h3 className="mt-5 text-lg font-bold text-foreground">
+                <h3 className="mt-5 text-lg font-bold text-foreground transition-colors group-hover:text-primary">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
@@ -350,23 +367,31 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="bg-muted/40 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      {/* Pricing with glass-card container */}
+      <section className="relative bg-muted/40 py-16 sm:py-20">
+        <div className="absolute inset-0 dotted-pattern pointer-events-none opacity-[0.03]" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <h2 className="text-shadow-primary text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Choose Your Plan
             </h2>
             <p className="mt-3 text-muted-foreground">
               Select the plan that best fits your preparation needs
             </p>
-          </div>
+          </motion.div>
           <div className="mt-12 grid gap-0 md:grid-cols-3 md:gap-8">
             {course.plans.map((plan, i) => (
               <motion.div
                 key={plan.slug}
                 initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.12 }}
                 className="relative"
               >
@@ -383,7 +408,8 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
           {/* All plans include footer */}
           <motion.p
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.6 }}
             className="mt-8 text-center text-sm text-muted-foreground"
           >
@@ -394,16 +420,22 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
       </section>
 
       {/* Horizontal scrolling testimonials bar */}
-      <section className="overflow-hidden bg-gradient-to-r from-primary/5 via-primary/3 to-primary/5 py-16 sm:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-r from-primary/5 via-primary/3 to-primary/5 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <h2 className="text-shadow-primary text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Student Success Stories
             </h2>
             <p className="mt-3 text-muted-foreground">
               Hear from students who aced their exams with us
             </p>
-          </div>
+          </motion.div>
         </div>
 
         {/* Horizontal scrolling testimonial cards */}
@@ -421,7 +453,7 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="shine-effect min-w-[320px] max-w-[340px] flex-shrink-0 snap-start rounded-2xl border border-border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
+                className="shine-effect morph-card min-w-[320px] max-w-[340px] flex-shrink-0 snap-start rounded-2xl border border-border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
               >
                 <Quote className="mb-3 h-6 w-6 text-primary/30" />
                 <p className="text-sm leading-relaxed text-foreground/90">
@@ -504,13 +536,28 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="bg-muted/40 py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-8 text-center text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Frequently Asked Questions
-          </h2>
-          <FAQAccordion courseType={course.faqCategory} />
+      {/* FAQ with gradient border line */}
+      <section className="gradient-border-line relative bg-muted/40 py-16 sm:py-20">
+        <div className="absolute inset-0 dotted-pattern pointer-events-none opacity-[0.03]" />
+        <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <h2 className="text-shadow-primary mb-8 text-center text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Frequently Asked Questions
+            </h2>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.15 }}
+          >
+            <FAQAccordion courseType={course.faqCategory} />
+          </motion.div>
         </div>
       </section>
     </div>

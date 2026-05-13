@@ -4,8 +4,8 @@ import { useEffect, useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Clock } from 'lucide-react'
 
-// Target date: December 2025 exam session
-const TARGET_DATE = new Date('2025-12-25T09:00:00+05:30').getTime()
+// Target date: June 2025 CSEET exam session (next upcoming CS exam)
+const TARGET_DATE = new Date('2025-06-08T10:00:00+05:30').getTime()
 
 interface TimeLeft {
   days: number

@@ -23,6 +23,7 @@ import {
   Loader2,
   Check,
   AlertCircle,
+  Sparkles,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { useForm } from 'react-hook-form'
@@ -119,13 +120,41 @@ export default function ContactSection() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-primary/5 py-16 sm:py-20">
+    <section className="relative overflow-hidden py-16 sm:py-20">
+      {/* Gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
+      {/* Subtle dot pattern */}
+      <div className="absolute inset-0 dotted-pattern pointer-events-none" />
       {/* World map pattern background */}
-      <div className="absolute inset-0 world-map-pattern" />
+      <div className="absolute inset-0 world-map-pattern pointer-events-none" />
 
-      {/* Decorative elements */}
-      <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-primary/5 blur-3xl" />
-      <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-accent/10 blur-3xl" />
+      {/* Floating decorative elements */}
+      <motion.div
+        animate={{ y: [0, -15, 0], x: [0, 5, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-primary/5 blur-3xl"
+      />
+      <motion.div
+        animate={{ y: [0, 12, 0], x: [0, -8, 0] }}
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        className="absolute top-1/4 -left-32 h-64 w-64 rounded-full bg-accent/8 blur-3xl"
+      />
+      <motion.div
+        animate={{ y: [0, -10, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+        className="absolute -bottom-20 right-1/4 h-48 w-48 rounded-full bg-primary/4 blur-3xl"
+      />
+      {/* Floating sparkle elements */}
+      <motion.div
+        animate={{ opacity: [0.2, 0.6, 0.2], scale: [0.8, 1.1, 0.8] }}
+        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-20 left-1/4 glow-dot"
+      />
+      <motion.div
+        animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 0.8, 1] }}
+        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+        className="absolute bottom-32 right-1/3 glow-dot"
+      />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
@@ -136,7 +165,11 @@ export default function ContactSection() {
           transition={{ duration: 0.5 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+            <MessageCircle className="h-4 w-4" />
+            We&apos;d love to hear from you
+          </div>
+          <h2 className="text-shadow-primary text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Get In Touch
           </h2>
           <p className="mt-3 text-lg text-muted-foreground">
@@ -146,15 +179,15 @@ export default function ContactSection() {
         </motion.div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_380px]">
-          {/* Contact Form with animated gradient border */}
+          {/* Contact Form with glass-card */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <div className="animated-gradient-border rounded-2xl">
-              <Card className="border-border/60 shadow-lg shadow-primary/5 rounded-2xl">
+            <div className="glass-card rounded-2xl">
+              <Card className="border-0 shadow-none bg-transparent rounded-2xl">
                 <CardContent className="p-6 sm:p-8">
                   <AnimatePresence mode="wait">
                     {success ? (
@@ -194,63 +227,74 @@ export default function ContactSection() {
                       >
                         <div className="grid gap-5 sm:grid-cols-2">
                           <div className="space-y-2">
-                            <Label htmlFor="contact-name">Name *</Label>
+                            <Label htmlFor="contact-name" className="text-sm font-medium">Name *</Label>
                             <Input
                               id="contact-name"
                               {...register('name')}
                               placeholder="Your full name"
-                              className={`focus-ring ${errors.name ? 'border-destructive' : ''}`}
+                              className={`input-animated h-11 transition-all duration-300 ${errors.name ? 'border-destructive' : ''}`}
                             />
                             {errors.name && (
-                              <p className="flex items-center gap-1 text-xs text-destructive">
+                              <motion.p
+                                initial={{ opacity: 0, y: -4 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className="flex items-center gap-1 text-xs text-destructive"
+                              >
                                 <AlertCircle className="h-3 w-3" />
                                 {errors.name.message}
-                              </p>
+                              </motion.p>
                             )}
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="contact-email">Email *</Label>
+                            <Label htmlFor="contact-email" className="text-sm font-medium">Email *</Label>
                             <Input
                               id="contact-email"
                               type="email"
                               {...register('email')}
                               placeholder="you@example.com"
-                              className={`focus-ring ${errors.email ? 'border-destructive' : ''}`}
+                              className={`input-animated h-11 transition-all duration-300 ${errors.email ? 'border-destructive' : ''}`}
                             />
                             {errors.email && (
-                              <p className="flex items-center gap-1 text-xs text-destructive">
+                              <motion.p
+                                initial={{ opacity: 0, y: -4 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className="flex items-center gap-1 text-xs text-destructive"
+                              >
                                 <AlertCircle className="h-3 w-3" />
                                 {errors.email.message}
-                              </p>
+                              </motion.p>
                             )}
                           </div>
                         </div>
 
                         <div className="grid gap-5 sm:grid-cols-2">
                           <div className="space-y-2">
-                            <Label htmlFor="contact-phone">Phone (optional)</Label>
+                            <Label htmlFor="contact-phone" className="text-sm font-medium">Phone (optional)</Label>
                             <Input
                               id="contact-phone"
                               type="tel"
                               {...register('phone')}
                               placeholder="+91 XXXXX XXXXX"
-                              className={`focus-ring ${errors.phone ? 'border-destructive' : ''}`}
+                              className={`input-animated h-11 transition-all duration-300 ${errors.phone ? 'border-destructive' : ''}`}
                             />
                             {errors.phone && (
-                              <p className="flex items-center gap-1 text-xs text-destructive">
+                              <motion.p
+                                initial={{ opacity: 0, y: -4 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className="flex items-center gap-1 text-xs text-destructive"
+                              >
                                 <AlertCircle className="h-3 w-3" />
                                 {errors.phone.message}
-                              </p>
+                              </motion.p>
                             )}
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="contact-course">Course Interest *</Label>
+                            <Label htmlFor="contact-course" className="text-sm font-medium">Course Interest *</Label>
                             <Select onValueChange={(val) => {
-                              // register course manually since Select doesn't work with register directly
                               const event = { target: { value: val, name: 'course' } }
                               register('course').onChange(event)
                             }}>
-                              <SelectTrigger id="contact-course" className={`focus-ring ${errors.course ? 'border-destructive' : ''}`}>
+                              <SelectTrigger id="contact-course" className={`input-animated h-11 transition-all duration-300 ${errors.course ? 'border-destructive' : ''}`}>
                                 <SelectValue placeholder="Select a course" />
                               </SelectTrigger>
                               <SelectContent>
@@ -261,28 +305,36 @@ export default function ContactSection() {
                               </SelectContent>
                             </Select>
                             {errors.course && (
-                              <p className="flex items-center gap-1 text-xs text-destructive">
+                              <motion.p
+                                initial={{ opacity: 0, y: -4 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className="flex items-center gap-1 text-xs text-destructive"
+                              >
                                 <AlertCircle className="h-3 w-3" />
                                 {errors.course.message}
-                              </p>
+                              </motion.p>
                             )}
                           </div>
                         </div>
 
                         <div className="space-y-2">
-                          <Label htmlFor="contact-message">Message *</Label>
+                          <Label htmlFor="contact-message" className="text-sm font-medium">Message *</Label>
                           <Textarea
                             id="contact-message"
                             {...register('message')}
                             placeholder="Tell us how we can help you..."
                             rows={5}
-                            className={`focus-ring ${errors.message ? 'border-destructive' : ''}`}
+                            className={`input-animated transition-all duration-300 ${errors.message ? 'border-destructive' : ''}`}
                           />
                           {errors.message && (
-                            <p className="flex items-center gap-1 text-xs text-destructive">
+                            <motion.p
+                              initial={{ opacity: 0, y: -4 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              className="flex items-center gap-1 text-xs text-destructive"
+                            >
                               <AlertCircle className="h-3 w-3" />
                               {errors.message.message}
-                            </p>
+                            </motion.p>
                             )}
                         </div>
 
@@ -290,7 +342,7 @@ export default function ContactSection() {
                           type="submit"
                           size="lg"
                           disabled={submitting}
-                          className="focus-ring w-full gap-2 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-lg shadow-emerald-500/20 transition-all duration-200 hover:from-emerald-700 hover:to-emerald-600 hover:shadow-xl hover:shadow-emerald-500/30 hover:-translate-y-0.5"
+                          className="btn-shine focus-ring w-full gap-2 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-lg shadow-emerald-500/20 transition-all duration-200 hover:from-emerald-700 hover:to-emerald-600 hover:shadow-xl hover:shadow-emerald-500/30 hover:-translate-y-0.5"
                         >
                           {submitting ? (
                             <>
@@ -301,6 +353,7 @@ export default function ContactSection() {
                             <>
                               <Send className="h-4 w-4" />
                               Send Message
+                              <Sparkles className="h-3.5 w-3.5 opacity-60" />
                             </>
                           )}
                         </Button>
@@ -330,13 +383,17 @@ export default function ContactSection() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: 0.15 + i * 0.08 }}
                 >
-                  <Card className="shine-effect group border-border/60 transition-all hover:border-primary/30 hover:shadow-md hover:shadow-primary/5">
+                  <Card className="shine-effect ripple-effect group cursor-pointer border-border/60 transition-all hover:border-primary/30 hover:shadow-md hover:shadow-primary/5">
                     <CardContent className="flex items-center gap-4 p-4">
-                      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                      <motion.div
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground"
+                      >
                         <item.icon className="h-5 w-5" />
                         <span className="absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100 animate-ring-pulse" />
-                      </div>
-                      <div className="min-w-0">
+                      </motion.div>
+                      <div className="min-w-0 flex-1">
                         <p className="text-xs font-medium text-muted-foreground">
                           {item.label}
                         </p>
@@ -362,25 +419,32 @@ export default function ContactSection() {
             </div>
 
             {/* Map Placeholder */}
-            <Card className="overflow-hidden border-border/60 transition-all hover:border-primary/20 hover:shadow-md hover:shadow-primary/5">
-              <div className="relative flex h-48 items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10">
-                <div className="absolute inset-0 world-map-pattern opacity-50" />
-                <div className="relative text-center">
-                  <motion.div
-                    animate={{ y: [0, -3, 0] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                  >
-                    <MapPin className="mx-auto h-8 w-8 text-primary/40" />
-                  </motion.div>
-                  <p className="mt-2 text-sm font-medium text-muted-foreground">
-                    India
-                  </p>
-                  <p className="text-xs text-muted-foreground/70">
-                    Serving students nationwide
-                  </p>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: 0.5 }}
+            >
+              <Card className="overflow-hidden border-border/60 transition-all hover:border-primary/20 hover:shadow-md hover:shadow-primary/5">
+                <div className="relative flex h-48 items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10">
+                  <div className="absolute inset-0 world-map-pattern opacity-50" />
+                  <div className="relative text-center">
+                    <motion.div
+                      animate={{ y: [0, -3, 0] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                    >
+                      <MapPin className="mx-auto h-8 w-8 text-primary/40" />
+                    </motion.div>
+                    <p className="mt-2 text-sm font-medium text-muted-foreground">
+                      India
+                    </p>
+                    <p className="text-xs text-muted-foreground/70">
+                      Serving students nationwide
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </Card>
+              </Card>
+            </motion.div>
           </motion.div>
         </div>
       </div>

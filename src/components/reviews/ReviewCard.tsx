@@ -155,7 +155,7 @@ export function ReviewsPage() {
               <StarRating rating={parseFloat(avgRating)} size="lg" />
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
-              Based on <span className="font-semibold text-foreground">500+</span> verified reviews
+              Based on <span className="font-semibold text-foreground">{reviews.length}+</span> verified reviews
             </p>
           </div>
 

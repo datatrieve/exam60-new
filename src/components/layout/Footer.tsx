@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { GraduationCap, Mail, Phone, MapPin, ArrowUp } from 'lucide-react'
+import { GraduationCap, Mail, Phone, MapPin, ArrowUp, Heart } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/lib/store'
@@ -63,10 +63,10 @@ function YoutubeIcon({ className }: { className?: string }) {
 }
 
 const socialIcons = [
-  { Icon: InstagramIcon, label: 'Instagram', delay: 0 },
-  { Icon: TwitterIcon, label: 'Twitter / X', delay: 0.3 },
-  { Icon: LinkedinIcon, label: 'LinkedIn', delay: 0.6 },
-  { Icon: YoutubeIcon, label: 'YouTube', delay: 0.9 },
+  { Icon: InstagramIcon, label: 'Instagram', color: 'hover:bg-pink-500 hover:border-pink-500 hover:text-white' },
+  { Icon: TwitterIcon, label: 'Twitter / X', color: 'hover:bg-gray-800 hover:border-gray-800 hover:text-white dark:hover:bg-white dark:hover:text-gray-900' },
+  { Icon: LinkedinIcon, label: 'LinkedIn', color: 'hover:bg-blue-600 hover:border-blue-600 hover:text-white' },
+  { Icon: YoutubeIcon, label: 'YouTube', color: 'hover:bg-red-600 hover:border-red-600 hover:text-white' },
 ]
 
 export default function Footer() {
@@ -88,11 +88,32 @@ export default function Footer() {
   }
 
   return (
-    <footer className="border-t border-border bg-card">
-      {/* Newsletter Section */}
-      <div className="bg-gradient-to-br from-primary/5 to-accent/5">
+    <footer className="border-t border-border bg-card relative overflow-hidden">
+      {/* Subtle background pattern */}
+      <div className="absolute inset-0 dotted-pattern pointer-events-none opacity-[0.03]" />
+
+      {/* Newsletter Section with glass-card */}
+      <div className="relative bg-gradient-to-br from-primary/5 via-accent/5 to-primary/5">
+        {/* Gradient glow at top */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 h-px w-3/4 bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="glass-card mx-auto max-w-2xl rounded-2xl px-6 py-8 text-center sm:px-12 sm:py-10"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.1 }}
+              className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10"
+            >
+              <Mail className="h-6 w-6 text-primary" />
+            </motion.div>
             <h3 className="text-xl font-bold text-foreground sm:text-2xl">
               Stay Ahead in Your CS Preparation
             </h3>
@@ -106,28 +127,43 @@ export default function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="h-11 flex-1 rounded-lg border-border bg-background"
+                className="input-animated h-11 flex-1 rounded-lg border-border bg-background"
               />
               <Button
                 type="submit"
-                className="subscribe-glow h-11 rounded-lg bg-primary px-6 text-primary-foreground hover:bg-primary/90 transition-all duration-300"
+                className={`subscribe-glow breathing h-11 rounded-lg bg-primary px-6 text-primary-foreground transition-all duration-300 ${
+                  subscribed ? 'bg-emerald-500!' : 'hover:bg-primary/90'
+                }`}
               >
-                {subscribed ? 'Subscribed!' : 'Subscribe'}
+                <motion.span
+                  key={subscribed ? 'yes' : 'no'}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  {subscribed ? '✓ Subscribed!' : 'Subscribe'}
+                </motion.span>
               </Button>
             </form>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       {/* Gradient divider */}
       <div className="gradient-divider" />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
-          <div className="space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            className="space-y-4"
+          >
             <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-md shadow-primary/20">
                 <GraduationCap className="h-5 w-5" />
               </div>
               <span className="text-lg font-bold tracking-tight">
@@ -139,88 +175,104 @@ export default function Footer() {
               Rankers. Trusted by 20,000+ students for their Company Secretary
               exam preparation.
             </p>
-            {/* Social media icons with float animation */}
+            {/* Social media icons with enhanced hover */}
             <div className="flex items-center gap-3 pt-2">
-              {socialIcons.map(({ Icon, label, delay }) => (
+              {socialIcons.map(({ Icon, label, color }, idx) => (
                 <motion.a
                   key={label}
                   href={`https://${label.toLowerCase().replace(' / ', '').replace(' ', '')}.com`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  animate={{ y: [0, -3, 0] }}
-                  transition={{
-                    duration: 2.5,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                    delay,
-                  }}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary"
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: idx * 0.08 }}
+                  whileHover={{ scale: 1.15, y: -3, transition: { duration: 0.2 } }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all duration-300 hover:shadow-lg ${color}`}
                   aria-label={label}
                 >
                   <Icon className="h-4 w-4" />
                 </motion.a>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Courses */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.08 }}
+          >
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-foreground">
               Courses
             </h3>
             <ul className="space-y-2.5">
               {footerLinks.courses.map((link) => (
                 <li key={link.page}>
-                  <button
+                  <motion.button
                     onClick={() => navigate(link.page)}
+                    whileHover={{ x: 3 }}
                     className="footer-link-hover text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     {link.label}
-                  </button>
+                  </motion.button>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Resources */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.16 }}
+          >
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-foreground">
               Resources
             </h3>
             <ul className="space-y-2.5">
               {footerLinks.resources.map((link) => (
                 <li key={link.page}>
-                  <button
+                  <motion.button
                     onClick={() => navigate(link.page)}
+                    whileHover={{ x: 3 }}
                     className="footer-link-hover text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     {link.label}
-                  </button>
+                  </motion.button>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Contact */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.24 }}
+          >
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-foreground">
               Contact
             </h3>
             <ul className="space-y-3">
-              <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <li className="group flex items-start gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary transition-transform group-hover:scale-110" />
                 <span>support@missioncstestseries.com</span>
               </li>
-              <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <li className="group flex items-start gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary transition-transform group-hover:scale-110" />
                 <span>+91 98765 43210</span>
               </li>
-              <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <li className="group flex items-start gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary transition-transform group-hover:scale-110" />
                 <span>India</span>
               </li>
             </ul>
-          </div>
+          </motion.div>
         </div>
 
         {/* Bottom bar */}
@@ -230,25 +282,31 @@ export default function Footer() {
             reserved.
           </p>
           <div className="flex items-center gap-4">
-            <span className="text-sm text-muted-foreground">
-              Made with ❤️ in India 🇮🇳
+            <span className="flex items-center gap-1 text-sm text-muted-foreground">
+              Made with <Heart className="h-3.5 w-3.5 text-red-500" /> in India 🇮🇳
             </span>
             <a
               href={ENROLL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              Enroll Now
+              <Button
+                size="sm"
+                className="btn-shine bg-primary text-primary-foreground transition-all duration-200 hover:bg-primary/90 hover:-translate-y-0.5 hover:shadow-md hover:shadow-primary/20"
+              >
+                Enroll Now
+              </Button>
             </a>
-            <button
+            <motion.button
               onClick={scrollToTop}
-              className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              className="back-to-top-float flex items-center gap-1.5 text-sm text-muted-foreground"
               aria-label="Back to top"
             >
               <ArrowUp className="h-4 w-4" />
               Back to top
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>

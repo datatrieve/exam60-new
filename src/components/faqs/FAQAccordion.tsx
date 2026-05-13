@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Button } from '@/components/ui/button'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   Search,
   HelpCircle,
@@ -21,6 +21,8 @@ import {
   MessageCircle,
   ThumbsUp,
   ThumbsDown,
+  X,
+  Lightbulb,
 } from 'lucide-react'
 import { toast } from 'sonner'
 
@@ -39,6 +41,13 @@ const categoryIcons: Record<string, React.ElementType> = {
   'cs-professional': Award,
 }
 
+const RECENT_SEARCHES_KEY = 'missioncs-faq-recent-searches'
+const MAX_RECENT = 5
+
+const SUGGESTED_SEARCHES = [
+  'enrollment', 'test series', 'fee', 'schedule', 'mock test', 'syllabus',
+]
+
 function loadVotes(): Record<string, { up: number; down: number; userVote: 'up' | 'down' | null }> {
   try {
     return JSON.parse(localStorage.getItem('missioncs-faq-votes') || '{}')
@@ -50,6 +59,22 @@ function loadVotes(): Record<string, { up: number; down: number; userVote: 'up' 
 function saveVotes(votes: Record<string, { up: number; down: number; userVote: 'up' | 'down' | null }>) {
   try {
     localStorage.setItem('missioncs-faq-votes', JSON.stringify(votes))
+  } catch {
+    // ignore
+  }
+}
+
+function loadRecentSearches(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(RECENT_SEARCHES_KEY) || '[]')
+  } catch {
+    return []
+  }
+}
+
+function saveRecentSearches(searches: string[]) {
+  try {
+    localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(searches))
   } catch {
     // ignore
   }
@@ -217,6 +242,10 @@ export function FAQPage() {
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState('general')
   const [searchQuery, setSearchQuery] = useState('')
+  const [recentSearches, setRecentSearches] = useState<string[]>(() => {
+    if (typeof window === 'undefined') return []
+    return loadRecentSearches()
+  })
 
   useEffect(() => {
     fetch('/api/faqs')
@@ -225,6 +254,29 @@ export function FAQPage() {
       .catch(() => setFaqs([]))
       .finally(() => setLoading(false))
   }, [])
+
+  const addRecentSearch = useCallback((term: string) => {
+    if (!term.trim()) return
+    setRecentSearches((prev) => {
+      const filtered = prev.filter((s) => s.toLowerCase() !== term.toLowerCase())
+      const updated = [term, ...filtered].slice(0, MAX_RECENT)
+      saveRecentSearches(updated)
+      return updated
+    })
+  }, [])
+
+  const clearRecentSearches = useCallback(() => {
+    setRecentSearches([])
+    saveRecentSearches([])
+    toast.success('Recent searches cleared')
+  }, [])
+
+  const handleSearch = useCallback((value: string) => {
+    setSearchQuery(value)
+    if (value.trim().length > 1) {
+      addRecentSearch(value.trim())
+    }
+  }, [addRecentSearch])
 
   const filtered = useMemo(() => {
     let result =
@@ -261,15 +313,55 @@ export function FAQPage() {
         <Input
           placeholder="Search questions..."
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="pl-10"
+          onChange={(e) => handleSearch(e.target.value)}
+          className="pl-10 pr-9"
+          aria-label="Search FAQ questions"
         />
+        {searchQuery && (
+          <button
+            onClick={() => setSearchQuery('')}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+            aria-label="Clear search"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
       </div>
+
+      {/* Recent search chips */}
+      {!searchQuery && recentSearches.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="mt-3 flex flex-wrap items-center justify-center gap-2"
+        >
+          <span className="text-xs text-muted-foreground">Recent:</span>
+          {recentSearches.map((term) => (
+            <button
+              key={term}
+              onClick={() => setSearchQuery(term)}
+              className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/50 px-2.5 py-0.5 text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+            >
+              <Search className="h-2.5 w-2.5" />
+              {term}
+            </button>
+          ))}
+          <button
+            onClick={clearRecentSearches}
+            className="text-xs text-muted-foreground transition-colors hover:text-red-500"
+          >
+            Clear
+          </button>
+        </motion.div>
+      )}
 
       {/* Questions count */}
       {!loading && (
         <p className="mt-4 text-center text-sm text-muted-foreground">
           {filtered.length} question{filtered.length !== 1 ? 's' : ''} found
+          {searchQuery.trim() && (
+            <span> for &ldquo;{searchQuery.trim()}&rdquo;</span>
+          )}
         </p>
       )}
 
@@ -302,11 +394,41 @@ export function FAQPage() {
                 ))}
               </div>
             ) : filtered.length === 0 ? (
-              <div className="py-16 text-center">
-                <p className="text-muted-foreground">
-                  No FAQs available for this category.
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="py-16 text-center"
+              >
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+                  <HelpCircle className="h-6 w-6 text-muted-foreground" />
+                </div>
+                <p className="text-lg font-medium text-foreground">
+                  No FAQs found{searchQuery.trim() ? ` for "${searchQuery.trim()}"` : ''}
                 </p>
-              </div>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {searchQuery.trim() ? 'Try different keywords or browse categories.' : 'No FAQs available for this category.'}
+                </p>
+                {searchQuery.trim() && (
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                    <span className="text-xs text-muted-foreground">Try:</span>
+                    {SUGGESTED_SEARCHES.slice(0, 4).map((suggestion) => (
+                      <button
+                        key={suggestion}
+                        onClick={() => setSearchQuery(suggestion)}
+                        className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/50 px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                      >
+                        {suggestion}
+                      </button>
+                    ))}
+                    <button
+                      onClick={() => { setSearchQuery(''); setActiveTab('general') }}
+                      className="text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+                    >
+                      View all FAQs
+                    </button>
+                  </div>
+                )}
+              </motion.div>
             ) : (
               <motion.div
                 initial={{ opacity: 0 }}

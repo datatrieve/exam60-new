@@ -10,7 +10,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible'
-import { ListChecks, ChevronRight, ChevronLeft, CheckCircle2, PartyPopper } from 'lucide-react'
+import { ListChecks, ChevronRight, ChevronLeft, CheckCircle2, PartyPopper, Sparkles } from 'lucide-react'
 
 const STORAGE_KEY = 'missioncs-exam-checklist'
 
@@ -148,25 +148,39 @@ export default function ExamChecklist() {
               className="overflow-hidden"
             >
               <CollapsibleContent asChild>
-                <div className="glass h-full rounded-l-2xl border border-r-0 border-primary/10 bg-card/80 p-5 shadow-xl shadow-primary/5">
+                <div className="glass-card relative h-full rounded-l-2xl border-r-0 p-5 shadow-xl shadow-primary/5" style={{ borderColor: 'oklch(0.596 0.145 163.225 / 0.15)' }}>
+                  {/* Gradient top border */}
+                  <div className="absolute top-0 left-0 right-0 h-0.5 rounded-tl-2xl bg-gradient-to-r from-primary via-accent to-primary" />
+
                   <div className="mb-4 flex items-center justify-between">
                     <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
-                      <ListChecks className="h-4 w-4 text-primary" />
+                      <motion.div
+                        animate={{ rotate: [0, 5, -5, 0] }}
+                        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                      >
+                        <ListChecks className="h-4 w-4 text-primary" />
+                      </motion.div>
                       Exam Checklist
                     </h3>
-                    <span className="text-xs font-semibold text-primary">
+                    <motion.span
+                      key={percentage}
+                      initial={{ scale: 1.2 }}
+                      animate={{ scale: 1 }}
+                      className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary tabular-nums"
+                    >
                       {completedCount}/{total}
-                    </span>
+                    </motion.span>
                   </div>
 
-                  {/* Progress ring with gradient */}
+                  {/* Progress ring with enhanced gradient */}
                   <div className="relative mb-4 flex items-center gap-4">
                     <div className={`relative h-20 w-20 shrink-0 ${percentage > 50 ? 'progress-ring-glow' : ''}`}>
                       <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80">
                         <defs>
-                          <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <linearGradient id="checklist-progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stopColor="#10b981" />
-                            <stop offset="100%" stopColor="#34d399" />
+                            <stop offset="50%" stopColor="#34d399" />
+                            <stop offset="100%" stopColor="#f59e0b" />
                           </linearGradient>
                         </defs>
                         <circle
@@ -183,19 +197,32 @@ export default function ExamChecklist() {
                           cy="40"
                           r="36"
                           fill="none"
-                          stroke="url(#progress-gradient)"
+                          stroke="url(#checklist-progress-gradient)"
                           strokeWidth="5"
                           strokeLinecap="round"
                           strokeDasharray={circumference}
                           initial={{ strokeDashoffset: circumference }}
                           animate={{ strokeDashoffset }}
-                          transition={{ duration: 0.5 }}
+                          transition={{ duration: 0.5, ease: 'easeOut' }}
                         />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="text-lg font-bold text-foreground">{percentage}%</span>
+                        <motion.span
+                          key={percentage}
+                          initial={{ scale: 1.15 }}
+                          animate={{ scale: 1 }}
+                          className="text-lg font-bold text-foreground tabular-nums"
+                        >
+                          {percentage}%
+                        </motion.span>
                         {isComplete && (
-                          <PartyPopper className="mt-0.5 h-3 w-3 text-primary" />
+                          <motion.div
+                            initial={{ scale: 0, rotate: -45 }}
+                            animate={{ scale: 1, rotate: 0 }}
+                            transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+                          >
+                            <PartyPopper className="mt-0.5 h-3 w-3 text-primary" />
+                          </motion.div>
                         )}
                       </div>
                     </div>
@@ -229,7 +256,7 @@ export default function ExamChecklist() {
                         className="mb-3 flex items-center justify-center gap-1.5"
                       >
                         <PartyPopper className="h-4 w-4 text-primary" />
-                        <span className="text-sm font-bold gradient-text">
+                        <span className="text-sm font-bold gradient-text-animated">
                           All tasks completed! 🎉
                         </span>
                       </motion.div>
@@ -241,7 +268,7 @@ export default function ExamChecklist() {
                         className="mb-3 flex items-center justify-center gap-1.5"
                       >
                         <CheckCircle2 className="h-4 w-4 text-primary" />
-                        <span className="text-sm font-bold gradient-text">
+                        <span className="text-sm font-bold gradient-text-animated">
                           All tasks completed! 🎉
                         </span>
                       </motion.div>
@@ -253,7 +280,7 @@ export default function ExamChecklist() {
                     {showConfetti && <ConfettiEffect />}
                   </AnimatePresence>
 
-                  {/* Checklist items with staggered animation */}
+                  {/* Checklist items with staggered animation and spring checkmarks */}
                   <div className="space-y-2">
                     {defaultItems.map((item, i) => (
                       <motion.label
@@ -261,7 +288,7 @@ export default function ExamChecklist() {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.3, delay: i * 0.05 }}
-                        className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 transition-all ${
+                        className={`group flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 transition-all duration-200 ${
                           checked[i]
                             ? 'border-primary/20 bg-primary/5'
                             : 'border-border hover:border-primary/20 hover:bg-muted/50'
@@ -273,7 +300,7 @@ export default function ExamChecklist() {
                           onCheckedChange={() => handleToggle(i)}
                           className="data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                         />
-                        <span className={`text-sm transition-all ${
+                        <span className={`text-sm transition-all duration-200 ${
                           checked[i]
                             ? 'text-muted-foreground line-through'
                             : 'text-foreground'
@@ -282,11 +309,12 @@ export default function ExamChecklist() {
                         </span>
                         {checked[i] && (
                           <motion.div
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+                            initial={{ scale: 0, rotate: -45 }}
+                            animate={{ scale: 1, rotate: 0 }}
+                            transition={{ type: 'spring', stiffness: 500, damping: 15 }}
+                            className="ml-auto"
                           >
-                            <CheckCircle2 className="ml-auto h-3.5 w-3.5 text-primary" />
+                            <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
                           </motion.div>
                         )}
                       </motion.label>
@@ -302,12 +330,26 @@ export default function ExamChecklist() {
           <Button
             variant="outline"
             size="icon"
-            className="focus-ring rounded-r-none rounded-l-xl border-l-0 border-border bg-card shadow-lg shadow-primary/5 transition-all hover:bg-primary/10 hover:border-primary/30"
+            className="focus-ring rounded-r-none rounded-l-xl border-l-0 border-primary/20 bg-card shadow-lg shadow-primary/5 transition-all duration-200 hover:bg-primary/10 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10"
           >
             {isOpen ? (
               <ChevronRight className="h-4 w-4 text-primary" />
             ) : (
-              <ListChecks className="h-4 w-4 text-primary" />
+              <div className="relative">
+                <ListChecks className="h-4 w-4 text-primary" />
+                {percentage > 0 && (
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    className="absolute -right-1.5 -top-1.5 h-3 w-3 rounded-full bg-primary"
+                    style={{
+                      background: isComplete
+                        ? 'linear-gradient(135deg, #10b981, #f59e0b)'
+                        : 'var(--primary)',
+                    }}
+                  />
+                )}
+              </div>
             )}
           </Button>
         </CollapsibleTrigger>

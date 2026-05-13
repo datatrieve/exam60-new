@@ -30,6 +30,12 @@ import StudyTimer from '@/components/shared/StudyTimer'
 import TestimonialForm from '@/components/shared/TestimonialForm'
 import DailyTip from '@/components/shared/DailyTip'
 import StudyPlanner from '@/components/shared/StudyPlanner'
+import PerformanceCalculator from '@/components/shared/PerformanceCalculator'
+import StudyReminder from '@/components/shared/StudyReminder'
+import SyllabusTracker from '@/components/shared/SyllabusTracker'
+import ReferralWidget from '@/components/shared/ReferralWidget'
+import ExamDayChecklist from '@/components/shared/ExamDayChecklist'
+import AchievementBadges from '@/components/shared/AchievementBadges'
 
 // Home sections
 import HeroSection from '@/components/home/HeroSection'
@@ -95,6 +101,9 @@ function HomePage() {
       <SuccessStoriesSection />
       <LeaderboardSection />
       <DailyTip />
+      <StudyReminder />
+      <AchievementBadges />
+      <ReferralWidget />
       <CTASection />
       <ContactSection />
       <ComparePlansSection />
@@ -110,9 +119,12 @@ function CSEETPage() {
       <CoursePageTemplate course={course} />
       <QuickQuiz course={course} />
       <PricingCalculator />
+      <PerformanceCalculator />
       <ExamChecklist />
       <StudyTimer />
       <StudyPlanner />
+      <SyllabusTracker />
+      <ExamDayChecklist />
     </>
   )
 }
@@ -124,9 +136,12 @@ function CSExecutivePage() {
       <CoursePageTemplate course={course} />
       <QuickQuiz course={course} />
       <PricingCalculator />
+      <PerformanceCalculator />
       <ExamChecklist />
       <StudyTimer />
       <StudyPlanner />
+      <SyllabusTracker />
+      <ExamDayChecklist />
     </>
   )
 }
@@ -138,9 +153,12 @@ function CSProfessionalPage() {
       <CoursePageTemplate course={course} />
       <QuickQuiz course={course} />
       <PricingCalculator />
+      <PerformanceCalculator />
       <ExamChecklist />
       <StudyTimer />
       <StudyPlanner />
+      <SyllabusTracker />
+      <ExamDayChecklist />
     </>
   )
 }
