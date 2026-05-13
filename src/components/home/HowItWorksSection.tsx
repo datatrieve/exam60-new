@@ -53,9 +53,11 @@ export default function HowItWorksSection() {
         </motion.div>
 
         <div className="relative">
-          {/* Connecting line - desktop only */}
+          {/* Connecting dashed line - desktop only */}
           <div className="absolute left-0 right-0 top-12 hidden h-0.5 md:block">
-            <div className="mx-auto h-full w-3/4 bg-gradient-to-r from-primary/20 via-primary/40 to-primary/20" />
+            {/* Gradient base line */}
+            <div className="mx-auto h-full w-3/4 bg-gradient-to-r from-transparent via-primary/15 to-transparent" />
+            {/* Animated dashed line overlay */}
             <svg
               className="absolute inset-0 h-full w-full"
               preserveAspectRatio="none"
@@ -68,9 +70,18 @@ export default function HowItWorksSection() {
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeDasharray="8 6"
-                className="text-primary/30"
+                className="animate-dash text-primary/30"
               />
             </svg>
+            {/* Animated progress dot traveling along the line */}
+            {isInView && (
+              <motion.div
+                className="absolute top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full bg-primary shadow-md shadow-primary/30"
+                initial={{ left: '12.5%' }}
+                animate={{ left: '87.5%' }}
+                transition={{ duration: 3, repeat: Infinity, repeatDelay: 2, ease: 'easeInOut' }}
+              />
+            )}
           </div>
 
           <div className="grid gap-8 md:grid-cols-4 md:gap-6">
@@ -84,19 +95,38 @@ export default function HowItWorksSection() {
                   transition={{ duration: 0.5, delay: index * 0.15 }}
                   className="group relative flex flex-col items-center text-center"
                 >
-                  {/* Numbered circle */}
+                  {/* Numbered circle with pulsing glow */}
                   <div className="relative z-10 mb-6">
-                    <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-primary/20 bg-card shadow-lg transition-all duration-300 group-hover:border-primary/40 group-hover:shadow-xl">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover:scale-110">
+                    {/* Outer pulsing glow ring */}
+                    <motion.div
+                      className={`absolute inset-0 rounded-full transition-opacity duration-500 ${
+                        isInView ? 'animate-step-glow opacity-100' : 'opacity-0'
+                      }`}
+                      style={{
+                        width: 96,
+                        height: 96,
+                        top: 0,
+                        left: 0,
+                        animationDelay: `${index * 0.6}s`,
+                      }}
+                    />
+                    <div className="relative flex h-24 w-24 items-center justify-center rounded-full border-4 border-primary/20 bg-card shadow-lg transition-all duration-300 group-hover:border-primary/40 group-hover:shadow-xl">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/90 text-primary-foreground shadow-md shadow-primary/20 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/30">
                         <Icon className="h-7 w-7" />
                       </div>
                     </div>
-                    <div className="absolute -right-1 -top-1 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground text-sm font-bold shadow-md">
+                    {/* Step number badge with flip effect */}
+                    <motion.div
+                      initial={{ rotateX: -90, opacity: 0 }}
+                      animate={isInView ? { rotateX: 0, opacity: 1 } : {}}
+                      transition={{ duration: 0.5, delay: 0.3 + index * 0.15, type: 'spring', stiffness: 200 }}
+                      className="absolute -right-1 -top-1 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground text-sm font-bold shadow-md perspective-[500px]"
+                    >
                       {index + 1}
-                    </div>
+                    </motion.div>
                   </div>
 
-                  <h3 className="mb-2 text-lg font-semibold text-foreground">
+                  <h3 className="mb-2 text-lg font-semibold text-foreground transition-colors duration-300 group-hover:text-primary">
                     {step.title}
                   </h3>
                   <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
@@ -105,6 +135,20 @@ export default function HowItWorksSection() {
                 </motion.div>
               )
             })}
+          </div>
+
+          {/* Mobile vertical connecting line */}
+          <div className="relative mt-8 flex flex-col items-center gap-0 md:hidden">
+            <div className="absolute top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-primary/20 to-transparent" />
+            {/* Mobile progress dot */}
+            {isInView && (
+              <motion.div
+                className="absolute left-1/2 -translate-x-1/2 h-2 w-2 rounded-full bg-primary shadow-md shadow-primary/30"
+                initial={{ top: '0%' }}
+                animate={{ top: '100%' }}
+                transition={{ duration: 3, repeat: Infinity, repeatDelay: 2, ease: 'easeInOut' }}
+              />
+            )}
           </div>
         </div>
       </div>

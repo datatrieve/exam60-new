@@ -6,7 +6,8 @@ import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ArrowRight, Calendar, Clock, User } from 'lucide-react'
+import { Input } from '@/components/ui/input'
+import { ArrowRight, Calendar, Clock, User, Search, X } from 'lucide-react'
 import { useAppStore } from '@/lib/store'
 
 interface Blog {
@@ -34,6 +35,7 @@ export function BlogPage() {
   const [blogs, setBlogs] = useState<Blog[]>([])
   const [loading, setLoading] = useState(true)
   const [activeCategory, setActiveCategory] = useState('All')
+  const [searchQuery, setSearchQuery] = useState('')
 
   useEffect(() => {
     fetch('/api/blogs')
@@ -44,15 +46,27 @@ export function BlogPage() {
   }, [])
 
   const filtered = useMemo(() => {
-    if (activeCategory === 'All') return blogs
-    const q = activeCategory.toLowerCase()
-    return blogs.filter(
-      (b) =>
-        b.title.toLowerCase().includes(q) ||
-        b.meta_description?.toLowerCase().includes(q) ||
-        b.content.toLowerCase().includes(q)
-    )
-  }, [blogs, activeCategory])
+    let result = blogs
+    if (activeCategory !== 'All') {
+      const q = activeCategory.toLowerCase()
+      result = result.filter(
+        (b) =>
+          b.title.toLowerCase().includes(q) ||
+          b.meta_description?.toLowerCase().includes(q) ||
+          b.content.toLowerCase().includes(q)
+      )
+    }
+    if (searchQuery.trim()) {
+      const sq = searchQuery.toLowerCase().trim()
+      result = result.filter(
+        (b) =>
+          b.title.toLowerCase().includes(sq) ||
+          b.content.toLowerCase().includes(sq) ||
+          b.meta_description?.toLowerCase().includes(sq)
+      )
+    }
+    return result
+  }, [blogs, activeCategory, searchQuery])
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -93,6 +107,38 @@ export function BlogPage() {
         ))}
       </div>
 
+      {/* Search input */}
+      <div className="relative mt-4">
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          type="text"
+          placeholder="Search articles..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="pl-9 pr-9"
+          aria-label="Search blog posts"
+        />
+        {searchQuery && (
+          <button
+            onClick={() => setSearchQuery('')}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+            aria-label="Clear search"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+
+      {/* Results count */}
+      {!loading && (
+        <p className="mt-3 text-sm text-muted-foreground">
+          {filtered.length} result{filtered.length !== 1 ? 's' : ''} found
+          {searchQuery.trim() && (
+            <span> for &ldquo;{searchQuery.trim()}&rdquo;</span>
+          )}
+        </p>
+      )}
+
       {/* Blog cards grid */}
       <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {loading
@@ -123,6 +169,7 @@ export function BlogPage() {
                         src={blog.featured_image}
                         alt={blog.title}
                         fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
@@ -182,10 +229,20 @@ export function BlogPage() {
       {!loading && filtered.length === 0 && (
         <div className="py-16 text-center">
           <p className="text-muted-foreground">
-            {activeCategory !== 'All'
-              ? `No articles found in "${activeCategory}".`
-              : 'No blog posts available yet.'}
+            {searchQuery.trim()
+              ? `No articles found matching "${searchQuery.trim()}".`
+              : activeCategory !== 'All'
+                ? `No articles found in "${activeCategory}".`
+                : 'No blog posts available yet.'}
           </p>
+          {searchQuery.trim() && (
+            <button
+              onClick={() => setSearchQuery('')}
+              className="mt-3 text-sm font-medium text-primary hover:text-primary/80"
+            >
+              Clear search
+            </button>
+          )}
         </div>
       )}
     </div>

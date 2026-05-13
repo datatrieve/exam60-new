@@ -81,6 +81,20 @@ const testimonials = [
     quote: '24-48 hour turnaround is a game changer. I could improve before the next test. Best decision ever!',
     gradient: 'from-rose-500 to-pink-600',
   },
+  {
+    name: 'Vikram Patel',
+    initials: 'VP',
+    rank: 'AIR 15 - CS Executive',
+    quote: 'Mission CS gave me the confidence to face the actual exam. The pattern matching was spot on!',
+    gradient: 'from-teal-500 to-emerald-600',
+  },
+  {
+    name: 'Sneha Gupta',
+    initials: 'SG',
+    rank: 'CSEET Qualified',
+    quote: 'Affordable and high quality — the perfect combination for exam prep. Would recommend to everyone.',
+    gradient: 'from-orange-500 to-amber-600',
+  },
 ]
 
 export default function CoursePageTemplate({ course }: CoursePageTemplateProps) {
@@ -124,7 +138,7 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
             MISSIONCS
             <button
               onClick={handleCopyCode}
-              className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/30 transition-colors hover:bg-white/50"
+              className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/30 transition-colors hover:bg-white/50 focus-ring"
               aria-label="Copy coupon code"
             >
               {codeCopied ? (
@@ -145,9 +159,15 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
         </div>
       </div>
 
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-primary/5 via-background to-primary/5 py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Hero with gradient mesh background */}
+      <section className="relative overflow-hidden py-12 sm:py-16">
+        {/* Gradient mesh background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-background to-accent/5" />
+        <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-primary/6 blur-3xl animate-blob" />
+        <div className="absolute top-1/4 -right-20 h-64 w-64 rounded-full bg-accent/8 blur-3xl animate-blob animation-delay-2000" />
+        <div className="absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-primary/4 blur-3xl animate-blob animation-delay-4000" />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -159,7 +179,7 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
                 {course.subtitle}
               </Badge>
               <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-                {course.title}
+                <span className="text-gradient">{course.title}</span>
               </h1>
               <p className="max-w-lg text-lg text-muted-foreground">
                 {course.description}
@@ -170,7 +190,10 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Button size="lg" className="gap-2 bg-primary hover:bg-primary/90">
+                  <Button
+                    size="lg"
+                    className="focus-ring gap-2 bg-primary shadow-lg shadow-primary/25 transition-all duration-200 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5"
+                  >
                     Enroll Now
                   </Button>
                 </a>
@@ -179,7 +202,11 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Button size="lg" variant="outline">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="focus-ring transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
+                  >
                     Download Schedule
                   </Button>
                 </a>
@@ -191,12 +218,13 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
               transition={{ duration: 0.5, delay: 0.15 }}
               className="relative mx-auto w-full max-w-md lg:max-w-none"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-2xl">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-primary/10">
                 <Image
                   src={course.heroImage}
                   alt={course.title}
                   fill
-                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                  className="object-cover transition-transform duration-700 hover:scale-105"
                   priority
                 />
               </div>
@@ -229,9 +257,9 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: i * 0.08 }}
                     whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                    className="group flex gap-4 rounded-xl border border-border bg-card p-5 transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+                    className="shine-effect group flex gap-4 rounded-xl border border-border bg-card p-5 transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 card-hover-lift"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-md group-hover:shadow-primary/25">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
@@ -253,7 +281,7 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
               transition={{ duration: 0.5, delay: 0.3 }}
               className="hidden lg:block"
             >
-              <div className="sticky top-24 overflow-hidden rounded-2xl border border-border shadow-xl">
+              <div className="sticky top-24 overflow-hidden rounded-2xl border border-border shadow-xl ring-1 ring-primary/5">
                 <Image
                   src={course.heroImage}
                   alt={`${course.title} features`}
@@ -304,9 +332,10 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.12 }}
-                className="group rounded-2xl border border-border bg-card p-8 text-center transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                className="shine-effect group rounded-2xl border border-border bg-card p-8 text-center transition-all hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5"
               >
-                <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white shadow-lg shadow-emerald-500/20`}>
+                <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white shadow-lg shadow-emerald-500/20 transition-transform duration-300 group-hover:scale-110 group-hover:shadow-xl group-hover:shadow-emerald-500/30`}>
                   <item.icon className="h-7 w-7" />
                 </div>
                 <h3 className="mt-5 text-lg font-bold text-foreground">
@@ -357,8 +386,8 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
         </div>
       </section>
 
-      {/* Student Success Stories */}
-      <section className="py-16 sm:py-20">
+      {/* Horizontal scrolling testimonials bar */}
+      <section className="overflow-hidden bg-gradient-to-r from-primary/5 via-primary/3 to-primary/5 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -368,16 +397,24 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
               Hear from students who aced their exams with us
             </p>
           </div>
+        </div>
 
-          {/* Desktop: 3 cards in a row */}
-          <div className="mt-12 hidden gap-8 md:grid md:grid-cols-3">
+        {/* Horizontal scrolling testimonial cards */}
+        <div className="mt-12 relative">
+          {/* Fade edges */}
+          <div className="absolute left-0 top-0 bottom-0 z-10 w-12 bg-gradient-to-r from-primary/5 to-transparent pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 z-10 w-12 bg-gradient-to-l from-primary/5 to-transparent pointer-events-none" />
+
+          <div className="flex gap-6 overflow-x-auto px-8 pb-4 snap-x snap-mandatory scrollbar-none" style={{ scrollbarWidth: 'none' }}>
+            <style>{`[style*="scrollbar-width: none"]::-webkit-scrollbar { display: none; }`}</style>
             {testimonials.map((t, i) => (
               <motion.div
                 key={t.name}
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="rounded-2xl border border-border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.08 }}
+                className="shine-effect min-w-[320px] max-w-[340px] flex-shrink-0 snap-start rounded-2xl border border-border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
               >
                 <Quote className="mb-3 h-6 w-6 text-primary/30" />
                 <p className="text-sm leading-relaxed text-foreground/90">
@@ -396,8 +433,8 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
             ))}
           </div>
 
-          {/* Mobile: Carousel */}
-          <div className="mt-12 md:hidden">
+          {/* Mobile carousel (fallback) */}
+          <div className="mt-8 md:hidden">
             <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -430,7 +467,7 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
               <div className="mt-6 flex items-center justify-center gap-3">
                 <button
                   onClick={prevTestimonial}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border transition-colors hover:bg-muted"
+                  className="focus-ring flex h-8 w-8 items-center justify-center rounded-full border border-border transition-all hover:bg-muted hover:border-primary/30"
                   aria-label="Previous testimonial"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -440,8 +477,8 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
                     <button
                       key={i}
                       onClick={() => setTestimonialIdx(i)}
-                      className={`h-2 rounded-full transition-all ${
-                        i === testimonialIdx ? 'w-6 bg-primary' : 'w-2 bg-muted-foreground/30'
+                      className={`focus-ring h-2 rounded-full transition-all duration-300 ${
+                        i === testimonialIdx ? 'w-6 bg-primary' : 'w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50'
                       }`}
                       aria-label={`Go to testimonial ${i + 1}`}
                     />
@@ -449,7 +486,7 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
                 </div>
                 <button
                   onClick={nextTestimonial}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border transition-colors hover:bg-muted"
+                  className="focus-ring flex h-8 w-8 items-center justify-center rounded-full border border-border transition-all hover:bg-muted hover:border-primary/30"
                   aria-label="Next testimonial"
                 >
                   <ChevronRight className="h-4 w-4" />

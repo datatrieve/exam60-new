@@ -17,6 +17,8 @@ import StickyCTA from '@/components/shared/StickyCTA'
 import BackToTopButton from '@/components/shared/BackToTopButton'
 import ScrollProgressBar from '@/components/shared/ScrollProgressBar'
 import NewsletterPopup from '@/components/shared/NewsletterPopup'
+import WhatsAppButton from '@/components/shared/WhatsAppButton'
+import CookieConsent from '@/components/shared/CookieConsent'
 
 // Home sections
 import HeroSection from '@/components/home/HeroSection'
@@ -140,15 +142,24 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      {/* Skip to content link for accessibility */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-lg focus:outline-none"
+      >
+        Skip to content
+      </a>
       <ScrollProgressBar />
       <Header />
-      <main className="flex-1">
+      <main className="flex-1" id="main-content" tabIndex={-1}>
         <PageTransition key={currentPage}>{renderPage()}</PageTransition>
       </main>
       <Footer />
       <StickyCTA />
       <BackToTopButton />
+      <WhatsAppButton />
       <NewsletterPopup />
+      <CookieConsent />
     </div>
   )
 }

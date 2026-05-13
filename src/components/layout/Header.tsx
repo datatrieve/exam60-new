@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { GraduationCap, Menu, X, Shield, Sun, Moon } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { GraduationCap, Menu, X, Shield, Sun, Moon, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
 import { useAppStore, type Page } from '@/lib/store'
@@ -35,6 +36,7 @@ export default function Header() {
         <button
           onClick={() => handleNav('home')}
           className="flex items-center gap-2 transition-opacity hover:opacity-80"
+          aria-label="Mission CS Home"
         >
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <GraduationCap className="h-5 w-5" />
@@ -102,7 +104,7 @@ export default function Header() {
         <div className="flex items-center gap-2 lg:hidden">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" aria-label="Toggle menu">
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Toggle menu</span>
               </Button>
@@ -114,7 +116,17 @@ export default function Header() {
                 </div>
                 <span className="font-bold">Mission CS</span>
               </SheetTitle>
-              <nav className="mt-8 flex flex-col gap-1 px-2">
+              <motion.nav
+                className="mt-8 flex flex-col gap-1 px-2"
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.2}
+                onDragEnd={(_event, info) => {
+                  if (info.offset.x > 100) {
+                    setOpen(false)
+                  }
+                }}
+              >
                 {navLinks.map((link) => (
                   <button
                     key={link.page}
@@ -138,6 +150,17 @@ export default function Header() {
                     Admin Panel
                   </span>
                 </button>
+                <a
+                  href="https://wa.me/919876543210?text=Hi%20Mission%20CS!%20I'm%20interested%20in%20your%20test%20series."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-md px-3 py-2.5 text-left text-sm font-medium text-emerald-600 transition-colors hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-900/20"
+                >
+                  <span className="flex items-center gap-2">
+                    <MessageCircle className="h-4 w-4" />
+                    Chat on WhatsApp
+                  </span>
+                </a>
                 <div className="my-4 border-t border-border" />
                 <a
                   href="https://missioncstestseries.com/cstestseriesschedule"
@@ -159,7 +182,7 @@ export default function Header() {
                     Enroll Now
                   </Button>
                 </a>
-              </nav>
+              </motion.nav>
             </SheetContent>
           </Sheet>
         </div>

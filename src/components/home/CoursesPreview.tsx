@@ -51,6 +51,7 @@ export default function CoursesPreview() {
                     src={course.heroImage}
                     alt={course.title}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className={`object-cover transition-all duration-500 group-hover:scale-110 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
                     onLoad={() => setLoadedImages(prev => new Set(prev).add(course.slug))}
                   />

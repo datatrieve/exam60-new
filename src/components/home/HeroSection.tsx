@@ -149,6 +149,7 @@ export default function HeroSection() {
                 src="/images/hero.png"
                 alt="Mission CS Test Series - India's #1 CS Exam Preparation Platform"
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
                 className="object-cover"
                 priority
               />
