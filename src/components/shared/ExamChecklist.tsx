@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -10,7 +10,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible'
-import { ListChecks, ChevronRight, ChevronLeft, CheckCircle2 } from 'lucide-react'
+import { ListChecks, ChevronRight, ChevronLeft, CheckCircle2, PartyPopper } from 'lucide-react'
 
 const STORAGE_KEY = 'missioncs-exam-checklist'
 
@@ -27,9 +27,64 @@ interface ChecklistState {
   items: boolean[]
 }
 
+const CONFETTI_COLORS = [
+  'bg-emerald-400',
+  'bg-emerald-500',
+  'bg-amber-400',
+  'bg-amber-500',
+  'bg-teal-400',
+  'bg-rose-400',
+  'bg-primary',
+]
+
+function ConfettiEffect() {
+  const particles = useMemo(() =>
+    Array.from({ length: 16 }).map((_, i) => ({
+      id: i,
+      x: (Math.random() - 0.5) * 120,
+      y: -(40 + Math.random() * 60),
+      rotation: Math.random() * 360,
+      color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+      delay: Math.random() * 0.3,
+      size: 4 + Math.random() * 4,
+    })), [])
+
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {particles.map((p) => (
+        <motion.div
+          key={p.id}
+          className={`absolute rounded-full ${p.color}`}
+          style={{
+            width: p.size,
+            height: p.size,
+            top: '50%',
+            left: '50%',
+          }}
+          initial={{ x: 0, y: 0, opacity: 1, scale: 1, rotate: 0 }}
+          animate={{
+            x: p.x,
+            y: p.y,
+            opacity: 0,
+            scale: 0,
+            rotate: p.rotation,
+          }}
+          transition={{
+            duration: 1 + Math.random() * 0.5,
+            delay: p.delay,
+            ease: 'easeOut',
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
 export default function ExamChecklist() {
   const [isOpen, setIsOpen] = useState(false)
   const [checked, setChecked] = useState<boolean[]>(new Array(defaultItems.length).fill(false))
+  const [showConfetti, setShowConfetti] = useState(false)
+  const [wasAlreadyComplete, setWasAlreadyComplete] = useState(false)
 
   useEffect(() => {
     const loadState = () => {
@@ -39,6 +94,9 @@ export default function ExamChecklist() {
           const data: ChecklistState = JSON.parse(stored)
           if (data.items && data.items.length === defaultItems.length) {
             setChecked(data.items)
+            if (data.items.every(Boolean)) {
+              setWasAlreadyComplete(true)
+            }
           }
         }
       } catch {
@@ -61,6 +119,11 @@ export default function ExamChecklist() {
       const next = [...prev]
       next[index] = !next[index]
       saveState(next)
+      // Check if just reached 100%
+      if (next.every(Boolean) && !prev.every(Boolean)) {
+        setShowConfetti(true)
+        setTimeout(() => setShowConfetti(false), 2000)
+      }
       return next
     })
   }
@@ -70,6 +133,7 @@ export default function ExamChecklist() {
   const percentage = Math.round((completedCount / total) * 100)
   const circumference = 2 * Math.PI * 36
   const strokeDashoffset = circumference - (percentage / 100) * circumference
+  const isComplete = percentage === 100
 
   return (
     <div className="fixed right-0 top-1/2 z-40 -translate-y-1/2">
@@ -84,7 +148,7 @@ export default function ExamChecklist() {
               className="overflow-hidden"
             >
               <CollapsibleContent asChild>
-                <div className="h-full rounded-l-2xl border border-r-0 border-border bg-card p-5 shadow-xl shadow-primary/5">
+                <div className="glass h-full rounded-l-2xl border border-r-0 border-primary/10 bg-card/80 p-5 shadow-xl shadow-primary/5">
                   <div className="mb-4 flex items-center justify-between">
                     <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
                       <ListChecks className="h-4 w-4 text-primary" />
@@ -95,10 +159,16 @@ export default function ExamChecklist() {
                     </span>
                   </div>
 
-                  {/* Progress ring */}
-                  <div className="mb-4 flex items-center gap-4">
-                    <div className="relative h-20 w-20 shrink-0">
+                  {/* Progress ring with gradient */}
+                  <div className="relative mb-4 flex items-center gap-4">
+                    <div className={`relative h-20 w-20 shrink-0 ${percentage > 50 ? 'progress-ring-glow' : ''}`}>
                       <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80">
+                        <defs>
+                          <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#10b981" />
+                            <stop offset="100%" stopColor="#34d399" />
+                          </linearGradient>
+                        </defs>
                         <circle
                           cx="40"
                           cy="40"
@@ -113,33 +183,84 @@ export default function ExamChecklist() {
                           cy="40"
                           r="36"
                           fill="none"
-                          stroke="currentColor"
+                          stroke="url(#progress-gradient)"
                           strokeWidth="5"
                           strokeLinecap="round"
-                          className="text-primary"
                           strokeDasharray={circumference}
                           initial={{ strokeDashoffset: circumference }}
                           animate={{ strokeDashoffset }}
                           transition={{ duration: 0.5 }}
                         />
                       </svg>
-                      <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="absolute inset-0 flex flex-col items-center justify-center">
                         <span className="text-lg font-bold text-foreground">{percentage}%</span>
+                        {isComplete && (
+                          <PartyPopper className="mt-0.5 h-3 w-3 text-primary" />
+                        )}
                       </div>
                     </div>
                     <div className="flex-1 space-y-2">
                       <Progress value={percentage} className="h-2" />
-                      <p className="text-xs text-muted-foreground">
-                        {percentage === 100 ? '🎉 All done! You\'re ready!' : `${total - completedCount} task${total - completedCount !== 1 ? 's' : ''} remaining`}
-                      </p>
+                      <AnimatePresence mode="wait">
+                        <motion.p
+                          key={isComplete ? 'complete' : 'remaining'}
+                          initial={{ opacity: 0, y: 5 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -5 }}
+                          transition={{ duration: 0.2 }}
+                          className="text-xs text-muted-foreground"
+                        >
+                          {isComplete
+                            ? ''
+                            : `${total - completedCount} task${total - completedCount !== 1 ? 's' : ''} remaining`}
+                        </motion.p>
+                      </AnimatePresence>
                     </div>
                   </div>
 
-                  {/* Checklist items */}
+                  {/* Celebration text */}
+                  <AnimatePresence>
+                    {isComplete && !wasAlreadyComplete && (
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.8 }}
+                        transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                        className="mb-3 flex items-center justify-center gap-1.5"
+                      >
+                        <PartyPopper className="h-4 w-4 text-primary" />
+                        <span className="text-sm font-bold gradient-text">
+                          All tasks completed! 🎉
+                        </span>
+                      </motion.div>
+                    )}
+                    {isComplete && wasAlreadyComplete && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="mb-3 flex items-center justify-center gap-1.5"
+                      >
+                        <CheckCircle2 className="h-4 w-4 text-primary" />
+                        <span className="text-sm font-bold gradient-text">
+                          All tasks completed! 🎉
+                        </span>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Confetti effect */}
+                  <AnimatePresence>
+                    {showConfetti && <ConfettiEffect />}
+                  </AnimatePresence>
+
+                  {/* Checklist items with staggered animation */}
                   <div className="space-y-2">
                     {defaultItems.map((item, i) => (
                       <motion.label
                         key={item}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.3, delay: i * 0.05 }}
                         className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 transition-all ${
                           checked[i]
                             ? 'border-primary/20 bg-primary/5'
@@ -160,7 +281,13 @@ export default function ExamChecklist() {
                           {item}
                         </span>
                         {checked[i] && (
-                          <CheckCircle2 className="ml-auto h-3.5 w-3.5 text-primary" />
+                          <motion.div
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+                          >
+                            <CheckCircle2 className="ml-auto h-3.5 w-3.5 text-primary" />
+                          </motion.div>
                         )}
                       </motion.label>
                     ))}

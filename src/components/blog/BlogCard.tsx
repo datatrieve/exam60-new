@@ -23,6 +23,16 @@ interface Blog {
 
 const categoryTags = ['All', 'CSEET', 'CS Executive', 'CS Professional', 'Tips & Guides', 'Bookmarked']
 
+// Deterministic pseudo-random bookmark count based on slug
+function getBookmarkCount(slug: string): number {
+  let hash = 0
+  for (let i = 0; i < slug.length; i++) {
+    hash = ((hash << 5) - hash) + slug.charCodeAt(i)
+    hash |= 0
+  }
+  return Math.abs(hash) % 30 + 5
+}
+
 function getBookmarks(): string[] {
   try {
     return JSON.parse(localStorage.getItem('missioncs-bookmarks') || '[]')
@@ -44,6 +54,7 @@ export function BlogPage() {
   const [activeCategory, setActiveCategory] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
   const [bookmarks, setBookmarks] = useState<string[]>([])
+  const [bookmarkAnimation, setBookmarkAnimation] = useState<string | null>(null)
 
   useEffect(() => {
     fetch('/api/blogs')
@@ -68,6 +79,11 @@ export function BlogPage() {
       : [...bookmarks, slug]
     localStorage.setItem('missioncs-bookmarks', JSON.stringify(updated))
     setBookmarks(updated)
+    // Animate bookmark icon on add
+    if (!bookmarks.includes(slug)) {
+      setBookmarkAnimation(slug)
+      setTimeout(() => setBookmarkAnimation(null), 400)
+    }
   }
 
   const filtered = useMemo(() => {
@@ -119,22 +135,22 @@ export function BlogPage() {
 
       {/* Category filter chips */}
       <div className="mt-8 flex flex-wrap items-center gap-2">
-        {bookmarks.length > 0 && (
-          <span className="mr-1 text-xs font-medium text-amber-600">
-            <BookmarkCheck className="inline h-3 w-3" /> {bookmarks.length} bookmarked
-          </span>
-        )}
         {categoryTags.map((tag) => (
           <button
             key={tag}
             onClick={() => setActiveCategory(tag)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
+            className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
               activeCategory === tag
                 ? 'bg-primary text-primary-foreground shadow-sm'
                 : 'bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground'
             }`}
           >
             {tag}
+            {tag === 'Bookmarked' && bookmarks.length > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 text-[9px] font-bold text-white">
+                {bookmarks.length}
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -204,10 +220,16 @@ export function BlogPage() {
                   transition={{ duration: 0.3, delay: i * 0.06 }}
                   className="group relative overflow-hidden rounded-xl border border-border bg-card transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
                 >
-                  {/* Bookmark button on card */}
-                  <button
+                  {/* Bookmark button on card with bounce animation */}
+                  <motion.button
                     onClick={(e) => toggleBookmark(blog.slug, e)}
-                    className="focus-ring absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-white/80 text-muted-foreground opacity-0 backdrop-blur-sm transition-all group-hover:opacity-100 hover:border-amber-300 hover:text-amber-600 dark:bg-black/60"
+                    animate={
+                      bookmarkAnimation === blog.slug
+                        ? { scale: [1, 1.4, 0.9, 1.2, 1] }
+                        : { scale: 1 }
+                    }
+                    transition={{ duration: 0.4, ease: 'easeInOut' }}
+                    className={`focus-ring absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-white/80 text-muted-foreground backdrop-blur-sm transition-all ${isBookmarked ? 'opacity-100 !border-amber-300 !text-amber-500' : 'opacity-0 group-hover:opacity-100 hover:border-amber-300 hover:text-amber-600'} dark:bg-black/60`}
                     aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark article'}
                   >
                     {isBookmarked ? (
@@ -215,7 +237,7 @@ export function BlogPage() {
                     ) : (
                       <Bookmark className="h-4 w-4" />
                     )}
-                  </button>
+                  </motion.button>
                   {blog.featured_image ? (
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <Image
@@ -268,10 +290,16 @@ export function BlogPage() {
                         Read More
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Button>
-                      <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                        <Clock className="h-3 w-3" />
-                        {readTime} min read
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                          <Bookmark className="h-3 w-3" />
+                          {getBookmarkCount(blog.slug)} bookmarks
+                        </span>
+                        <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                          <Clock className="h-3 w-3" />
+                          {readTime} min read
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </motion.div>

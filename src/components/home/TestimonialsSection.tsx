@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useState, useRef } from 'react'
+import { motion, useInView } from 'framer-motion'
 import { ShieldCheck } from 'lucide-react'
 import StarRating from '@/components/shared/StarRating'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -15,9 +15,18 @@ interface Review {
   isFeatured: boolean
 }
 
+const avatarGradients = [
+  'from-emerald-400 to-emerald-600',
+  'from-amber-400 to-amber-600',
+  'from-teal-400 to-teal-600',
+  'from-rose-400 to-rose-600',
+]
+
 export default function TestimonialsSection() {
   const [reviews, setReviews] = useState<Review[]>([])
   const [loading, setLoading] = useState(true)
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-60px' })
 
   useEffect(() => {
     fetch('/api/reviews')
@@ -87,14 +96,14 @@ export default function TestimonialsSection() {
     <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl gradient-text">
             What Our Students Say
           </h2>
           <p className="mt-3 text-muted-foreground">
             Real reviews from students who have achieved success with Mission CS.
           </p>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div ref={ref} className="mt-12 grid gap-6 md:grid-cols-2">
           {loading
             ? Array.from({ length: 4 }).map((_, i) => (
                 <div
@@ -114,10 +123,11 @@ export default function TestimonialsSection() {
             : reviews.map((review, i) => (
                 <motion.div
                   key={review.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: i * 0.1 }}
-                  className="border-accent-left relative rounded-xl border border-border bg-card p-6"
+                  initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                  animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                  className="border-accent-left card-hover-lift relative rounded-xl border border-border bg-card p-6"
                 >
                   {/* Large faded quotation mark */}
                   <span className="pointer-events-none absolute top-2 left-4 select-none text-[5rem] font-serif leading-none text-primary/5">
@@ -136,7 +146,8 @@ export default function TestimonialsSection() {
                     </p>
                     <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+                        {/* Avatar with gradient background and initials */}
+                        <div className={`flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br ${avatarGradients[i % avatarGradients.length]} text-sm font-bold text-white shadow-md`}>
                           {review.authorName
                             .split(' ')
                             .map((n) => n[0])
@@ -147,12 +158,19 @@ export default function TestimonialsSection() {
                             <p className="text-sm font-semibold text-foreground">
                               {review.authorName}
                             </p>
+                            {/* Verified green dot */}
+                            <span className="relative flex h-2.5 w-2.5" title="Verified Student">
+                              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <p className="text-xs text-muted-foreground">Student</p>
                             <span className="inline-flex items-center gap-0.5 rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
                               <ShieldCheck className="h-2.5 w-2.5" />
                               Verified
                             </span>
                           </div>
-                          <p className="text-xs text-muted-foreground">Student</p>
                         </div>
                       </div>
                       <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">

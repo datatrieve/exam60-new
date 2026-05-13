@@ -654,3 +654,124 @@ textarea:focus-visible {
 .dark .scroll-progress-glow {
   box-shadow: 0 0 8px oklch(0.65 0.17 163 / 0.6), 0 0 16px oklch(0.65 0.17 163 / 0.3);
 }
+
+/* ============================
+   Round 4 Styling Additions
+   ============================ */
+
+/* Notification gradient left border */
+.notification-gradient-border {
+  position: relative;
+  border-left: 3px solid transparent;
+  border-image: linear-gradient(to bottom, var(--primary), oklch(0.65 0.17 163)) 1;
+}
+
+/* Shine sweep animation for banners */
+@keyframes shine-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.shine-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.shine-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  animation: shine-sweep 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.dark .shine-sweep::after {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+}
+
+/* Typing dots animation */
+@keyframes typing-dots {
+  0%, 20% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+  80%, 100% { opacity: 0.2; transform: scale(0.8); }
+}
+
+.typing-dots span {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: typing-dots 1.4s ease-in-out infinite;
+}
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.dark .typing-dots span {
+  background: oklch(0.65 0.17 163);
+}
+
+/* Confetti particle effect */
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) translateX(var(--confetti-x, 20px)) rotate(360deg) scale(0);
+  }
+}
+
+.confetti-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: confetti-fall 1.2s ease-out forwards;
+}
+
+/* Progress ring glow */
+.progress-ring-glow {
+  filter: drop-shadow(0 0 8px oklch(0.596 0.145 163.225 / 0.4));
+}
+
+.dark .progress-ring-glow {
+  filter: drop-shadow(0 0 8px oklch(0.65 0.17 163 / 0.35));
+}
+
+/* Gradient animated banner background */
+@keyframes gradient-bg-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.gradient-bg-animate {
+  background-size: 200% 200%;
+  animation: gradient-bg-shift 8s ease infinite;
+}
+
+/* Pulse animation for running timer icon */
+@keyframes icon-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.85; }
+}
+
+.icon-pulse {
+  animation: icon-pulse 1.5s ease-in-out infinite;
+}
+
+/* Dismiss button rotation on hover */
+.dismiss-rotate:hover {
+  transform: rotate(90deg);
+}
+.dismiss-rotate {
+  transition: transform 0.3s ease;
+}

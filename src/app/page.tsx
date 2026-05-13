@@ -19,6 +19,8 @@ import ScrollProgressBar from '@/components/shared/ScrollProgressBar'
 import NewsletterPopup from '@/components/shared/NewsletterPopup'
 import WhatsAppButton from '@/components/shared/WhatsAppButton'
 import CookieConsent from '@/components/shared/CookieConsent'
+import KeyboardShortcuts from '@/components/shared/KeyboardShortcuts'
+import StudyStats from '@/components/shared/StudyStats'
 
 // Shared global components
 import AnnouncementBanner from '@/components/shared/AnnouncementBanner'
@@ -35,6 +37,7 @@ import FeaturesGrid from '@/components/home/FeaturesGrid'
 import CoursesPreview from '@/components/home/CoursesPreview'
 import TestimonialsSection from '@/components/home/TestimonialsSection'
 import SuccessStoriesSection from '@/components/home/SuccessStoriesSection'
+import LeaderboardSection from '@/components/home/LeaderboardSection'
 import CTASection from '@/components/home/CTASection'
 import ComparePlansSection from '@/components/home/ComparePlansSection'
 import ContactSection from '@/components/home/ContactSection'
@@ -42,6 +45,7 @@ import GuideSection from '@/components/home/GuideSection'
 
 // Course pages
 import CoursePageTemplate from '@/components/courses/CoursePageTemplate'
+import QuickQuiz from '@/components/courses/QuickQuiz'
 
 // Content pages
 import { ReviewsPage } from '@/components/reviews/ReviewCard'
@@ -86,6 +90,7 @@ function HomePage() {
       <CoursesPreview />
       <TestimonialsSection />
       <SuccessStoriesSection />
+      <LeaderboardSection />
       <CTASection />
       <ContactSection />
       <ComparePlansSection />
@@ -99,6 +104,7 @@ function CSEETPage() {
   return (
     <>
       <CoursePageTemplate course={course} />
+      <QuickQuiz course={course} />
       <ExamChecklist />
       <StudyTimer />
     </>
@@ -110,6 +116,7 @@ function CSExecutivePage() {
   return (
     <>
       <CoursePageTemplate course={course} />
+      <QuickQuiz course={course} />
       <ExamChecklist />
       <StudyTimer />
     </>
@@ -121,6 +128,7 @@ function CSProfessionalPage() {
   return (
     <>
       <CoursePageTemplate course={course} />
+      <QuickQuiz course={course} />
       <ExamChecklist />
       <StudyTimer />
     </>
@@ -183,6 +191,8 @@ export default function Home() {
       <Footer />
       <StickyCTA />
       <BackToTopButton />
+      <KeyboardShortcuts />
+      <StudyStats />
       <WhatsAppButton />
       <SocialProofNotification />
       <NewsletterPopup />

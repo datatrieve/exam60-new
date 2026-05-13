@@ -35,15 +35,25 @@ export default function TestimonialForm() {
   const [photo, setPhoto] = useState<File | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [success, setSuccess] = useState(false)
+  const [email, setEmail] = useState('')
   const { toast } = useToast()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
-    if (!name.trim() || !course || rating === 0 || !review.trim()) {
+    if (!name.trim() || !email.trim() || !course || rating === 0 || !review.trim()) {
       toast({
         title: 'Please fill all required fields',
-        description: 'Name, course, rating, and review are required.',
+        description: 'Name, email, course, rating, and review are required.',
+        variant: 'destructive',
+      })
+      return
+    }
+
+    if (!email.includes('@')) {
+      toast({
+        title: 'Invalid email',
+        description: 'Please enter a valid email address.',
         variant: 'destructive',
       })
       return
@@ -60,6 +70,20 @@ export default function TestimonialForm() {
 
     setSubmitting(true)
     try {
+      // Submit to testimonials API
+      await fetch('/api/testimonials', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          courseType: course,
+          rating,
+          review: review.trim(),
+        }),
+      })
+
+      // Also submit as a review for admin approval
       await fetch('/api/admin/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -80,6 +104,7 @@ export default function TestimonialForm() {
 
       setTimeout(() => {
         setName('')
+        setEmail('')
         setCourse('')
         setRating(0)
         setReview('')
@@ -99,6 +124,7 @@ export default function TestimonialForm() {
 
   const reset = () => {
     setName('')
+    setEmail('')
     setCourse('')
     setRating(0)
     setReview('')
@@ -173,6 +199,18 @@ export default function TestimonialForm() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your full name"
+                  className="focus-ring"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="testimonial-email">Email *</Label>
+                <Input
+                  id="testimonial-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="your.email@example.com"
                   className="focus-ring"
                 />
               </div>

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { GraduationCap, Menu, X, Shield, Sun, Moon, MessageCircle } from 'lucide-react'
+import NotificationBell from '@/components/shared/NotificationBell'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
 import { useAppStore, type Page } from '@/lib/store'
@@ -71,7 +72,8 @@ export default function Header() {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
+          <NotificationBell />
           <button
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             className="relative rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"

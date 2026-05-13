@@ -7,7 +7,7 @@ import { X, Megaphone } from 'lucide-react'
 const STORAGE_KEY = 'missioncs-announcement-dismissed'
 const DISMISS_DURATION = 7 * 24 * 60 * 60 * 1000 // 7 days
 
-const defaultMessage = '📢 New batch starting! Enroll now and get 20% off with code MISSIONCS'
+const defaultMessage = 'New batch starting! Enroll now and get 20% off with code MISSIONCS'
 
 export default function AnnouncementBanner() {
   const [visible, setVisible] = useState(false)
@@ -49,29 +49,33 @@ export default function AnnouncementBanner() {
           animate={{ height: 'auto', opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.3, ease: 'easeInOut' }}
-          className="relative overflow-hidden bg-gradient-to-r from-primary to-emerald-600"
+          className="relative overflow-hidden border-l-4 border-l-primary/60 gradient-bg-animate bg-gradient-to-r from-primary/10 via-emerald-500/10 to-primary/10"
         >
-          {/* Decorative shimmer */}
+          {/* Shine sweep effect */}
+          <div className="shine-sweep absolute inset-0" />
+
+          {/* Additional decorative shimmer */}
           <motion.div
             className="absolute inset-0"
             animate={{
               background: [
-                'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%)',
-                'linear-gradient(90deg, transparent 50%, rgba(255,255,255,0.15) 100%, transparent 100%)',
+                'linear-gradient(90deg, transparent 0%, rgba(16,185,129,0.06) 50%, transparent 100%)',
+                'linear-gradient(90deg, transparent 50%, rgba(16,185,129,0.1) 100%, transparent 100%)',
               ],
               backgroundPosition: ['0% 0%', '200% 0%'],
             }}
-            transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+            transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
             style={{ backgroundSize: '200% 100%' }}
           />
+
           <div className="relative flex items-center justify-center gap-3 px-4 py-2.5 text-center">
-            <Megaphone className="hidden h-4 w-4 shrink-0 text-primary-foreground/80 sm:block" />
-            <p className="text-sm font-medium text-primary-foreground sm:text-base">
-              {defaultMessage}
+            <Megaphone className="hidden h-4 w-4 shrink-0 text-primary sm:block" />
+            <p className="gradient-text text-sm font-semibold sm:text-base">
+              📢 {defaultMessage}
             </p>
             <button
               onClick={handleDismiss}
-              className="focus-ring absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-primary-foreground/70 transition-colors hover:bg-primary-foreground/20 hover:text-primary-foreground"
+              className="dismiss-rotate focus-ring absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground/70 transition-colors hover:bg-primary/10 hover:text-foreground"
               aria-label="Dismiss announcement"
             >
               <X className="h-4 w-4" />
