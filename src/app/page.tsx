@@ -1,0 +1,140 @@
+'use client'
+
+import { useEffect } from 'react'
+import { useAppStore } from '@/lib/store'
+import { COURSES } from '@/lib/constants'
+import {
+  generateCourseSchema,
+  generateOrganizationSchema,
+  injectSchema,
+} from '@/lib/schemas'
+
+// Layout
+import Header from '@/components/layout/Header'
+import Footer from '@/components/layout/Footer'
+import PageTransition from '@/components/shared/PageTransition'
+import StickyCTA from '@/components/shared/StickyCTA'
+
+// Home sections
+import HeroSection from '@/components/home/HeroSection'
+import StatsBar from '@/components/home/StatsBar'
+import FeaturesGrid from '@/components/home/FeaturesGrid'
+import CoursesPreview from '@/components/home/CoursesPreview'
+import TestimonialsSection from '@/components/home/TestimonialsSection'
+import CTASection from '@/components/home/CTASection'
+import GuideSection from '@/components/home/GuideSection'
+
+// Course pages
+import CoursePageTemplate from '@/components/courses/CoursePageTemplate'
+
+// Content pages
+import { ReviewsPage } from '@/components/reviews/ReviewCard'
+import { FAQPage, FAQAccordion } from '@/components/faqs/FAQAccordion'
+import { BlogPage } from '@/components/blog/BlogCard'
+import { BlogDetail } from '@/components/blog/BlogDetail'
+
+// Admin
+import AdminDashboard from '@/components/admin/AdminDashboard'
+import { AdminBlogList } from '@/components/admin/BlogManager'
+import { AdminBlogCreate, AdminBlogEdit } from '@/components/admin/BlogEditor'
+import { AdminFAQManager } from '@/components/admin/FAQManager'
+import { AdminReviewManager } from '@/components/admin/ReviewManager'
+
+function HomePage() {
+  // Inject JSON-LD schemas
+  useEffect(() => {
+    const cleanups: (() => void)[] = []
+
+    // Organization schema
+    cleanups.push(injectSchema(generateOrganizationSchema()) || (() => {}))
+
+    // Course schemas
+    COURSES.forEach((course) => {
+      const schema = generateCourseSchema(course.slug)
+      if (schema) {
+        cleanups.push(injectSchema(schema) || (() => {}))
+      }
+    })
+
+    return () => {
+      cleanups.forEach((cleanup) => cleanup())
+    }
+  }, [])
+
+  return (
+    <>
+      <HeroSection />
+      <StatsBar />
+      <FeaturesGrid />
+      <CoursesPreview />
+      <TestimonialsSection />
+      <CTASection />
+      <GuideSection />
+    </>
+  )
+}
+
+function CSEETPage() {
+  const course = COURSES.find((c) => c.slug === 'cseet')!
+  return <CoursePageTemplate course={course} />
+}
+
+function CSExecutivePage() {
+  const course = COURSES.find((c) => c.slug === 'cs-executive')!
+  return <CoursePageTemplate course={course} />
+}
+
+function CSProfessionalPage() {
+  const course = COURSES.find((c) => c.slug === 'cs-professional')!
+  return <CoursePageTemplate course={course} />
+}
+
+export default function Home() {
+  const { currentPage } = useAppStore()
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'home':
+        return <HomePage />
+      case 'cseet':
+        return <CSEETPage />
+      case 'cs-executive':
+        return <CSExecutivePage />
+      case 'cs-professional':
+        return <CSProfessionalPage />
+      case 'reviews':
+        return <ReviewsPage />
+      case 'faqs':
+        return <FAQPage />
+      case 'blog':
+        return <BlogPage />
+      case 'blog-detail':
+        return <BlogDetail />
+      case 'admin':
+        return <AdminDashboard />
+      case 'admin-blogs':
+        return <AdminBlogList />
+      case 'admin-blog-create':
+        return <AdminBlogCreate />
+      case 'admin-blog-edit':
+        return <AdminBlogEdit />
+      case 'admin-faqs':
+        return <AdminFAQManager />
+      case 'admin-reviews':
+        return <AdminReviewManager />
+      default:
+        return <HomePage />
+    }
+  }
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Header />
+      <main className="flex-1">
+        <PageTransition key={currentPage}>{renderPage()}</PageTransition>
+      </main>
+      <Footer />
+      <StickyCTA />
+    </div>
+  )
+}

@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Blog {
+  id             String   @id @default(cuid())
+  title          String
+  slug           String   @unique
+  content        String
+  featured_image String?
+  meta_title     String?
+  meta_description String?
+  status         String   @default("draft")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model FAQ {
+  id         String   @id @default(cuid())
+  question   String
+  answer     String
+  courseType String   @default("general")
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  authorName   String
+  authorImage  String?
+  reviewBody   String
+  rating       Float    @default(5.0)
+  courseType   String   @default("cseet")
+  datePublished DateTime @default(now())
+  isFeatured   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Course {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  title         String
+  subtitle      String?
+  description   String
+  heroImage     String?
+  banner        String?
+  metaTitle     String?
+  metaDescription String?
+  features      String   @default("[]")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  plans         CoursePlan[]
+}
+
+model CoursePlan {
+  id          String   @id @default(cuid())
+  courseId    String
+  name        String
+  slug        String
+  price       Float
+  originalPrice Float?
+  features    String   @default("[]")
+  isPopular   Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
