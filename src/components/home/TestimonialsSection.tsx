@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Star, Quote } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 import StarRating from '@/components/shared/StarRating'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useAppStore } from '@/lib/store'
 
 interface Review {
   id: string
@@ -118,36 +117,48 @@ export default function TestimonialsSection() {
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: i * 0.1 }}
-                  className="relative rounded-xl border border-border bg-card p-6"
+                  className="border-accent-left relative rounded-xl border border-border bg-card p-6"
                 >
-                  <Quote className="absolute top-4 right-4 h-8 w-8 text-primary/10" />
-                  <div className="flex items-center gap-2">
-                    <StarRating rating={review.rating} size="sm" />
-                    <span className="text-xs font-medium text-muted-foreground">
-                      {review.rating}/5
-                    </span>
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-foreground/90">
-                    &ldquo;{review.reviewBody}&rdquo;
-                  </p>
-                  <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
-                        {review.authorName
-                          .split(' ')
-                          .map((n) => n[0])
-                          .join('')}
-                      </div>
-                      <div>
-                        <p className="text-sm font-semibold text-foreground">
-                          {review.authorName}
-                        </p>
-                        <p className="text-xs text-muted-foreground">Student</p>
-                      </div>
+                  {/* Large faded quotation mark */}
+                  <span className="pointer-events-none absolute top-2 left-4 select-none text-[5rem] font-serif leading-none text-primary/5">
+                    &ldquo;
+                  </span>
+
+                  <div className="relative z-10">
+                    <div className="flex items-center gap-2">
+                      <StarRating rating={review.rating} size="sm" />
+                      <span className="text-xs font-medium text-muted-foreground">
+                        {review.rating}/5
+                      </span>
                     </div>
-                    <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-                      {courseLabel(review.courseType)}
-                    </span>
+                    <p className="mt-4 text-sm leading-relaxed text-foreground/90">
+                      &ldquo;{review.reviewBody}&rdquo;
+                    </p>
+                    <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+                          {review.authorName
+                            .split(' ')
+                            .map((n) => n[0])
+                            .join('')}
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <p className="text-sm font-semibold text-foreground">
+                              {review.authorName}
+                            </p>
+                            <span className="inline-flex items-center gap-0.5 rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                              <ShieldCheck className="h-2.5 w-2.5" />
+                              Verified
+                            </span>
+                          </div>
+                          <p className="text-xs text-muted-foreground">Student</p>
+                        </div>
+                      </div>
+                      <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                        {courseLabel(review.courseType)}
+                      </span>
+                    </div>
                   </div>
                 </motion.div>
               ))}

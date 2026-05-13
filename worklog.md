@@ -268,3 +268,87 @@ Admin Dashboard, Admin Blog List/Create/Edit, Admin FAQ Manager, Admin Review Ma
 2. Rich text editor: consider upgrading @mdxeditor/editor integration for better WYSIWYG
 3. Blog images: base64 in DB works but may bloat - consider compression pipeline
 4. Next: Add analytics, PWA support, contact form, accessibility audit, API rate limiting
+
+---
+Task ID: 5 (New Features)
+Agent: fullstack-developer (frontend)
+Task: Add scroll progress bar, contact section, newsletter popup, exam countdown, blog editor preview
+
+Work Log:
+- Created ScrollProgressBar (src/components/shared/ScrollProgressBar.tsx):
+  Fixed 3px progress bar at top of viewport (z-60 above header), emerald gradient, uses requestAnimationFrame for performance, smooth CSS transition, zero lint issues
+- Created ContactSection (src/components/home/ContactSection.tsx):
+  Contact form with Name, Email (validation), Phone, Course Interest (Select), Message fields; Submit POSTs to /api/admin/contact with success toast; Contact info cards (Email, Phone, WhatsApp, Location) with icons; Map placeholder div; Gradient background with decorative blurs; Mobile-responsive (form left, info right on desktop)
+- Created NewsletterPopup (src/components/shared/NewsletterPopup.tsx):
+  Slide-in from bottom-right after 15s delay using framer-motion; Glass morphism card with Mail icon, "Stay Updated!" heading, email input, subscribe button; localStorage flag `missioncs-newsletter-dismissed` to prevent re-showing; Success toast on subscribe
+- Created ExamCountdown (src/components/shared/ExamCountdown.tsx):
+  Countdown to December 2025 CS exam; Shows Days, Hours, Minutes, Seconds with key-based flip animation; Uses requestAnimationFrame for live updates; Added to CoursePageTemplate below promo banner
+- Enhanced BlogEditor (src/components/admin/BlogEditor.tsx):
+  Added "Preview" toggle button (Eye/EyeOff icons) on Content card header in both Create and Edit; Preview panel renders HTML via dangerouslySetInnerHTML with prose styling; Scrollable container (max-h-[600px]); Shows placeholder text when no content
+- Updated page.tsx:
+  Added ScrollProgressBar as first child of root div (above Header); Added NewsletterPopup as last child (after BackToTopButton); Added ContactSection to HomePage after CTASection, before ComparePlansSection
+
+Stage Summary:
+- 4 new components created (ScrollProgressBar, ContactSection, NewsletterPopup, ExamCountdown)
+- 2 existing components modified (BlogEditor, CoursePageTemplate)
+- 1 page file modified (page.tsx - new imports + component placement)
+- Zero lint errors confirmed
+
+---
+Task ID: 4 (Visual Styling Polish)
+Agent: fullstack-developer (frontend)
+Task: Major visual styling polish across site - hero redesign, component enhancements, CSS utilities
+
+Work Log:
+- Enhanced globals.css with comprehensive custom animations and utilities:
+  - .text-gradient utility (foreground-to-primary text gradient)
+  - @keyframes blob + .animate-blob (floating gradient blob animation with delay variants)
+  - @keyframes marquee + .animate-marquee (horizontal auto-scroll marquee)
+  - @keyframes shimmer-bg + .animate-shimmer-bg (image placeholder shimmer)
+  - .glass (glass morphism with light/dark mode support)
+  - .number-badge::before (large decorative background numbers)
+  - @keyframes pulse-glow + .animate-pulse-glow (subtle glow on completed counters)
+  - @keyframes ring-pulse + .animate-ring-pulse (ring animation for avatars)
+  - .gradient-divider (thin gradient line separator)
+  - .border-accent-left (left gradient border accent for cards)
+- Completely redesigned HeroSection (src/components/home/HeroSection.tsx):
+  - Added 3 animated gradient blobs (emerald, amber, teal) with blur behind hero
+  - Replaced simple badge with gradient pill (primary to primary-600) + Sparkles icon + ring-pulse animation
+  - Increased H1 to text-5xl sm:text-6xl lg:text-7xl with .text-gradient effect and glow drop-shadow
+  - Added testimonial marquee carousel (3 static testimonials, auto-scrolling, duplicated 4x for seamless loop)
+  - Enlarged ranker avatars to h-10 w-10 with gradient backgrounds (emerald/amber/rose/teal) and ring-pulse animations
+  - Enhanced CTA button with shadow-lg shadow-primary/25
+- Enhanced StatsBar (src/components/home/StatsBar.tsx):
+  - Added stat-specific icons (Users, FileText, Clock, Trophy)
+  - Added glass morphism card effect around each stat (.glass class)
+  - Added pulse-glow animation on numbers after counting completes
+  - Added vertical/horizontal separators between stats
+- Enhanced FeaturesGrid (src/components/home/FeaturesGrid.tsx):
+  - Added subtle gradient hover effect on icon backgrounds (primary/10 → primary/20)
+  - Added bottom border accent line (gradient from-primary to-transparent) on card hover
+  - Added decorative number badges ("01", "02", etc.) positioned behind cards via .number-badge
+  - Added "Learn More →" link at bottom of each card (navigates to corresponding course page)
+- Enhanced TestimonialsSection (src/components/home/TestimonialsSection.tsx):
+  - Added large faded quotation mark (") in top-left background (text-primary/5, 5rem)
+  - StarRating already uses text-amber-400 (confirmed)
+  - Added "Verified Student" badge with ShieldCheck icon next to author name
+  - Added left border accent (4px gradient from-primary to-transparent) via .border-accent-left
+  - Removed unused Quote icon import and useAppStore import
+- Enhanced CoursesPreview (src/components/home/CoursesPreview.tsx):
+  - Added shimmer loading placeholder (animate-shimmer-bg) with image load state tracking
+  - Added "Starting at ₹XXX" price tag overlay badge on image bottom-left (white/90 bg)
+  - Added "Popular" (amber gradient) and "New" (primary gradient) badges on course cards
+  - Added hover effect: scale-105 with shadow-xl and shadow-primary/10 increase
+  - Enhanced image hover to scale-110
+- Enhanced Footer (src/components/layout/Footer.tsx):
+  - Added newsletter signup section with email Input + Subscribe button above footer content
+  - Added description text and success state feedback
+  - Added social media icons (Instagram, Twitter/X, LinkedIn, YouTube) with SVG components
+  - Added gradient divider between newsletter and main footer (.gradient-divider)
+  - Added "Made with ❤️ in India" text in bottom bar
+  - Icons have hover effects (border-primary, bg-primary/10, text-primary)
+
+Stage Summary:
+- 7 files modified (globals.css, HeroSection, StatsBar, FeaturesGrid, TestimonialsSection, CoursesPreview, Footer)
+- All enhancements use CSS custom animations, shadcn/ui components, emerald green primary theme
+- Zero lint errors confirmed

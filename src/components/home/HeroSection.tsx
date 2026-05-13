@@ -3,16 +3,29 @@
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { ArrowRight, Play } from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
 import { ENROLL_URL } from '@/lib/constants'
 import { useAppStore } from '@/lib/store'
+
+const testimonials = [
+  { name: 'Priya S.', text: 'Cleared CSEET in first attempt!', course: 'CSEET' },
+  { name: 'Rahul M.', text: 'Secured AIR 45 in CS Executive', course: 'CS Executive' },
+  { name: 'Ananya G.', text: 'Best test series for CS Pro!', course: 'CS Professional' },
+]
 
 export default function HeroSection() {
   const { navigate } = useAppStore()
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/5">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
+      {/* Animated gradient blobs */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="animate-blob absolute -top-24 -left-24 h-96 w-96 rounded-full bg-primary/20 blur-[100px]" />
+        <div className="animate-blob animation-delay-2000 absolute top-1/4 -right-24 h-80 w-80 rounded-full bg-amber-400/15 blur-[100px]" />
+        <div className="animate-blob animation-delay-4000 absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-teal-400/15 blur-[100px]" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Left Content */}
           <motion.div
@@ -21,19 +34,36 @@ export default function HeroSection() {
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="space-y-6"
           >
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-              <Play className="h-3.5 w-3.5 fill-primary" />
-              Trusted by 20,000+ CS Aspirants
-            </div>
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              Prepare with India&apos;s{' '}
-              <span className="text-primary">#1 CS Test Series</span>
+            {/* Enhanced badge */}
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="inline-flex"
+            >
+              <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary-600 px-4 py-1.5 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/25 animate-[ring-pulse_3s_ease-in-out_infinite]">
+                <Sparkles className="h-3.5 w-3.5 fill-primary-foreground" />
+                Trusted by 20,000+ CS Aspirants
+              </span>
+            </motion.div>
+
+            {/* Larger, gradient H1 */}
+            <h1 className="text-5xl font-extrabold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
+              <span className="text-gradient" style={{ filter: 'drop-shadow(0 0 20px oklch(0.596 0.145 163.225 / 0.15))' }}>
+                Prepare with India&apos;s
+              </span>
+              <br />
+              <span className="text-foreground">
+                {' '}#1 CS Test Series
+              </span>
             </h1>
+
             <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">
               Designed by All India Rankers. Trusted by 20,000+ students.
               Comprehensive mock tests with detailed evaluation for CSEET, CS
               Executive, and CS Professional exams.
             </p>
+
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
                 href={ENROLL_URL}
@@ -42,7 +72,7 @@ export default function HeroSection() {
               >
                 <Button
                   size="lg"
-                  className="gap-2 bg-primary px-8 text-base hover:bg-primary/90"
+                  className="gap-2 bg-primary px-8 text-base shadow-lg shadow-primary/25 transition-shadow hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30"
                 >
                   Start Preparation
                   <ArrowRight className="h-4 w-4" />
@@ -57,19 +87,22 @@ export default function HeroSection() {
                 View Reviews
               </Button>
             </div>
+
+            {/* More prominent ranker avatars */}
             <div className="flex items-center gap-6 pt-2">
-              <div className="flex -space-x-2">
+              <div className="flex -space-x-3">
                 {[
-                  'bg-emerald-400',
-                  'bg-amber-400',
-                  'bg-rose-400',
-                  'bg-sky-400',
-                ].map((bg, i) => (
+                  { initials: 'AR', gradient: 'from-emerald-400 to-emerald-600' },
+                  { initials: 'RK', gradient: 'from-amber-400 to-amber-600' },
+                  { initials: 'PS', gradient: 'from-rose-400 to-rose-600' },
+                  { initials: 'VM', gradient: 'from-teal-400 to-teal-600' },
+                ].map((avatar, i) => (
                   <div
                     key={i}
-                    className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-background ${bg} text-xs font-bold text-white`}
+                    className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-background bg-gradient-to-br ${avatar.gradient} text-xs font-bold text-white shadow-md animate-ring-pulse`}
+                    style={{ animationDelay: `${i * 0.5}s` }}
                   >
-                    {['AR', 'RK', 'PS', 'VM'][i]}
+                    {avatar.initials}
                   </div>
                 ))}
               </div>
@@ -80,6 +113,26 @@ export default function HeroSection() {
                 <p className="text-xs text-muted-foreground">
                   Behind our test design
                 </p>
+              </div>
+            </div>
+
+            {/* Testimonial marquee carousel */}
+            <div className="relative mt-8 overflow-hidden rounded-xl border border-border/50 bg-card/50 py-3 backdrop-blur-sm">
+              <div className="flex animate-marquee gap-6 whitespace-nowrap">
+                {[...testimonials, ...testimonials, ...testimonials, ...testimonials].map((t, i) => (
+                  <div key={i} className="inline-flex items-center gap-3 px-4">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary-600 text-[10px] font-bold text-primary-foreground">
+                      {t.name.split(' ').map(n => n[0]).join('')}
+                    </div>
+                    <div className="inline-flex flex-col">
+                      <span className="text-xs font-semibold text-foreground">{t.name}</span>
+                      <span className="text-[11px] text-muted-foreground">{t.text}</span>
+                    </div>
+                    <span className="ml-1 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+                      {t.course}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </motion.div>

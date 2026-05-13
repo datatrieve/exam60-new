@@ -15,6 +15,8 @@ import Footer from '@/components/layout/Footer'
 import PageTransition from '@/components/shared/PageTransition'
 import StickyCTA from '@/components/shared/StickyCTA'
 import BackToTopButton from '@/components/shared/BackToTopButton'
+import ScrollProgressBar from '@/components/shared/ScrollProgressBar'
+import NewsletterPopup from '@/components/shared/NewsletterPopup'
 
 // Home sections
 import HeroSection from '@/components/home/HeroSection'
@@ -26,6 +28,7 @@ import TestimonialsSection from '@/components/home/TestimonialsSection'
 import SuccessStoriesSection from '@/components/home/SuccessStoriesSection'
 import CTASection from '@/components/home/CTASection'
 import ComparePlansSection from '@/components/home/ComparePlansSection'
+import ContactSection from '@/components/home/ContactSection'
 import GuideSection from '@/components/home/GuideSection'
 
 // Course pages
@@ -75,6 +78,7 @@ function HomePage() {
       <TestimonialsSection />
       <SuccessStoriesSection />
       <CTASection />
+      <ContactSection />
       <ComparePlansSection />
       <GuideSection />
     </>
@@ -136,6 +140,7 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <ScrollProgressBar />
       <Header />
       <main className="flex-1">
         <PageTransition key={currentPage}>{renderPage()}</PageTransition>
@@ -143,6 +148,7 @@ export default function Home() {
       <Footer />
       <StickyCTA />
       <BackToTopButton />
+      <NewsletterPopup />
     </div>
   )
 }

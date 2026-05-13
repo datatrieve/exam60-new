@@ -13,7 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { ArrowLeft, Save, ImagePlus, Loader2 } from 'lucide-react'
+import { ArrowLeft, Save, ImagePlus, Loader2, Eye, EyeOff } from 'lucide-react'
 import { useAppStore } from '@/lib/store'
 import { toast } from 'sonner'
 import dynamic from 'next/dynamic'
@@ -63,6 +63,7 @@ export function AdminBlogCreate() {
   const [imageUploading, setImageUploading] = useState(false)
   const [editorContent, setEditorContent] = useState('')
   const [editorReady, setEditorReady] = useState(false)
+  const [showPreview, setShowPreview] = useState(false)
 
   const generateSlug = (title: string) =>
     title
@@ -226,21 +227,49 @@ export function AdminBlogCreate() {
 
         {/* Content Editor */}
         <Card>
-          <CardHeader>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <CardTitle className="text-lg">Content</CardTitle>
+            <Button
+              variant={showPreview ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setShowPreview(!showPreview)}
+              className="gap-2"
+            >
+              {showPreview ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
+              {showPreview ? 'Edit' : 'Preview'}
+            </Button>
           </CardHeader>
           <CardContent className="p-6">
-            <div className="min-h-[400px] rounded-lg border border-border">
-              <textarea
-                value={form.content}
-                onChange={(e) => {
-                  setForm((prev) => ({ ...prev, content: e.target.value }))
-                  setEditorContent(e.target.value)
-                }}
-                placeholder="Write your blog content here. Supports HTML and Markdown..."
-                className="min-h-[400px] w-full resize-y rounded-lg border-0 bg-transparent p-4 text-sm outline-none placeholder:text-muted-foreground"
-              />
-            </div>
+            {showPreview ? (
+              <div className="min-h-[400px] max-h-[600px] overflow-y-auto rounded-lg border border-border bg-background p-6">
+                {form.content ? (
+                  <div
+                    className="prose prose-sm dark:prose-invert max-w-none"
+                    dangerouslySetInnerHTML={{ __html: form.content }}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground italic">
+                    Nothing to preview yet. Write some content first.
+                  </p>
+                )}
+              </div>
+            ) : (
+              <div className="min-h-[400px] rounded-lg border border-border">
+                <textarea
+                  value={form.content}
+                  onChange={(e) => {
+                    setForm((prev) => ({ ...prev, content: e.target.value }))
+                    setEditorContent(e.target.value)
+                  }}
+                  placeholder="Write your blog content here. Supports HTML and Markdown..."
+                  className="min-h-[400px] w-full resize-y rounded-lg border-0 bg-transparent p-4 text-sm outline-none placeholder:text-muted-foreground"
+                />
+              </div>
+            )}
             <p className="mt-2 text-xs text-muted-foreground">
               Tip: You can write HTML content directly. Images embedded as Base64 will be preserved.
             </p>
@@ -324,6 +353,7 @@ export function AdminBlogEdit() {
   const [form, setForm] = useState<BlogFormData>(emptyForm)
   const [saving, setSaving] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [showPreview, setShowPreview] = useState(false)
 
   useEffect(() => {
     if (!selectedBlogSlug) return
@@ -473,18 +503,46 @@ export function AdminBlogEdit() {
         </Card>
 
         <Card>
-          <CardHeader>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <CardTitle className="text-lg">Content</CardTitle>
+            <Button
+              variant={showPreview ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setShowPreview(!showPreview)}
+              className="gap-2"
+            >
+              {showPreview ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
+              {showPreview ? 'Edit' : 'Preview'}
+            </Button>
           </CardHeader>
           <CardContent className="p-6">
-            <textarea
-              value={form.content}
-              onChange={(e) =>
-                setForm((prev) => ({ ...prev, content: e.target.value }))
-              }
-              placeholder="Write your blog content here..."
-              className="min-h-[400px] w-full resize-y rounded-lg border border-border bg-background p-4 text-sm outline-none placeholder:text-muted-foreground"
-            />
+            {showPreview ? (
+              <div className="min-h-[400px] max-h-[600px] overflow-y-auto rounded-lg border border-border bg-background p-6">
+                {form.content ? (
+                  <div
+                    className="prose prose-sm dark:prose-invert max-w-none"
+                    dangerouslySetInnerHTML={{ __html: form.content }}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground italic">
+                    Nothing to preview yet. Write some content first.
+                  </p>
+                )}
+              </div>
+            ) : (
+              <textarea
+                value={form.content}
+                onChange={(e) =>
+                  setForm((prev) => ({ ...prev, content: e.target.value }))
+                }
+                placeholder="Write your blog content here..."
+                className="min-h-[400px] w-full resize-y rounded-lg border border-border bg-background p-4 text-sm outline-none placeholder:text-muted-foreground"
+              />
+            )}
           </CardContent>
         </Card>
 

@@ -154,3 +154,112 @@ html {
 .animate-shimmer {
   animation: shimmer 3s ease-in-out infinite;
 }
+
+/* Text gradient utility */
+.text-gradient {
+  background: linear-gradient(to right, var(--foreground), var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gradient blob */
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(20px, -50px) scale(1.1); }
+  50% { transform: translate(-20px, 20px) scale(0.9); }
+  75% { transform: translate(20px, 20px) scale(1.1); }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Testimonial marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Shimmer loading for images */
+@keyframes shimmer-bg {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer-bg {
+  background: linear-gradient(90deg, var(--muted), var(--muted-foreground) / 20%, var(--muted));
+  background-size: 200% 100%;
+  animation: shimmer-bg 2s infinite;
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass {
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Number badge decorative */
+.number-badge::before {
+  content: attr(data-number);
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  font-size: 6rem;
+  font-weight: 900;
+  color: var(--muted);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Pulse glow for completed counters */
+@keyframes pulse-glow {
+  0%, 100% { text-shadow: 0 0 0px transparent; }
+  50% { text-shadow: 0 0 8px var(--primary); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Ring animation for avatar */
+@keyframes ring-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.596 0.145 163.225 / 0.4); }
+  50% { box-shadow: 0 0 0 6px oklch(0.596 0.145 163.225 / 0); }
+}
+
+.animate-ring-pulse {
+  animation: ring-pulse 2s ease-in-out infinite;
+}
+
+/* Gradient line separator */
+.gradient-divider {
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--primary), transparent);
+}
+
+/* Left border accent for cards */
+.border-accent-left {
+  border-left: 4px solid;
+  border-image: linear-gradient(to bottom, var(--primary), transparent) 1;
+}

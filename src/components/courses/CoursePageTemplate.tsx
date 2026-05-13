@@ -34,6 +34,7 @@ import {
 import { useToast } from '@/hooks/use-toast'
 import PricingCard from './PricingCard'
 import FAQAccordion from '../faqs/FAQAccordion'
+import ExamCountdown from '../shared/ExamCountdown'
 import { type CourseData } from '@/lib/constants'
 
 const iconMap: Record<string, React.ElementType> = {
@@ -135,6 +136,13 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
           </span>{' '}
           for exclusive discount!
         </p>
+      </div>
+
+      {/* Exam Countdown Timer */}
+      <div className="px-4 sm:px-6 lg:px-8 py-4">
+        <div className="mx-auto max-w-3xl">
+          <ExamCountdown />
+        </div>
       </div>
 
       {/* Hero */}
