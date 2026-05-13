@@ -118,10 +118,10 @@ export default function SocialProofNotification() {
   useEffect(() => {
     if (dismissed) return
 
-    // First show after 8s
+    // First show after 12s to avoid overlap with cookie consent (2s) and newsletter (15s)
     const firstTimeout = setTimeout(() => {
       showNext()
-    }, 8000)
+    }, 12000)
 
     return () => clearTimeout(firstTimeout)
   }, [dismissed, showNext])

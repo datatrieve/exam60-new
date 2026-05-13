@@ -147,11 +147,25 @@ export function BlogDetail() {
     return () => observer.disconnect()
   }, [blog])
 
-  // Reading progress tracker
+  // Reading progress tracker - also persists in localStorage per slug
   useEffect(() => {
+    // Restore saved progress on mount/slug change
+    if (selectedBlogSlug) {
+      try {
+        const progressMap = JSON.parse(localStorage.getItem('missioncs-reading-progress') || '{}')
+        const savedProgress = progressMap[selectedBlogSlug]
+        if (savedProgress && savedProgress > 0) {
+          // Use requestAnimationFrame to avoid synchronous setState in effect
+          requestAnimationFrame(() => setReadingProgress(savedProgress))
+        }
+      } catch {
+        // ignore
+      }
+    }
+
     const handleScroll = () => {
       const contentEl = document.querySelector('.prose-custom')
-      if (!contentEl) return
+      if (!contentEl || !selectedBlogSlug) return
       const rect = contentEl.getBoundingClientRect()
       const totalHeight = contentEl.scrollHeight
       const viewportHeight = window.innerHeight
@@ -161,11 +175,19 @@ export function BlogDetail() {
       if (progress >= 100 && !showConfetti) {
         setShowConfetti(true)
       }
+      // Save progress to localStorage per slug
+      try {
+        const progressMap = JSON.parse(localStorage.getItem('missioncs-reading-progress') || '{}')
+        progressMap[selectedBlogSlug] = progress
+        localStorage.setItem('missioncs-reading-progress', JSON.stringify(progressMap))
+      } catch {
+        // ignore
+      }
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [blog, showConfetti])
+  }, [blog, showConfetti, selectedBlogSlug])
 
   const headings = useMemo(() => {
     if (!blog) return []
@@ -586,6 +608,55 @@ export function BlogDetail() {
             </aside>
           )}
         </div>
+
+        {/* Reading Progress Ring - Fixed bottom-right */}
+        <motion.button
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: readingProgress > 0 ? 1 : 0, opacity: readingProgress > 0 ? 1 : 0 }}
+          transition={{ duration: 0.3 }}
+          className="fixed right-5 bottom-20 z-50 flex items-center justify-center"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label={`Reading progress: ${readingProgress}%. Click to scroll to top.`}
+        >
+          <svg
+            width="52"
+            height="52"
+            viewBox="0 0 52 52"
+            className="transform -rotate-90"
+          >
+            <circle
+              cx="26"
+              cy="26"
+              r="22"
+              fill="white"
+              stroke="currentColor"
+              strokeWidth="3"
+              className="text-border dark:text-card"
+            />
+            <motion.circle
+              cx="26"
+              cy="26"
+              r="22"
+              fill="none"
+              stroke="url(#progressGradient)"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeDasharray={2 * Math.PI * 22}
+              initial={{ strokeDashoffset: 2 * Math.PI * 22 }}
+              animate={{ strokeDashoffset: 2 * Math.PI * 22 * (1 - readingProgress / 100) }}
+              transition={{ duration: 0.3 }}
+            />
+            <defs>
+              <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#10b981" />
+                <stop offset="100%" stopColor="#059669" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span className="absolute text-[11px] font-bold text-foreground">
+            {readingProgress}%
+          </span>
+        </motion.button>
       </div>
     </motion.div>
   )

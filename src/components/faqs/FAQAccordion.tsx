@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState, useMemo, useCallback, useRef } from 'react'
 import {
   Accordion,
   AccordionContent,
@@ -19,7 +19,10 @@ import {
   Briefcase,
   Award,
   MessageCircle,
+  ThumbsUp,
+  ThumbsDown,
 } from 'lucide-react'
+import { toast } from 'sonner'
 
 interface FAQ {
   id: string
@@ -34,6 +37,132 @@ const categoryIcons: Record<string, React.ElementType> = {
   cseet: BookOpen,
   'cs-executive': Briefcase,
   'cs-professional': Award,
+}
+
+function loadVotes(): Record<string, { up: number; down: number; userVote: 'up' | 'down' | null }> {
+  try {
+    return JSON.parse(localStorage.getItem('missioncs-faq-votes') || '{}')
+  } catch {
+    return {}
+  }
+}
+
+function saveVotes(votes: Record<string, { up: number; down: number; userVote: 'up' | 'down' | null }>) {
+  try {
+    localStorage.setItem('missioncs-faq-votes', JSON.stringify(votes))
+  } catch {
+    // ignore
+  }
+}
+
+function FAQVoteButtons({ faqId }: { faqId: string }) {
+  const [voteData, setVoteData] = useState<Record<string, { up: number; down: number; userVote: 'up' | 'down' | null }>>(() => {
+    if (typeof window === 'undefined') return {}
+    return loadVotes()
+  })
+
+  const votes = voteData[faqId] || { up: 0, down: 0, userVote: null }
+
+  const handleVote = useCallback(
+    (type: 'up' | 'down') => {
+      setVoteData((prev) => {
+        const allVotes = { ...loadVotes(), ...prev }
+        const current = allVotes[faqId] || { up: 0, down: 0, userVote: null }
+
+        // Remove previous vote
+        if (current.userVote) {
+          current[current.userVote] = Math.max(0, current[current.userVote] - 1)
+        }
+
+        // Toggle or set new vote
+        if (current.userVote === type) {
+          current.userVote = null
+        } else {
+          current[type] = (current[type] || 0) + 1
+          current.userVote = type
+          toast.success(type === 'up' ? 'Thanks for your feedback!' : 'Sorry to hear that. We\'ll improve this answer.')
+        }
+
+        allVotes[faqId] = current
+        saveVotes(allVotes)
+        return { ...allVotes }
+      })
+    },
+    [faqId]
+  )
+
+  const totalVotes = votes.up + votes.down
+
+  return (
+    <div className="mt-3 flex items-center gap-3 border-t border-border/50 pt-3">
+      <span className="text-[11px] text-muted-foreground">Was this helpful?</span>
+      <div className="flex items-center gap-1.5">
+        <button
+          onClick={() => handleVote('up')}
+          className={`focus-ring flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition-all ${
+            votes.userVote === 'up'
+              ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400'
+              : 'border-border text-muted-foreground hover:border-emerald-300 hover:text-emerald-600'
+          }`}
+          aria-label="Helpful"
+        >
+          <ThumbsUp className={`h-3 w-3 ${votes.userVote === 'up' ? 'fill-current' : ''}`} />
+          {votes.up > 0 && votes.up}
+        </button>
+        <button
+          onClick={() => handleVote('down')}
+          className={`focus-ring flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition-all ${
+            votes.userVote === 'down'
+              ? 'border-red-300 bg-red-50 text-red-700 dark:border-red-700 dark:bg-red-950/30 dark:text-red-400'
+              : 'border-border text-muted-foreground hover:border-red-300 hover:text-red-600'
+          }`}
+          aria-label="Not helpful"
+        >
+          <ThumbsDown className={`h-3 w-3 ${votes.userVote === 'down' ? 'fill-current' : ''}`} />
+          {votes.down > 0 && votes.down}
+        </button>
+      </div>
+      {totalVotes > 0 && (
+        <span className="text-[10px] text-muted-foreground">{totalVotes} vote{totalVotes !== 1 ? 's' : ''}</span>
+      )}
+    </div>
+  )
+}
+
+function FAQItem({ faq, idx }: { faq: FAQ; idx: number }) {
+  const Icon = categoryIcons[faq.courseType] || HelpCircle
+
+  return (
+    <motion.div
+      key={faq.id}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, delay: idx * 0.04 }}
+    >
+      <AccordionItem
+        value={faq.id}
+        className="rounded-xl border border-border bg-card px-6 transition-colors data-[state=open]:border-primary/30 data-[state=open]:shadow-sm data-[state=open]:shadow-primary/5"
+      >
+        <AccordionTrigger className="text-left text-sm font-semibold text-foreground hover:no-underline sm:text-base">
+          <div className="flex items-center gap-3">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <Icon className="h-4 w-4" />
+            </span>
+            <span className="flex items-start gap-2">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium text-muted-foreground">
+                {idx + 1}
+              </span>
+              {faq.question}
+            </span>
+          </div>
+        </AccordionTrigger>
+        <AccordionContent className="pl-[68px] text-sm leading-relaxed text-muted-foreground">
+          {faq.answer}
+          <FAQVoteButtons faqId={faq.id} />
+        </AccordionContent>
+      </AccordionItem>
+    </motion.div>
+  )
 }
 
 interface FAQAccordionProps {
@@ -76,39 +205,9 @@ export default function FAQAccordion({ courseType }: FAQAccordionProps) {
 
   return (
     <Accordion type="single" collapsible className="space-y-3">
-      {filtered.map((faq, idx) => {
-        const Icon = categoryIcons[faq.courseType] || HelpCircle
-        return (
-          <motion.div
-            key={faq.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: idx * 0.05 }}
-          >
-            <AccordionItem
-              value={faq.id}
-              className="rounded-xl border border-border bg-card px-6 transition-colors data-[state=open]:border-primary/30 data-[state=open]:shadow-sm data-[state=open]:shadow-primary/5"
-            >
-              <AccordionTrigger className="text-left text-sm font-semibold text-foreground hover:no-underline sm:text-base">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className="flex items-start gap-2">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium text-muted-foreground">
-                      {idx + 1}
-                    </span>
-                    {faq.question}
-                  </span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="pl-[68px] text-sm leading-relaxed text-muted-foreground">
-                {faq.answer}
-              </AccordionContent>
-            </AccordionItem>
-          </motion.div>
-        )
-      })}
+      {filtered.map((faq, idx) => (
+        <FAQItem key={faq.id} faq={faq} idx={idx} />
+      ))}
     </Accordion>
   )
 }
@@ -215,39 +314,9 @@ export function FAQPage() {
                 transition={{ duration: 0.3 }}
               >
                 <Accordion type="single" collapsible className="space-y-3">
-                  {filtered.map((faq, idx) => {
-                    const Icon = categoryIcons[faq.courseType] || HelpCircle
-                    return (
-                      <motion.div
-                        key={faq.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3, delay: idx * 0.04 }}
-                      >
-                        <AccordionItem
-                          value={faq.id}
-                          className="rounded-xl border border-border bg-card px-6 transition-colors data-[state=open]:border-primary/30 data-[state=open]:shadow-sm data-[state=open]:shadow-primary/5"
-                        >
-                          <AccordionTrigger className="text-left text-sm font-semibold text-foreground hover:no-underline sm:text-base">
-                            <div className="flex items-center gap-3">
-                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                                <Icon className="h-4 w-4" />
-                              </span>
-                              <span className="flex items-start gap-2">
-                                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium text-muted-foreground">
-                                  {idx + 1}
-                                </span>
-                                {faq.question}
-                              </span>
-                            </div>
-                          </AccordionTrigger>
-                          <AccordionContent className="pl-[68px] text-sm leading-relaxed text-muted-foreground">
-                            {faq.answer}
-                          </AccordionContent>
-                        </AccordionItem>
-                      </motion.div>
-                    )
-                  })}
+                  {filtered.map((faq, idx) => (
+                    <FAQItem key={faq.id} faq={faq} idx={idx} />
+                  ))}
                 </Accordion>
               </motion.div>
             )}

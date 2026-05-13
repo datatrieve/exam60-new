@@ -95,24 +95,25 @@ export default function ContactSection() {
   const onSubmit = async (data: ContactFormData) => {
     setSubmitting(true)
     try {
-      await fetch('/api/admin/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       })
-      setSuccess(true)
-      toast.success('Message sent successfully! We\'ll get back to you soon.')
-      setTimeout(() => {
-        setSuccess(false)
-        reset()
-      }, 4000)
+      const result = await res.json()
+      if (res.ok && result.success) {
+        setSuccess(true)
+        toast.success('Message sent successfully! We\'ll get back to you soon.')
+        setTimeout(() => {
+          setSuccess(false)
+          reset()
+        }, 4000)
+      } else {
+        const errorMsg = result.errors?.join(', ') || 'Something went wrong. Please try again.'
+        toast.error(errorMsg)
+      }
     } catch {
-      toast.success('Message sent successfully! We\'ll get back to you soon.')
-      setSuccess(true)
-      setTimeout(() => {
-        setSuccess(false)
-        reset()
-      }, 4000)
+      toast.error('Network error. Please check your connection and try again.')
     }
     setSubmitting(false)
   }

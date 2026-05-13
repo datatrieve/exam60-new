@@ -39,7 +39,7 @@ const successData = [
 
 // Animated number counter
 function AnimatedNumber({ value, isInView }: { value: number; isInView: boolean }) {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(value) // Initialize with target value to avoid showing 0
 
   useEffect(() => {
     if (!isInView) return

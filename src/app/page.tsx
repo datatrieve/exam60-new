@@ -28,6 +28,8 @@ import SocialProofNotification from '@/components/shared/SocialProofNotification
 import ExamChecklist from '@/components/shared/ExamChecklist'
 import StudyTimer from '@/components/shared/StudyTimer'
 import TestimonialForm from '@/components/shared/TestimonialForm'
+import DailyTip from '@/components/shared/DailyTip'
+import StudyPlanner from '@/components/shared/StudyPlanner'
 
 // Home sections
 import HeroSection from '@/components/home/HeroSection'
@@ -46,6 +48,7 @@ import GuideSection from '@/components/home/GuideSection'
 // Course pages
 import CoursePageTemplate from '@/components/courses/CoursePageTemplate'
 import QuickQuiz from '@/components/courses/QuickQuiz'
+import PricingCalculator from '@/components/courses/PricingCalculator'
 
 // Content pages
 import { ReviewsPage } from '@/components/reviews/ReviewCard'
@@ -91,6 +94,7 @@ function HomePage() {
       <TestimonialsSection />
       <SuccessStoriesSection />
       <LeaderboardSection />
+      <DailyTip />
       <CTASection />
       <ContactSection />
       <ComparePlansSection />
@@ -105,8 +109,10 @@ function CSEETPage() {
     <>
       <CoursePageTemplate course={course} />
       <QuickQuiz course={course} />
+      <PricingCalculator />
       <ExamChecklist />
       <StudyTimer />
+      <StudyPlanner />
     </>
   )
 }
@@ -117,8 +123,10 @@ function CSExecutivePage() {
     <>
       <CoursePageTemplate course={course} />
       <QuickQuiz course={course} />
+      <PricingCalculator />
       <ExamChecklist />
       <StudyTimer />
+      <StudyPlanner />
     </>
   )
 }
@@ -129,8 +137,10 @@ function CSProfessionalPage() {
     <>
       <CoursePageTemplate course={course} />
       <QuickQuiz course={course} />
+      <PricingCalculator />
       <ExamChecklist />
       <StudyTimer />
+      <StudyPlanner />
     </>
   )
 }

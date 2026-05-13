@@ -6,7 +6,7 @@ import { Mail, X, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 
 const STORAGE_KEY = 'missioncs-newsletter-dismissed'
-const SHOW_DELAY = 15000 // 15 seconds
+const SHOW_DELAY = 25000 // 25 seconds after page load to avoid overlap with cookie consent (2s) and social proof (12s)
 
 export default function NewsletterPopup() {
   const [visible, setVisible] = useState(false)

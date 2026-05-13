@@ -775,3 +775,363 @@ textarea:focus-visible {
 .dismiss-rotate {
   transition: transform 0.3s ease;
 }
+
+/* ============================
+   Round 4B Styling Additions
+   ============================ */
+
+/* Hover scale float - spring-like feel */
+.hover-scale-float {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+.hover-scale-float:hover {
+  transform: scale(1.03) translateY(-4px);
+  box-shadow: 0 16px 48px -12px oklch(0.596 0.145 163.225 / 0.2);
+}
+.dark .hover-scale-float:hover {
+  box-shadow: 0 16px 48px -12px oklch(0.65 0.17 163 / 0.15);
+}
+
+/* Text shadow using primary color for headings */
+.text-shadow-primary {
+  text-shadow: 0 0 30px oklch(0.596 0.145 163.225 / 0.15), 0 0 60px oklch(0.596 0.145 163.225 / 0.08);
+}
+.dark .text-shadow-primary {
+  text-shadow: 0 0 30px oklch(0.65 0.17 163 / 0.2), 0 0 60px oklch(0.65 0.17 163 / 0.1);
+}
+
+/* Animated gradient border for featured cards */
+@keyframes border-gradient-spin {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.border-gradient-primary {
+  position: relative;
+  z-index: 0;
+}
+.border-gradient-primary::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--primary), var(--accent), oklch(0.55 0.16 145), var(--primary));
+  background-size: 300% 300%;
+  animation: border-gradient-spin 4s ease infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.border-gradient-primary:hover::before {
+  opacity: 1;
+}
+.border-gradient-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--card);
+  z-index: -1;
+}
+
+/* Enhanced glass morphism card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.06), inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.glass-card:hover {
+  border-color: oklch(0.596 0.145 163.225 / 0.3);
+  box-shadow: 0 12px 40px -8px oklch(0.596 0.145 163.225 / 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
+}
+.dark .glass-card {
+  background: rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.3), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+.dark .glass-card:hover {
+  border-color: oklch(0.65 0.17 163 / 0.25);
+  box-shadow: 0 12px 40px -8px oklch(0.65 0.17 163 / 0.1), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Scroll snap utilities */
+.scroll-snap-container {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroll-snap-container::-webkit-scrollbar {
+  display: none;
+}
+.scroll-snap-item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* Aurora / northern lights background animation */
+@keyframes aurora-1 {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.4; }
+  25% { transform: translate(80px, -40px) scale(1.2) rotate(15deg); opacity: 0.6; }
+  50% { transform: translate(-40px, 60px) scale(0.9) rotate(-10deg); opacity: 0.35; }
+  75% { transform: translate(60px, 20px) scale(1.1) rotate(5deg); opacity: 0.55; }
+}
+@keyframes aurora-2 {
+  0%, 100% { transform: translate(0, 0) scale(1.2) rotate(0deg); opacity: 0.3; }
+  33% { transform: translate(-60px, -80px) scale(1) rotate(-15deg); opacity: 0.5; }
+  66% { transform: translate(80px, 40px) scale(1.3) rotate(10deg); opacity: 0.35; }
+}
+@keyframes aurora-3 {
+  0%, 100% { transform: translate(0, 0) scale(0.9) rotate(0deg); opacity: 0.25; }
+  50% { transform: translate(40px, 80px) scale(1.15) rotate(20deg); opacity: 0.45; }
+}
+
+.aurora-effect {
+  position: relative;
+  overflow: hidden;
+}
+.aurora-effect::before,
+.aurora-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.aurora-effect::before {
+  background:
+    radial-gradient(ellipse 600px 400px at 20% 30%, oklch(0.65 0.17 163 / 0.3), transparent 70%),
+    radial-gradient(ellipse 500px 350px at 70% 60%, oklch(0.82 0.18 84 / 0.2), transparent 70%),
+    radial-gradient(ellipse 400px 300px at 50% 80%, oklch(0.55 0.16 145 / 0.2), transparent 70%);
+  animation: aurora-1 12s ease-in-out infinite;
+}
+.aurora-effect::after {
+  background:
+    radial-gradient(ellipse 500px 300px at 80% 20%, oklch(0.7 0.15 170 / 0.2), transparent 70%),
+    radial-gradient(ellipse 450px 350px at 30% 70%, oklch(0.82 0.18 84 / 0.15), transparent 70%);
+  animation: aurora-2 15s ease-in-out infinite;
+}
+
+/* Outlined text effect for decorative headings */
+.text-outline {
+  -webkit-text-stroke: 1.5px var(--primary);
+  color: transparent;
+  transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
+}
+.text-outline:hover {
+  color: var(--primary);
+  -webkit-text-stroke-color: var(--primary);
+}
+
+/* Micro-interaction for buttons/links */
+.micro-interaction {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+.micro-interaction:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+.micro-interaction:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* CSS-based staggered entrance animation for children */
+@keyframes stagger-fade-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stagger-children > * {
+  opacity: 0;
+  animation: stagger-fade-in 0.5s ease-out forwards;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 160ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 320ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 400ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 480ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 560ms; }
+.stagger-children > *:nth-child(9) { animation-delay: 640ms; }
+.stagger-children > *:nth-child(10) { animation-delay: 720ms; }
+
+/* Glowing dot indicator */
+.glow-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 6px var(--primary), 0 0 12px oklch(0.596 0.145 163.225 / 0.3);
+}
+.dark .glow-dot {
+  background: oklch(0.65 0.17 163);
+  box-shadow: 0 0 6px oklch(0.65 0.17 163), 0 0 12px oklch(0.65 0.17 163 / 0.3);
+}
+
+/* Shimmer effect for price tags */
+@keyframes price-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.price-shimmer {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 25%, var(--primary) 50%, var(--accent) 75%, var(--primary) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: price-shimmer 3s linear infinite;
+}
+
+/* Scroll down indicator bounce */
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+.scroll-indicator {
+  animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+/* Marquee fade edges */
+.marquee-fade-edges {
+  position: relative;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Gradient mesh background */
+.gradient-mesh {
+  background:
+    radial-gradient(at 20% 30%, oklch(0.596 0.145 163.225 / 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, oklch(0.82 0.18 84 / 0.06) 0px, transparent 50%),
+    radial-gradient(at 40% 80%, oklch(0.65 0.16 145 / 0.06) 0px, transparent 50%),
+    radial-gradient(at 90% 80%, oklch(0.55 0.14 163 / 0.05) 0px, transparent 50%);
+}
+.dark .gradient-mesh {
+  background:
+    radial-gradient(at 20% 30%, oklch(0.65 0.17 163 / 0.1) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, oklch(0.82 0.18 84 / 0.06) 0px, transparent 50%),
+    radial-gradient(at 40% 80%, oklch(0.7 0.14 145 / 0.07) 0px, transparent 50%),
+    radial-gradient(at 90% 80%, oklch(0.65 0.17 163 / 0.06) 0px, transparent 50%);
+}
+
+/* Dotted pattern background */
+.dotted-pattern {
+  background-image: radial-gradient(circle, var(--primary) 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+  opacity: 0.06;
+}
+.dark .dotted-pattern {
+  opacity: 0.08;
+}
+
+/* Floating badge animation */
+@keyframes float-badge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float-badge {
+  animation: float-badge 3s ease-in-out infinite;
+}
+
+/* Sparkle burst for top ranks */
+@keyframes sparkle-burst {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 0.8; transform: scale(1); }
+}
+.sparkle-burst {
+  animation: sparkle-burst 2s ease-in-out infinite;
+}
+
+/* Animated "Most Popular" tag pulse */
+@keyframes tag-glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.82 0.18 84 / 0.4); }
+  50% { box-shadow: 0 0 12px 4px oklch(0.82 0.18 84 / 0.15); }
+}
+.tag-glow-pulse {
+  animation: tag-glow-pulse 2s ease-in-out infinite;
+}
+
+/* Enroll button shine sweep */
+@keyframes btn-shine {
+  0% { transform: translateX(-100%) rotate(25deg); }
+  100% { transform: translateX(250%) rotate(25deg); }
+}
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: rotate(25deg);
+  animation: btn-shine 3s ease-in-out infinite;
+  pointer-events: none;
+}
+.dark .btn-shine::after {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+}
+
+/* Rank medal gradient styles */
+.medal-gold {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
+  box-shadow: 0 2px 8px oklch(0.82 0.18 84 / 0.4);
+}
+.medal-silver {
+  background: linear-gradient(135deg, #e2e8f0, #cbd5e1, #94a3b8);
+  box-shadow: 0 2px 8px oklch(0.85 0.005 260 / 0.3);
+}
+.medal-bronze {
+  background: linear-gradient(135deg, #fb923c, #f97316, #ea580c);
+  box-shadow: 0 2px 8px oklch(0.7 0.17 60 / 0.3);
+}
+
+/* Parallax section subtle background shift */
+.parallax-subtle {
+  background-attachment: fixed;
+}
+
+/* Improved dark mode section backgrounds */
+.dark .section-dark-enhanced {
+  background-image: radial-gradient(at 50% 50%, oklch(0.65 0.17 163 / 0.03) 0px, transparent 70%);
+}
+
+/* Feature card gradient border glow on hover */
+.feature-card-glow {
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.feature-card-glow:hover {
+  box-shadow: 0 0 0 1px oklch(0.596 0.145 163.225 / 0.2), 0 8px 24px -8px oklch(0.596 0.145 163.225 / 0.12);
+}
+.dark .feature-card-glow:hover {
+  box-shadow: 0 0 0 1px oklch(0.65 0.17 163 / 0.25), 0 8px 24px -8px oklch(0.65 0.17 163 / 0.1);
+}
+
+/* Animated checkmark for pricing features */
+@keyframes check-pop {
+  0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+  60% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.check-pop {
+  animation: check-pop 0.4s ease-out forwards;
+}
+
+/* Leaderboard row hover highlight */
+.leaderboard-row-hover {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.leaderboard-row-hover:hover {
+  background-color: oklch(0.596 0.145 163.225 / 0.04);
+}
+.dark .leaderboard-row-hover:hover {
+  background-color: oklch(0.65 0.17 163 / 0.06);
+}

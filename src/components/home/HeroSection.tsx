@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight, Sparkles, ChevronDown } from 'lucide-react'
 import { ENROLL_URL } from '@/lib/constants'
 import { useAppStore } from '@/lib/store'
 
@@ -17,13 +17,16 @@ export default function HeroSection() {
   const { navigate } = useAppStore()
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/5">
-      {/* Animated gradient blobs */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+    <section className="aurora-effect relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/5">
+      {/* Aurora mesh layer */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="animate-blob absolute -top-24 -left-24 h-96 w-96 rounded-full bg-primary/20 blur-[100px]" />
         <div className="animate-blob animation-delay-2000 absolute top-1/4 -right-24 h-80 w-80 rounded-full bg-amber-400/15 blur-[100px]" />
         <div className="animate-blob animation-delay-4000 absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-teal-400/15 blur-[100px]" />
       </div>
+
+      {/* Dotted pattern overlay */}
+      <div className="dotted-pattern pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -47,9 +50,9 @@ export default function HeroSection() {
               </span>
             </motion.div>
 
-            {/* Larger, gradient H1 */}
+            {/* Larger, gradient H1 with text shadow */}
             <h1 className="text-5xl font-extrabold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
-              <span className="text-gradient" style={{ filter: 'drop-shadow(0 0 20px oklch(0.596 0.145 163.225 / 0.15))' }}>
+              <span className="text-gradient text-shadow-primary">
                 Prepare with India&apos;s
               </span>
               <br />
@@ -72,7 +75,7 @@ export default function HeroSection() {
               >
                 <Button
                   size="lg"
-                  className="gap-2 bg-primary px-8 text-base shadow-lg shadow-primary/25 transition-shadow hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30"
+                  className="micro-interaction btn-shine gap-2 bg-primary px-8 text-base shadow-lg shadow-primary/25 transition-shadow hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30"
                 >
                   Start Preparation
                   <ArrowRight className="h-4 w-4" />
@@ -81,7 +84,7 @@ export default function HeroSection() {
               <Button
                 size="lg"
                 variant="outline"
-                className="px-8 text-base"
+                className="micro-interaction px-8 text-base"
                 onClick={() => navigate('reviews')}
               >
                 View Reviews
@@ -116,8 +119,8 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Testimonial marquee carousel */}
-            <div className="relative mt-8 overflow-hidden rounded-xl border border-border/50 bg-card/50 py-3 backdrop-blur-sm">
+            {/* Testimonial marquee with fade edges */}
+            <div className="marquee-fade-edges relative mt-8 overflow-hidden rounded-xl border border-border/50 bg-card/50 py-3 backdrop-blur-sm">
               <div className="flex animate-marquee gap-6 whitespace-nowrap">
                 {[...testimonials, ...testimonials, ...testimonials, ...testimonials].map((t, i) => (
                   <div key={i} className="inline-flex items-center gap-3 px-4">
@@ -157,8 +160,54 @@ export default function HeroSection() {
             {/* Decorative elements */}
             <div className="absolute -top-4 -right-4 h-24 w-24 rounded-full bg-primary/10 blur-2xl" />
             <div className="absolute -bottom-4 -left-4 h-32 w-32 rounded-full bg-accent/20 blur-3xl" />
+
+            {/* Floating badge near hero image */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.8, type: 'spring', stiffness: 200 }}
+              className="float-badge absolute -right-2 bottom-8 z-10 rounded-xl border border-border/60 bg-card/90 px-3 py-2 shadow-lg backdrop-blur-sm sm:-right-4 sm:bottom-12 sm:px-4 sm:py-2.5"
+            >
+              <div className="flex items-center gap-2">
+                <div className="glow-dot" />
+                <div>
+                  <p className="text-xs font-bold text-foreground sm:text-sm">20,000+</p>
+                  <p className="text-[10px] text-muted-foreground">Students Enrolled</p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Second floating badge */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, y: -10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 1.0, type: 'spring', stiffness: 200 }}
+              className="float-badge absolute -left-2 top-8 z-10 rounded-xl border border-border/60 bg-card/90 px-3 py-2 shadow-lg backdrop-blur-sm sm:-left-4 sm:top-6 sm:px-4 sm:py-2.5"
+              style={{ animationDelay: '1.5s' }}
+            >
+              <div className="flex items-center gap-2">
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-400/20">
+                  <Sparkles className="h-3 w-3 text-amber-500" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-foreground">4.9/5</p>
+                  <p className="text-[10px] text-muted-foreground">Avg Rating</p>
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
+
+        {/* Scroll down indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5, duration: 0.6 }}
+          className="scroll-indicator mt-8 flex flex-col items-center gap-1 text-muted-foreground"
+        >
+          <span className="text-xs font-medium">Scroll to explore</span>
+          <ChevronDown className="h-4 w-4" />
+        </motion.div>
       </div>
     </section>
   )

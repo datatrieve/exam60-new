@@ -39,7 +39,7 @@ export function AdminBlogList() {
   const [deleteId, setDeleteId] = useState<string | null>(null)
 
   const fetchBlogs = useCallback(() => {
-    fetch('/api/blogs')
+    fetch('/api/admin/blogs')
       .then((r) => r.json())
       .then((data) => setBlogs(Array.isArray(data) ? data : []))
       .catch(() => setBlogs([]))
@@ -51,7 +51,7 @@ export function AdminBlogList() {
     const load = () => {
       fetch('/api/admin/blogs')
         .then((r) => r.json())
-        .then((data) => { if (!cancelled) setBlogs(Array.isArray(data?.blogs) ? data.blogs : []) })
+        .then((data) => { if (!cancelled) setBlogs(Array.isArray(data) ? data : []) })
         .catch(() => { if (!cancelled) setBlogs([]) })
         .finally(() => { if (!cancelled) setLoading(false) })
     }

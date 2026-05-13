@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Check, Star, GitCompareArrows, Tag } from 'lucide-react'
+import { Check, Star, GitCompareArrows, Tag, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ENROLL_URL, SCHEDULE_URL } from '@/lib/constants'
@@ -34,33 +34,59 @@ export default function PricingCard({ plan }: PricingCardProps) {
 
   return (
     <div
-      className={`shine-effect group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-300 hover:shadow-xl ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
         plan.isPopular
           ? 'border-primary shadow-lg shadow-primary/10 scale-[1.02] lg:scale-105'
           : 'border-border hover:border-primary/30'
       }`}
     >
+      {/* Popular plan: animated gradient border */}
+      {plan.isPopular && (
+        <div className="pointer-events-none absolute -inset-[2px] rounded-2xl" aria-hidden="true">
+          <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary opacity-20 blur-sm" style={{
+            animation: 'border-gradient-spin 4s ease infinite',
+            backgroundSize: '300% 300%',
+          }} />
+        </div>
+      )}
+
       {/* Popular plan: gradient background overlay */}
       {plan.isPopular && (
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 pointer-events-none" />
       )}
 
-      {/* Best Seller ribbon */}
+      {/* Most Popular animated tag */}
       {plan.isPopular && (
         <div className="absolute right-0 top-0 z-10">
-          <div className="bg-gradient-to-r from-primary to-emerald-600 px-4 py-1.5 text-xs font-bold text-primary-foreground rounded-bl-xl flex items-center gap-1.5 shadow-md">
-            <Star className="h-3.5 w-3.5 fill-current" />
-            Best Seller
-          </div>
+          <motion.div
+            initial={{ scale: 0.8, x: 10 }}
+            animate={{ scale: 1, x: 0 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+            className="tag-glow-pulse bg-gradient-to-r from-primary to-emerald-600 px-4 py-1.5 text-xs font-bold text-primary-foreground rounded-bl-xl flex items-center gap-1.5 shadow-md"
+          >
+            <motion.div
+              animate={{ rotate: [0, 15, -15, 0] }}
+              transition={{ duration: 2, repeat: Infinity, repeatDelay: 3, ease: 'easeInOut' }}
+            >
+              <Sparkles className="h-3.5 w-3.5 fill-current" />
+            </motion.div>
+            Most Popular
+          </motion.div>
         </div>
       )}
 
       {/* Discount badge */}
       {hasDiscount && (
-        <Badge className="absolute left-4 top-4 bg-accent text-accent-foreground font-bold shadow-sm gap-1">
-          <Tag className="h-3 w-3" />
-          Save {discountPercent}%
-        </Badge>
+        <motion.div
+          initial={{ scale: 0.8 }}
+          animate={{ scale: 1 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 20, delay: 0.1 }}
+        >
+          <Badge className="absolute left-4 top-4 bg-accent text-accent-foreground font-bold shadow-sm gap-1">
+            <Tag className="h-3 w-3" />
+            Save {discountPercent}%
+          </Badge>
+        </motion.div>
       )}
 
       <div className="relative flex-1 p-6 pt-8">
@@ -73,9 +99,14 @@ export default function PricingCard({ plan }: PricingCardProps) {
             ₹{plan.price.toLocaleString('en-IN')}
           </span>
           {plan.originalPrice && (
-            <span className="text-lg text-muted-foreground line-through">
+            <motion.span
+              className="text-lg text-muted-foreground line-through"
+              initial={{ opacity: 0, x: -5 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.3, delay: 0.2 }}
+            >
               ₹{plan.originalPrice.toLocaleString('en-IN')}
-            </span>
+            </motion.span>
           )}
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -94,10 +125,11 @@ export default function PricingCard({ plan }: PricingCardProps) {
               transition={{ duration: 0.3, delay: idx * 0.08 }}
             >
               <motion.div
-                className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 transition-colors duration-200"
+                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${
+                  plan.isPopular ? 'bg-primary text-primary-foreground' : 'bg-primary/10'
+                }`}
                 whileHover={{
                   scale: 1.3,
-                  backgroundColor: 'var(--primary)',
                 }}
                 transition={{ duration: 0.2 }}
               >
@@ -107,7 +139,7 @@ export default function PricingCard({ plan }: PricingCardProps) {
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: idx * 0.08 + 0.15, type: 'spring', stiffness: 200 }}
                 >
-                  <Check className="h-3 w-3 text-primary group-hover:text-primary-foreground" />
+                  <Check className="check-pop h-3 w-3" />
                 </motion.div>
               </motion.div>
               <span className="text-sm text-muted-foreground">{feature}</span>
@@ -119,19 +151,23 @@ export default function PricingCard({ plan }: PricingCardProps) {
       {/* CTAs */}
       <div className="relative space-y-2 border-t border-border p-6">
         <a href={ENROLL_URL} target="_blank" rel="noopener noreferrer" className="block">
-          <Button className="focus-ring w-full bg-primary shadow-md shadow-primary/20 transition-all duration-200 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 text-primary-foreground">
+          <Button className={`focus-ring micro-interaction btn-shine w-full shadow-md transition-all duration-200 text-primary-foreground ${
+            plan.isPopular
+              ? 'bg-primary hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25'
+              : 'bg-primary hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20'
+          }`}>
             Enroll Now
           </Button>
         </a>
         <a href={SCHEDULE_URL} target="_blank" rel="noopener noreferrer" className="block">
-          <Button variant="outline" className="focus-ring w-full transition-all duration-200 hover:shadow-sm hover:border-primary/30">
+          <Button variant="outline" className="micro-interaction focus-ring w-full transition-all duration-200 hover:shadow-sm hover:border-primary/30">
             Download Schedule
           </Button>
         </a>
         <Button
           variant="ghost"
           size="sm"
-          className="w-full gap-2 text-muted-foreground hover:text-primary"
+          className="micro-interaction w-full gap-2 text-muted-foreground hover:text-primary"
           onClick={handleComparePlans}
         >
           <GitCompareArrows className="h-4 w-4" />

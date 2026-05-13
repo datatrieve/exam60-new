@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Trophy, Medal, Award } from 'lucide-react'
+import { Trophy, Medal, Award, Sparkles } from 'lucide-react'
 
 interface LeaderboardStudent {
   rank: number
@@ -13,9 +13,9 @@ interface LeaderboardStudent {
 }
 
 const students: LeaderboardStudent[] = [
-  { rank: 1, name: 'Aditya Krishnan', score: 96, courseType: 'CSEET', initials: 'AK', gradient: 'from-amber-400 to-amber-600' },
-  { rank: 2, name: 'Priya Sharma', score: 94, courseType: 'CS Executive', initials: 'PS', gradient: 'from-slate-300 to-slate-500' },
-  { rank: 3, name: 'Rahul Verma', score: 92, courseType: 'CS Professional', initials: 'RV', gradient: 'from-orange-400 to-orange-600' },
+  { rank: 1, name: 'Aditya Krishnan', score: 96, courseType: 'CSEET', initials: 'AK', gradient: 'medal-gold' },
+  { rank: 2, name: 'Priya Sharma', score: 94, courseType: 'CS Executive', initials: 'PS', gradient: 'medal-silver' },
+  { rank: 3, name: 'Rahul Verma', score: 92, courseType: 'CS Professional', initials: 'RV', gradient: 'medal-bronze' },
   { rank: 4, name: 'Ananya Reddy', score: 91, courseType: 'CSEET', initials: 'AR', gradient: 'from-emerald-500 to-emerald-700' },
   { rank: 5, name: 'Vikram Patel', score: 89, courseType: 'CS Executive', initials: 'VP', gradient: 'from-emerald-500 to-emerald-700' },
   { rank: 6, name: 'Sneha Gupta', score: 88, courseType: 'CS Professional', initials: 'SG', gradient: 'from-emerald-500 to-emerald-700' },
@@ -45,11 +45,29 @@ function getRankStyle(rank: number) {
   return ''
 }
 
+function getMedalIcon(rank: number) {
+  if (rank === 1) return <Trophy className="h-3.5 w-3.5 text-white" />
+  if (rank === 2) return <Medal className="h-3.5 w-3.5 text-white" />
+  if (rank === 3) return <Award className="h-3.5 w-3.5 text-white" />
+  return null
+}
+
+function SparkleEffect({ delay }: { delay: number }) {
+  return (
+    <div className="pointer-events-none absolute -top-1 -right-1" aria-hidden="true">
+      <Sparkles
+        className="h-3.5 w-3.5 text-amber-400 sparkle-burst"
+        style={{ animationDelay: `${delay}s` }}
+      />
+    </div>
+  )
+}
+
 export default function LeaderboardSection() {
   const maxScore = Math.max(...students.map((s) => s.score))
 
   return (
-    <section className="bg-muted/40 py-16 sm:py-20">
+    <section className="gradient-mesh section-dark-enhanced relative bg-muted/40 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -61,7 +79,7 @@ export default function LeaderboardSection() {
             <Trophy className="h-4 w-4" />
             Top Performers
           </div>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-shadow-primary">
             Student Leaderboard
           </h2>
           <p className="mt-3 text-muted-foreground">
@@ -71,7 +89,7 @@ export default function LeaderboardSection() {
 
         {/* Desktop table */}
         <div className="mt-12 hidden md:block">
-          <div className="overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="glass-card overflow-hidden rounded-2xl border border-border">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border bg-muted/50">
@@ -89,11 +107,25 @@ export default function LeaderboardSection() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: i * 0.06 }}
-                    className={`border-b border-border/50 transition-colors hover:bg-muted/30 ${getRankStyle(student.rank)}`}
+                    className={`leaderboard-row-hover border-b border-border/50 ${getRankStyle(student.rank)}`}
                   >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
-                        {getRankIcon(student.rank) || (
+                        {/* Animated rank badge for top 3 */}
+                        {student.rank <= 3 ? (
+                          <motion.div
+                            className="relative flex h-9 w-9 items-center justify-center rounded-full shadow-sm"
+                            initial={{ scale: 0, rotate: -180 }}
+                            whileInView={{ scale: 1, rotate: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: i * 0.06 + 0.1, type: 'spring', stiffness: 200 }}
+                          >
+                            <div className={`flex h-9 w-9 items-center justify-center rounded-full ${student.gradient}`}>
+                              {getMedalIcon(student.rank)}
+                            </div>
+                            <SparkleEffect delay={i * 0.3} />
+                          </motion.div>
+                        ) : (
                           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-sm font-bold text-muted-foreground">
                             {student.rank}
                           </span>
@@ -102,7 +134,7 @@ export default function LeaderboardSection() {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className={`flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br ${student.gradient} text-xs font-bold text-white shadow-sm`}>
+                        <div className={`flex h-10 w-10 items-center justify-center rounded-full shadow-sm text-xs font-bold text-white ${student.rank <= 3 ? student.gradient : `bg-gradient-to-br ${student.gradient}`}`}>
                           {student.initials}
                         </div>
                         <span className="font-semibold text-foreground">{student.name}</span>
@@ -117,7 +149,7 @@ export default function LeaderboardSection() {
                       <div className="flex items-center gap-3">
                         <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
                           <motion.div
-                            className="h-full rounded-full bg-gradient-to-r from-primary to-emerald-400"
+                            className={`h-full rounded-full ${student.rank === 1 ? 'bg-gradient-to-r from-amber-400 to-amber-500' : 'bg-gradient-to-r from-primary to-emerald-400'}`}
                             initial={{ width: 0 }}
                             whileInView={{ width: `${(student.score / maxScore) * 100}%` }}
                             viewport={{ once: true }}
@@ -145,18 +177,31 @@ export default function LeaderboardSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: i * 0.06 }}
-              className={`flex items-center gap-3 rounded-xl border p-4 transition-colors ${getRankStyle(student.rank)} border-border bg-card`}
+              className={`relative flex items-center gap-3 rounded-xl border p-4 transition-colors ${getRankStyle(student.rank)} border-border bg-card`}
             >
+              {/* Sparkle for top 3 */}
+              {student.rank <= 3 && <SparkleEffect delay={i * 0.3} />}
+
               {/* Rank */}
               <div className="flex items-center justify-center w-8">
-                {getRankIcon(student.rank) || (
+                {student.rank <= 3 ? (
+                  <motion.div
+                    className={`flex h-8 w-8 items-center justify-center rounded-full shadow-sm ${student.gradient}`}
+                    initial={{ scale: 0, rotate: -180 }}
+                    whileInView={{ scale: 1, rotate: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: i * 0.06 + 0.1, type: 'spring' }}
+                  >
+                    {getMedalIcon(student.rank)}
+                  </motion.div>
+                ) : (
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-muted text-xs font-bold text-muted-foreground">
                     {student.rank}
                   </span>
                 )}
               </div>
               {/* Avatar */}
-              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${student.gradient} text-xs font-bold text-white`}>
+              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${student.rank <= 3 ? student.gradient : `bg-gradient-to-br ${student.gradient}`}`}>
                 {student.initials}
               </div>
               {/* Info */}
@@ -172,7 +217,7 @@ export default function LeaderboardSection() {
                   {/* Mini bar */}
                   <div className="h-1.5 w-20 overflow-hidden rounded-full bg-muted">
                     <motion.div
-                      className="h-full rounded-full bg-gradient-to-r from-primary to-emerald-400"
+                      className={`h-full rounded-full ${student.rank === 1 ? 'bg-gradient-to-r from-amber-400 to-amber-500' : 'bg-gradient-to-r from-primary to-emerald-400'}`}
                       initial={{ width: 0 }}
                       whileInView={{ width: `${(student.score / maxScore) * 100}%` }}
                       viewport={{ once: true }}

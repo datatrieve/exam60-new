@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { UserPlus, PenTool, ClipboardCheck, Trophy } from 'lucide-react'
 
 const steps = [
@@ -35,8 +35,22 @@ export default function HowItWorksSection() {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
 
+  // Parallax effect
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  })
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [40, -40])
+
   return (
-    <section className="bg-muted/30 py-16 sm:py-20">
+    <section className="gradient-mesh section-dark-enhanced relative bg-muted/30 py-16 sm:py-20">
+      {/* Parallax-shifted dot pattern */}
+      <motion.div
+        style={{ y: parallaxY }}
+        className="dotted-pattern pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -44,7 +58,7 @@ export default function HowItWorksSection() {
           transition={{ duration: 0.5 }}
           className="mb-12 text-center"
         >
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-shadow-primary">
             How It Works
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-lg text-muted-foreground">
@@ -110,9 +124,31 @@ export default function HowItWorksSection() {
                         animationDelay: `${index * 0.6}s`,
                       }}
                     />
-                    <div className="relative flex h-24 w-24 items-center justify-center rounded-full border-4 border-primary/20 bg-card shadow-lg transition-all duration-300 group-hover:border-primary/40 group-hover:shadow-xl">
+                    <div className="relative flex h-24 w-24 items-center justify-center rounded-full border-4 border-primary/20 bg-card shadow-lg transition-all duration-300 group-hover:border-primary/40 group-hover:shadow-xl hover-scale-float">
                       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/90 text-primary-foreground shadow-md shadow-primary/20 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/30">
-                        <Icon className="h-7 w-7" />
+                        {/* Micro-animation on icon */}
+                        <motion.div
+                          animate={
+                            isInView
+                              ? {
+                                  y: [0, -3, 0],
+                                  rotate: [0, 3, -3, 0],
+                                }
+                              : {}
+                          }
+                          transition={
+                            isInView
+                              ? {
+                                  duration: 2.5,
+                                  repeat: Infinity,
+                                  delay: index * 0.5,
+                                  ease: 'easeInOut',
+                                }
+                              : {}
+                          }
+                        >
+                          <Icon className="h-7 w-7" />
+                        </motion.div>
                       </div>
                     </div>
                     {/* Step number badge with flip effect */}
@@ -129,7 +165,7 @@ export default function HowItWorksSection() {
                   <h3 className="mb-2 text-lg font-semibold text-foreground transition-colors duration-300 group-hover:text-primary">
                     {step.title}
                   </h3>
-                  <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+                  <p className="max-w-xs text-sm leading-relaxed text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5">
                     {step.description}
                   </p>
                 </motion.div>

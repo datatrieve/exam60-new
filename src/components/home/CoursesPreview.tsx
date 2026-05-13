@@ -11,7 +11,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/components/ui/dialog'
-import { ArrowRight, Eye, Check } from 'lucide-react'
+import { ArrowRight, Eye, Check, Layers } from 'lucide-react'
 import { COURSES, ENROLL_URL } from '@/lib/constants'
 import { useAppStore } from '@/lib/store'
 
@@ -27,10 +27,10 @@ export default function CoursesPreview() {
   const [quickViewCourse, setQuickViewCourse] = useState<typeof COURSES[0] | null>(null)
 
   return (
-    <section className="bg-muted/40 py-16 sm:py-20">
+    <section className="gradient-mesh relative bg-muted/40 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-shadow-primary">
             Our Courses
           </h2>
           <p className="mt-3 text-muted-foreground">
@@ -48,7 +48,7 @@ export default function CoursesPreview() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.12 }}
-                className="group overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:scale-105 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10"
+                className="hover-scale-float group overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-primary/30"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   {/* Shimmer placeholder */}
@@ -78,12 +78,25 @@ export default function CoursesPreview() {
                     </div>
                   )}
 
-                  {/* Price tag overlay */}
+                  {/* Price tag overlay with shimmer effect */}
                   <div className="absolute bottom-3 left-3">
-                    <span className="inline-block rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-sm backdrop-blur-sm">
+                    <span className="price-shimmer inline-block rounded-full bg-white/90 px-3 py-1 text-xs font-bold shadow-sm backdrop-blur-sm" style={{ WebkitBackgroundClip: 'unset', backgroundClip: 'unset', color: 'var(--foreground)' }}>
                       Starting at ₹{course.plans[0].price}
                     </span>
                   </div>
+
+                  {/* Feature count badge */}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.3, delay: i * 0.12 + 0.3 }}
+                    className="absolute top-3 left-3"
+                  >
+                    <span className="inline-flex items-center gap-1 rounded-full bg-primary/90 px-2 py-0.5 text-[10px] font-bold text-primary-foreground shadow-sm backdrop-blur-sm">
+                      <Layers className="h-2.5 w-2.5" />
+                      {course.features.length} Features
+                    </span>
+                  </motion.div>
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-foreground">
@@ -93,18 +106,17 @@ export default function CoursesPreview() {
                     {course.description}
                   </p>
                   <div className="mt-4 flex items-center justify-between">
-                    <span className="text-lg font-bold text-primary">
+                    <span className="price-shimmer text-lg font-bold">
                       ₹{course.plans[0].price}
-                      <span className="text-sm font-normal text-muted-foreground">
-                        {' '}
-                        onwards
-                      </span>
+                    </span>
+                    <span className="text-sm font-normal text-muted-foreground">
+                      onwards
                     </span>
                     <div className="flex items-center gap-1">
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="focus-ring gap-1 text-primary hover:text-primary/80 hover:bg-primary/10"
+                        className="micro-interaction focus-ring gap-1 text-primary hover:text-primary/80 hover:bg-primary/10"
                         onClick={() => setQuickViewCourse(course)}
                       >
                         <Eye className="h-3.5 w-3.5" />
@@ -113,7 +125,7 @@ export default function CoursesPreview() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="focus-ring gap-1 text-primary hover:text-primary/80 hover:bg-primary/10"
+                        className="micro-interaction focus-ring gap-1 text-primary hover:text-primary/80 hover:bg-primary/10"
                         onClick={() => navigate(course.page)}
                       >
                         Explore
@@ -136,18 +148,25 @@ export default function CoursesPreview() {
                   <DialogTitle className="text-xl">{quickViewCourse.title}</DialogTitle>
                   <DialogDescription>{quickViewCourse.subtitle}</DialogDescription>
                 </DialogHeader>
-                <div className="mt-4 space-y-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="mt-4 space-y-4"
+                >
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {quickViewCourse.description}
                   </p>
 
-                  {/* Key features */}
+                  {/* Key features with animated checkmarks */}
                   <div>
                     <h4 className="mb-2 text-sm font-semibold text-foreground">Key Features</h4>
-                    <ul className="space-y-2">
+                    <ul className="stagger-children space-y-2">
                       {quickViewCourse.features.slice(0, 5).map((f) => (
                         <li key={f.title} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                          <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10">
+                            <Check className="check-pop h-3 w-3 text-primary" />
+                          </div>
                           <span><span className="font-medium text-foreground">{f.title}:</span> {f.description}</span>
                         </li>
                       ))}
@@ -155,7 +174,7 @@ export default function CoursesPreview() {
                   </div>
 
                   {/* Starting price */}
-                  <div className="rounded-lg border border-border bg-muted/50 p-4">
+                  <div className="glass-card rounded-lg p-4">
                     <p className="text-xs text-muted-foreground">Starting at</p>
                     <p className="text-3xl font-bold text-primary">
                       ₹{quickViewCourse.plans[0].price}
@@ -167,7 +186,7 @@ export default function CoursesPreview() {
                   <div className="flex gap-3">
                     <Button
                       variant="outline"
-                      className="focus-ring flex-1"
+                      className="micro-interaction focus-ring flex-1"
                       onClick={() => {
                         setQuickViewCourse(null)
                         navigate(quickViewCourse.page)
@@ -177,7 +196,7 @@ export default function CoursesPreview() {
                       <ArrowRight className="ml-1 h-4 w-4" />
                     </Button>
                     <Button
-                      className="focus-ring flex-1 bg-primary shadow-lg shadow-primary/25 hover:bg-primary/90"
+                      className="micro-interaction btn-shine focus-ring flex-1 bg-primary shadow-lg shadow-primary/25 hover:bg-primary/90"
                       onClick={() => {
                         window.open(ENROLL_URL, '_blank', 'noopener,noreferrer')
                       }}
@@ -185,7 +204,7 @@ export default function CoursesPreview() {
                       Enroll Now
                     </Button>
                   </div>
-                </div>
+                </motion.div>
               </>
             )}
           </DialogContent>

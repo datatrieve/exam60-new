@@ -88,9 +88,12 @@ function AnimatedCounter({
       ? count.toLocaleString('en-IN')
       : count.toString()
 
+  // Show the target value immediately when not in view to avoid showing "0"
+  const display = inView ? formatted : (target >= 1000 ? target.toLocaleString('en-IN') : target.toString())
+
   return (
     <span className={done ? 'animate-pulse-glow' : ''}>
-      {formatted}
+      {display}
       {suffix}
     </span>
   )

@@ -3,7 +3,8 @@
 import { useState, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { CheckCircle2, XCircle, RotateCcw, Brain } from 'lucide-react'
+import { CheckCircle2, XCircle, RotateCcw, Brain, Share2, Copy, Check, MessageCircle } from 'lucide-react'
+import { toast } from 'sonner'
 import { type CourseData } from '@/lib/constants'
 
 interface QuizQuestion {
@@ -132,6 +133,24 @@ export default function QuickQuiz({ course }: QuickQuizProps) {
   const [score, setScore] = useState(0)
   const [showResults, setShowResults] = useState(false)
   const [answered, setAnswered] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  const shareText = `🎯 I scored ${score}/${questions.length} in the ${course.title} Quick Quiz on Mission CS Test Series!\n\n${score === questions.length ? '🏆 Perfect Score!' : score >= questions.length / 2 ? '🎉 Great Job!' : '📚 Keep Practicing!'}\n\nTest your knowledge: https://missioncstestseries.com`
+
+  const handleWhatsAppShare = useCallback(() => {
+    const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }, [shareText])
+
+  const handleCopyScore = useCallback(() => {
+    navigator.clipboard.writeText(shareText).then(() => {
+      setCopied(true)
+      toast.success('Score copied to clipboard!')
+      setTimeout(() => setCopied(false), 2000)
+    }).catch(() => {
+      toast.error('Could not copy. Please try again.')
+    })
+  }, [shareText])
 
   const handleSelect = useCallback(
     (index: number) => {
@@ -234,6 +253,35 @@ export default function QuickQuiz({ course }: QuickQuizProps) {
                   <RotateCcw className="h-4 w-4" />
                   Try Again
                 </Button>
+                <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleWhatsAppShare}
+                    className="gap-2 border-emerald-200 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Share on WhatsApp
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleCopyScore}
+                    className="gap-2"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-4 w-4 text-primary" />
+                        Copied!
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4" />
+                        Copy Score
+                      </>
+                    )}
+                  </Button>
+                </div>
               </motion.div>
             ) : (
               <motion.div
