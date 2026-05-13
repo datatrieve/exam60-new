@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { FileText, HelpCircle, Star, Shield, ArrowRight, Lock, Users, BarChart3, Calendar, Activity } from 'lucide-react'
+import { FileText, HelpCircle, Star, Shield, ArrowRight, Lock, Users, BarChart3, Calendar, Activity, LayoutDashboard } from 'lucide-react'
 import { useAppStore, type Page } from '@/lib/store'
 
 interface StatCard {
@@ -40,6 +40,14 @@ const monthlyEnrollments = [
   { month: 'Dec', count: 280 },
 ]
 
+const navItems = [
+  { label: 'Overview', id: 'overview' },
+  { label: 'Performance', id: 'performance' },
+  { label: 'Activity', id: 'activity' },
+  { label: 'Stats', id: 'stats' },
+  { label: 'Actions', id: 'actions' },
+]
+
 export default function AdminDashboard() {
   const { navigate } = useAppStore()
   const [authenticated, setAuthenticated] = useState(() => {
@@ -57,6 +65,7 @@ export default function AdminDashboard() {
   })
   const [recentBlogs, setRecentBlogs] = useState<BlogPost[]>([])
   const [loadingStats, setLoadingStats] = useState(true)
+  const [activeSection, setActiveSection] = useState('overview')
 
   useEffect(() => {
     if (!authenticated) return
@@ -144,27 +153,69 @@ export default function AdminDashboard() {
 
   const maxCount = Math.max(...monthlyEnrollments.map((m) => m.count))
 
+  const scrollToSection = (id: string) => {
+    setActiveSection(id)
+    const el = document.getElementById(`admin-${id}`)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground">Dashboard</h1>
-          <p className="mt-1 text-muted-foreground">Manage your content</p>
+      {/* Gradient Header Banner */}
+      <div className="relative -mx-4 -mt-12 mb-10 overflow-hidden bg-gradient-to-br from-primary via-emerald-700 to-emerald-900 px-4 py-10 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 lg:py-14">
+        {/* Overlay pattern */}
+        <div className="absolute inset-0 opacity-10" style={{
+          backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
+          backgroundSize: '24px 24px'
+        }} />
+        <div className="absolute -top-20 -right-20 h-60 w-60 rounded-full bg-white/5 blur-3xl" />
+        <div className="absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-white/5 blur-3xl" />
+
+        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
+                <LayoutDashboard className="h-5 w-5 text-white" />
+              </div>
+              <h1 className="text-2xl font-bold text-white sm:text-3xl">Dashboard</h1>
+            </div>
+            <p className="mt-1 text-sm text-emerald-100/80">Manage your content and monitor performance</p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              sessionStorage.removeItem('admin-auth')
+              setAuthenticated(false)
+            }}
+            className="border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+          >
+            Logout
+          </Button>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => {
-            sessionStorage.removeItem('admin-auth')
-            setAuthenticated(false)
-          }}
-        >
-          Logout
-        </Button>
+
+        {/* Side navigation indicator */}
+        <div className="relative mt-8 flex gap-1 overflow-x-auto pb-1">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
+              className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-all ${
+                activeSection === item.id
+                  ? 'bg-white/20 text-white'
+                  : 'text-emerald-100/70 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Quick Stats */}
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div id="admin-overview" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {loadingStats
           ? Array.from({ length: 4 }).map((_, i) => (
               <Skeleton key={i} className="h-24 rounded-xl" />
@@ -179,14 +230,14 @@ export default function AdminDashboard() {
                   transition={{ delay: i * 0.08 }}
                 >
                   <Card
-                    className={`cursor-pointer border-border transition-all hover:border-primary/30 hover:shadow-md ${
+                    className={`glass cursor-pointer transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 ${
                       !card.page ? 'cursor-default' : ''
                     }`}
                     onClick={() => card.page && navigate(card.page)}
                   >
                     <CardContent className="p-5">
                       <div className="flex items-start justify-between">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 transition-colors duration-300 group-hover:bg-primary">
                           <Icon className="h-5 w-5 text-primary" />
                         </div>
                         <p className="text-2xl font-bold text-foreground">{card.value}</p>
@@ -203,7 +254,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Performance Overview + Recent Activity */}
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1fr]">
+      <div id="admin-performance" className="mt-10 grid gap-8 lg:grid-cols-[1fr_1fr]">
         {/* Performance Overview */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -215,22 +266,33 @@ export default function AdminDashboard() {
           <Card className="mt-4">
             <CardContent className="p-5">
               <div className="flex items-end gap-2" style={{ height: '180px' }}>
-                {monthlyEnrollments.map((m) => (
-                  <div
-                    key={m.month}
-                    className="flex flex-1 flex-col items-center gap-1"
-                  >
+                {monthlyEnrollments.map((m) => {
+                  const isHighest = m.count === maxCount
+                  return (
                     <div
-                      className="w-full rounded-t-md bg-primary/80 transition-all hover:bg-primary"
-                      style={{
-                        height: `${(m.count / maxCount) * 150}px`,
-                        minHeight: '8px',
-                      }}
-                      title={`${m.count} enrollments`}
-                    />
-                    <span className="text-[10px] text-muted-foreground">{m.month}</span>
-                  </div>
-                ))}
+                      key={m.month}
+                      className="group relative flex flex-1 flex-col items-center gap-1"
+                    >
+                      {/* Hover tooltip */}
+                      <div className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-xs font-medium text-background opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+                        {m.count} enrollments
+                        <div className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-foreground" />
+                      </div>
+                      <div
+                        className={`w-full rounded-t-md transition-all duration-300 hover:brightness-110 ${
+                          isHighest
+                            ? 'bg-gradient-to-t from-primary to-emerald-400 shadow-sm shadow-primary/20'
+                            : 'bg-gradient-to-t from-primary/70 to-primary/50 hover:from-primary hover:to-primary'
+                        }`}
+                        style={{
+                          height: `${(m.count / maxCount) * 150}px`,
+                          minHeight: '8px',
+                        }}
+                      />
+                      <span className="text-[10px] text-muted-foreground">{m.month}</span>
+                    </div>
+                  )
+                })}
               </div>
             </CardContent>
           </Card>
@@ -238,6 +300,7 @@ export default function AdminDashboard() {
 
         {/* Recent Activity */}
         <motion.div
+          id="admin-activity"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
@@ -268,7 +331,7 @@ export default function AdminDashboard() {
                         onClick={() => navigate('admin-blog-edit', blog.slug)}
                         className="flex w-full items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-muted/50"
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 transition-colors group-hover:bg-primary/20">
                           <FileText className="h-4 w-4 text-primary" />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -300,7 +363,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Stats Cards */}
-      <div className="mt-8 grid gap-6 sm:grid-cols-3">
+      <div id="admin-stats" className="mt-10 grid gap-6 sm:grid-cols-3">
         {loadingStats
           ? Array.from({ length: 3 }).map((_, i) => (
               <Skeleton key={i} className="h-32 rounded-xl" />
@@ -315,11 +378,11 @@ export default function AdminDashboard() {
                   transition={{ delay: i * 0.1 + 0.5 }}
                 >
                   <Card
-                    className="cursor-pointer border-border transition-all hover:border-primary/30 hover:shadow-md"
+                    className="glass cursor-pointer transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
                     onClick={() => navigate(card.page)}
                   >
                     <CardContent className="flex items-center gap-4 p-6">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 transition-colors duration-300 group-hover:bg-primary">
                         <Icon className="h-6 w-6 text-primary" />
                       </div>
                       <div>
@@ -338,18 +401,20 @@ export default function AdminDashboard() {
       </div>
 
       {/* Quick Actions */}
-      <div className="mt-10">
+      <div id="admin-actions" className="mt-10">
         <h2 className="text-lg font-semibold text-foreground">Quick Actions</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {actions.map((action) => (
-            <button
+            <motion.button
               key={action.label}
+              whileHover={{ y: -2, transition: { duration: 0.2 } }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => navigate(action.page)}
-              className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-medium text-foreground transition-all hover:border-primary/30 hover:shadow-sm"
+              className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-medium text-foreground transition-all hover:border-primary/30 hover:shadow-md hover:shadow-primary/5"
             >
               {action.label}
-              <ArrowRight className="h-4 w-4 text-muted-foreground" />
-            </button>
+              <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1" />
+            </motion.button>
           ))}
         </div>
       </div>

@@ -361,15 +361,22 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
               Select the plan that best fits your preparation needs
             </p>
           </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
+          <div className="mt-12 grid gap-0 md:grid-cols-3 md:gap-8">
             {course.plans.map((plan, i) => (
               <motion.div
                 key={plan.slug}
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.12 }}
+                className="relative"
               >
-                <PricingCard plan={plan} courseTitle={course.title} />
+                {/* Mobile gradient divider between cards */}
+                {i > 0 && (
+                  <div className="absolute -top-4 left-1/2 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/30 to-transparent md:hidden" />
+                )}
+                <div className="py-4 first:pt-0 last:pb-0 md:p-0">
+                  <PricingCard plan={plan} courseTitle={course.title} />
+                </div>
               </motion.div>
             ))}
           </div>

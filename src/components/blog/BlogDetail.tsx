@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useMemo, useCallback } from 'react'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -21,6 +21,10 @@ import {
   BookOpen,
   Link2,
   Check,
+  Bookmark,
+  BookmarkCheck,
+  Eye,
+  Sparkles,
 } from 'lucide-react'
 import { useAppStore } from '@/lib/store'
 
@@ -79,6 +83,9 @@ export function BlogDetail() {
   const [activeHeading, setActiveHeading] = useState('')
   const [readingProgress, setReadingProgress] = useState(0)
   const [linkCopied, setLinkCopied] = useState(false)
+  const [showConfetti, setShowConfetti] = useState(false)
+  const [isRead, setIsRead] = useState(false)
+  const [bookmarked, setBookmarked] = useState(false)
   const { toast } = useToast()
 
   useEffect(() => {
@@ -88,6 +95,22 @@ export function BlogDetail() {
       .then((data) => setBlog(data))
       .catch(() => setBlog(null))
       .finally(() => setLoading(false))
+  }, [selectedBlogSlug])
+
+  // Load bookmark and read state from localStorage
+  useEffect(() => {
+    if (!selectedBlogSlug) return
+    const loadState = () => {
+      try {
+        const bookmarks = JSON.parse(localStorage.getItem('missioncs-bookmarks') || '[]')
+        setBookmarked(bookmarks.includes(selectedBlogSlug))
+        const readArticles = JSON.parse(localStorage.getItem('missioncs-read-articles') || '[]')
+        setIsRead(readArticles.includes(selectedBlogSlug))
+      } catch {
+        // ignore
+      }
+    }
+    loadState()
   }, [selectedBlogSlug])
 
   useEffect(() => {
@@ -135,11 +158,14 @@ export function BlogDetail() {
       const scrolled = Math.max(0, -rect.top)
       const progress = Math.min(100, Math.round((scrolled / (totalHeight - viewportHeight)) * 100))
       setReadingProgress(progress)
+      if (progress >= 100 && !showConfetti) {
+        setShowConfetti(true)
+      }
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [blog])
+  }, [blog, showConfetti])
 
   const headings = useMemo(() => {
     if (!blog) return []
@@ -157,6 +183,11 @@ export function BlogDetail() {
     if (!blog) return 0
     return estimateReadTime(blog.content)
   }, [blog])
+
+  const timeRemaining = useMemo(() => {
+    if (readTime === 0) return 0
+    return Math.max(0, Math.ceil(readTime * (1 - readingProgress / 100)))
+  }, [readTime, readingProgress])
 
   const processedContent = useMemo(() => {
     if (!blog) return ''
@@ -190,6 +221,45 @@ export function BlogDetail() {
       })
     })
   }, [toast])
+
+  const toggleBookmark = useCallback(() => {
+    if (!selectedBlogSlug) return
+    try {
+      const bookmarks = JSON.parse(localStorage.getItem('missioncs-bookmarks') || '[]')
+      let updated: string[]
+      if (bookmarks.includes(selectedBlogSlug)) {
+        updated = bookmarks.filter((s: string) => s !== selectedBlogSlug)
+      } else {
+        updated = [...bookmarks, selectedBlogSlug]
+      }
+      localStorage.setItem('missioncs-bookmarks', JSON.stringify(updated))
+      setBookmarked(!bookmarked)
+      toast({
+        title: bookmarked ? 'Bookmark removed' : 'Article bookmarked!',
+        description: bookmarked ? 'Removed from your bookmarks.' : 'You can find this in your bookmarked articles.',
+      })
+    } catch {
+      // ignore
+    }
+  }, [selectedBlogSlug, bookmarked, toast])
+
+  const handleMarkAsRead = useCallback(() => {
+    if (!selectedBlogSlug) return
+    try {
+      const readArticles = JSON.parse(localStorage.getItem('missioncs-read-articles') || '[]')
+      if (!readArticles.includes(selectedBlogSlug)) {
+        readArticles.push(selectedBlogSlug)
+        localStorage.setItem('missioncs-read-articles', JSON.stringify(readArticles))
+        setIsRead(true)
+        toast({
+          title: 'Marked as read ✓',
+          description: 'This article has been saved to your reading history.',
+        })
+      }
+    } catch {
+      // ignore
+    }
+  }, [selectedBlogSlug, toast])
 
   if (loading) {
     return (
@@ -275,12 +345,40 @@ export function BlogDetail() {
               </span>
               <span className="flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5" />
-                {readTime} min read
+                {timeRemaining > 0 ? `${timeRemaining} min left` : 'Done!'}
               </span>
               <span className="flex items-center gap-1.5">
                 <User className="h-3.5 w-3.5" />
                 Mission CS Team
               </span>
+              <div className="ml-auto flex items-center gap-2">
+                <button
+                  onClick={handleMarkAsRead}
+                  className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all ${
+                    isRead
+                      ? 'border-primary/30 bg-primary/5 text-primary'
+                      : 'border-border text-muted-foreground hover:border-primary/20 hover:text-foreground'
+                  }`}
+                >
+                  <Eye className="h-3 w-3" />
+                  {isRead ? 'Read' : 'Mark as Read'}
+                </button>
+                <button
+                  onClick={toggleBookmark}
+                  className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all ${
+                    bookmarked
+                      ? 'border-amber-300 bg-amber-50 text-amber-600 dark:border-amber-600 dark:bg-amber-950 dark:text-amber-400'
+                      : 'border-border text-muted-foreground hover:border-amber-300 hover:text-amber-600'
+                  }`}
+                >
+                  {bookmarked ? (
+                    <BookmarkCheck className="h-3 w-3" />
+                  ) : (
+                    <Bookmark className="h-3 w-3" />
+                  )}
+                  {bookmarked ? 'Saved' : 'Bookmark'}
+                </button>
+              </div>
             </div>
 
             <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">
@@ -315,6 +413,11 @@ export function BlogDetail() {
                 color: 'var(--foreground)',
               }}
             />
+
+            {/* Article End Divider */}
+            <div className="article-end-divider">
+              <span className="end-icon">✦</span>
+            </div>
 
             {/* Share buttons */}
             <Separator className="my-10" />
@@ -422,6 +525,29 @@ export function BlogDetail() {
                   <span>Reading Progress</span>
                   <span className="font-semibold text-primary">{readingProgress}%</span>
                 </div>
+                {timeRemaining > 0 && readingProgress > 0 && readingProgress < 100 && (
+                  <p className="mb-3 text-xs text-muted-foreground">
+                    ⏱ ~{timeRemaining} min remaining
+                  </p>
+                )}
+                {/* Celebration message */}
+                <AnimatePresence>
+                  {readingProgress >= 100 && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      className="mb-4 rounded-lg border border-primary/20 bg-primary/5 p-3 text-center"
+                    >
+                      <div className="relative flex items-center justify-center">
+                        <Sparkles className="h-4 w-4 text-primary" />
+                        <p className="ml-1.5 text-xs font-semibold text-primary">
+                          You&apos;ve finished this article! 🎉
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
                 <div className="mb-4 h-1.5 w-full rounded-full bg-muted overflow-hidden">
                   <motion.div
                     className="h-full rounded-full bg-primary"

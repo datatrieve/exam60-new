@@ -430,3 +430,227 @@ textarea:focus-visible {
     linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
   background-size: 40px 40px;
 }
+
+/* ============================
+   Blog Prose Custom Styles
+   ============================ */
+
+.prose-custom h2 {
+  position: relative;
+  display: inline-block;
+  margin-top: 2em;
+  margin-bottom: 0.75em;
+  padding-bottom: 0.35em;
+  font-weight: 700;
+}
+.prose-custom h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--primary), var(--accent));
+}
+
+.prose-custom h3 {
+  margin-top: 1.75em;
+  margin-bottom: 0.5em;
+}
+
+/* Blockquotes */
+.prose-custom blockquote {
+  position: relative;
+  margin: 1.5em 0;
+  padding: 1em 1.25em 1em 1.5em;
+  border-left: 4px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  background: oklch(0.96 0.015 155);
+  font-style: italic;
+  color: oklch(0.35 0.02 160);
+}
+.dark .prose-custom blockquote {
+  background: oklch(0.22 0.015 160);
+  color: oklch(0.85 0.01 155);
+}
+
+/* Lists with custom emerald bullets */
+.prose-custom ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 1em 0;
+}
+.prose-custom ul li {
+  position: relative;
+  padding-left: 1.5em;
+  margin-bottom: 0.5em;
+}
+.prose-custom ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.prose-custom ol {
+  padding-left: 1.5em;
+  margin: 1em 0;
+  counter-reset: prose-ol-counter;
+  list-style: none;
+}
+.prose-custom ol li {
+  position: relative;
+  padding-left: 0.5em;
+  margin-bottom: 0.5em;
+  counter-increment: prose-ol-counter;
+}
+.prose-custom ol li::before {
+  content: counter(prose-ol-counter);
+  position: absolute;
+  left: -1.75em;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.7em;
+  font-weight: 700;
+}
+
+/* Code blocks */
+.prose-custom pre {
+  margin: 1.5em 0;
+  padding: 1.25em 1.5em;
+  border-radius: 10px;
+  background: oklch(0.15 0.02 160);
+  color: oklch(0.9 0.01 155);
+  overflow-x: auto;
+  border: 1px solid oklch(0.25 0.02 160);
+}
+.dark .prose-custom pre {
+  background: oklch(0.12 0.015 160);
+  border-color: oklch(0.25 0.02 160);
+}
+.prose-custom code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.9em;
+}
+.prose-custom :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: oklch(0.94 0.015 155);
+  color: var(--primary);
+  font-weight: 500;
+}
+.dark .prose-custom :not(pre) > code {
+  background: oklch(0.25 0.02 160);
+  color: oklch(0.75 0.15 163);
+}
+
+/* Article end divider */
+.article-end-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 3rem 0 2rem;
+}
+.article-end-divider::before,
+.article-end-divider::after {
+  content: '';
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--primary), transparent);
+}
+.article-end-divider .end-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: var(--primary-foreground);
+  font-size: 14px;
+  box-shadow: 0 0 0 4px oklch(0.596 0.145 163.225 / 0.1);
+}
+
+/* Footer link hover underline animation */
+.footer-link-hover {
+  position: relative;
+  display: inline-block;
+}
+.footer-link-hover::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+.footer-link-hover:hover::after {
+  width: 100%;
+}
+
+/* Newsletter subscribe button glow */
+.subscribe-glow {
+  position: relative;
+  overflow: hidden;
+}
+.subscribe-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+  filter: blur(6px);
+}
+.subscribe-glow:hover::before {
+  opacity: 0.6;
+}
+
+/* Guide section step number circle */
+.step-number-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), oklch(0.55 0.16 163));
+  color: var(--primary-foreground);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 0 0 4px oklch(0.596 0.145 163.225 / 0.12);
+}
+
+/* Dark mode specific shadows */
+.dark .card-hover-lift:hover {
+  box-shadow: 0 12px 40px -8px oklch(0.65 0.17 163 / 0.12);
+}
+
+/* Dark mode card hover border glow */
+.dark .shine-effect:hover {
+  border-color: oklch(0.65 0.17 163 / 0.3);
+}
+
+/* Dark mode scroll progress bar glow */
+.dark .scroll-progress-glow {
+  box-shadow: 0 0 8px oklch(0.65 0.17 163 / 0.6), 0 0 16px oklch(0.65 0.17 163 / 0.3);
+}

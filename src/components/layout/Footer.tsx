@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { GraduationCap, Mail, Phone, MapPin } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { GraduationCap, Mail, Phone, MapPin, ArrowUp } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/lib/store'
@@ -61,6 +62,13 @@ function YoutubeIcon({ className }: { className?: string }) {
   )
 }
 
+const socialIcons = [
+  { Icon: InstagramIcon, label: 'Instagram', delay: 0 },
+  { Icon: TwitterIcon, label: 'Twitter / X', delay: 0.3 },
+  { Icon: LinkedinIcon, label: 'LinkedIn', delay: 0.6 },
+  { Icon: YoutubeIcon, label: 'YouTube', delay: 0.9 },
+]
+
 export default function Footer() {
   const { navigate } = useAppStore()
   const [email, setEmail] = useState('')
@@ -73,6 +81,10 @@ export default function Footer() {
       setEmail('')
       setTimeout(() => setSubscribed(false), 3000)
     }
+  }
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -98,7 +110,7 @@ export default function Footer() {
               />
               <Button
                 type="submit"
-                className="h-11 rounded-lg bg-primary px-6 text-primary-foreground hover:bg-primary/90"
+                className="subscribe-glow h-11 rounded-lg bg-primary px-6 text-primary-foreground hover:bg-primary/90 transition-all duration-300"
               >
                 {subscribed ? 'Subscribed!' : 'Subscribe'}
               </Button>
@@ -127,44 +139,27 @@ export default function Footer() {
               Rankers. Trusted by 20,000+ students for their Company Secretary
               exam preparation.
             </p>
-            {/* Social media icons */}
+            {/* Social media icons with float animation */}
             <div className="flex items-center gap-3 pt-2">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary"
-                aria-label="Instagram"
-              >
-                <InstagramIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary"
-                aria-label="Twitter / X"
-              >
-                <TwitterIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary"
-                aria-label="LinkedIn"
-              >
-                <LinkedinIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary"
-                aria-label="YouTube"
-              >
-                <YoutubeIcon className="h-4 w-4" />
-              </a>
+              {socialIcons.map(({ Icon, label, delay }) => (
+                <motion.a
+                  key={label}
+                  href={`https://${label.toLowerCase().replace(' / ', '').replace(' ', '')}.com`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  animate={{ y: [0, -3, 0] }}
+                  transition={{
+                    duration: 2.5,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                    delay,
+                  }}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary"
+                  aria-label={label}
+                >
+                  <Icon className="h-4 w-4" />
+                </motion.a>
+              ))}
             </div>
           </div>
 
@@ -178,7 +173,7 @@ export default function Footer() {
                 <li key={link.page}>
                   <button
                     onClick={() => navigate(link.page)}
-                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                    className="footer-link-hover text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     {link.label}
                   </button>
@@ -197,7 +192,7 @@ export default function Footer() {
                 <li key={link.page}>
                   <button
                     onClick={() => navigate(link.page)}
-                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                    className="footer-link-hover text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     {link.label}
                   </button>
@@ -236,7 +231,7 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-4">
             <span className="text-sm text-muted-foreground">
-              Made with ❤️ in India
+              Made with ❤️ in India 🇮🇳
             </span>
             <a
               href={ENROLL_URL}
@@ -246,6 +241,14 @@ export default function Footer() {
             >
               Enroll Now
             </a>
+            <button
+              onClick={scrollToTop}
+              className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
+              aria-label="Back to top"
+            >
+              <ArrowUp className="h-4 w-4" />
+              Back to top
+            </button>
           </div>
         </div>
       </div>

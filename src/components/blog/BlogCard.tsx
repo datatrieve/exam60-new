@@ -5,9 +5,8 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Skeleton } from '@/components/ui/skeleton'
 import { Input } from '@/components/ui/input'
-import { ArrowRight, Calendar, Clock, User, Search, X } from 'lucide-react'
+import { ArrowRight, Calendar, Clock, User, Search, X, Bookmark, BookmarkCheck } from 'lucide-react'
 import { useAppStore } from '@/lib/store'
 
 interface Blog {
@@ -22,7 +21,15 @@ interface Blog {
   createdAt: string
 }
 
-const categoryTags = ['All', 'CSEET', 'CS Executive', 'CS Professional', 'Tips & Guides']
+const categoryTags = ['All', 'CSEET', 'CS Executive', 'CS Professional', 'Tips & Guides', 'Bookmarked']
+
+function getBookmarks(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem('missioncs-bookmarks') || '[]')
+  } catch {
+    return []
+  }
+}
 
 function estimateReadTime(html: string): number {
   const text = html.replace(/<[^>]*>/g, '')
@@ -36,6 +43,7 @@ export function BlogPage() {
   const [loading, setLoading] = useState(true)
   const [activeCategory, setActiveCategory] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
+  const [bookmarks, setBookmarks] = useState<string[]>([])
 
   useEffect(() => {
     fetch('/api/blogs')
@@ -45,9 +53,28 @@ export function BlogPage() {
       .finally(() => setLoading(false))
   }, [])
 
+  // Load bookmarks
+  useEffect(() => {
+    const loadBookmarks = () => setBookmarks(getBookmarks())
+    loadBookmarks()
+    const interval = setInterval(loadBookmarks, 500)
+    return () => clearInterval(interval)
+  }, [])
+
+  const toggleBookmark = (slug: string, e: React.MouseEvent) => {
+    e.stopPropagation()
+    const updated = bookmarks.includes(slug)
+      ? bookmarks.filter((s) => s !== slug)
+      : [...bookmarks, slug]
+    localStorage.setItem('missioncs-bookmarks', JSON.stringify(updated))
+    setBookmarks(updated)
+  }
+
   const filtered = useMemo(() => {
     let result = blogs
-    if (activeCategory !== 'All') {
+    if (activeCategory === 'Bookmarked') {
+      result = result.filter((b) => bookmarks.includes(b.slug))
+    } else if (activeCategory !== 'All') {
       const q = activeCategory.toLowerCase()
       result = result.filter(
         (b) =>
@@ -66,7 +93,7 @@ export function BlogPage() {
       )
     }
     return result
-  }, [blogs, activeCategory, searchQuery])
+  }, [blogs, activeCategory, searchQuery, bookmarks])
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -92,6 +119,11 @@ export function BlogPage() {
 
       {/* Category filter chips */}
       <div className="mt-8 flex flex-wrap items-center gap-2">
+        {bookmarks.length > 0 && (
+          <span className="mr-1 text-xs font-medium text-amber-600">
+            <BookmarkCheck className="inline h-3 w-3" /> {bookmarks.length} bookmarked
+          </span>
+        )}
         {categoryTags.map((tag) => (
           <button
             key={tag}
@@ -144,25 +176,46 @@ export function BlogPage() {
         {loading
           ? Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="overflow-hidden rounded-xl border border-border bg-card">
-                <Skeleton className="aspect-[16/10] w-full" />
-                <div className="p-6">
-                  <Skeleton className="mb-3 h-4 w-24" />
-                  <Skeleton className="mb-2 h-6 w-full" />
-                  <Skeleton className="mb-4 h-4 w-full" />
-                  <Skeleton className="h-9 w-28" />
+                <div className="animate-shimmer-bg aspect-[16/10] w-full" />
+                <div className="p-6 space-y-3">
+                  <div className="flex items-center gap-3">
+                    <div className="animate-shimmer-bg h-3 w-20 rounded" />
+                    <div className="animate-shimmer-bg h-3 w-24 rounded" />
+                  </div>
+                  <div className="animate-shimmer-bg h-5 w-full rounded" />
+                  <div className="animate-shimmer-bg h-5 w-3/4 rounded" />
+                  <div className="animate-shimmer-bg h-4 w-full rounded" />
+                  <div className="animate-shimmer-bg h-4 w-2/3 rounded" />
+                  <div className="flex items-center justify-between pt-2">
+                    <div className="animate-shimmer-bg h-8 w-28 rounded-md" />
+                    <div className="animate-shimmer-bg h-3 w-16 rounded" />
+                  </div>
                 </div>
               </div>
             ))
           : filtered.map((blog, i) => {
               const readTime = estimateReadTime(blog.content)
+              const isBookmarked = bookmarks.includes(blog.slug)
               return (
                 <motion.div
                   key={blog.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: i * 0.06 }}
-                  className="group overflow-hidden rounded-xl border border-border bg-card transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
+                  className="group relative overflow-hidden rounded-xl border border-border bg-card transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
                 >
+                  {/* Bookmark button on card */}
+                  <button
+                    onClick={(e) => toggleBookmark(blog.slug, e)}
+                    className="focus-ring absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-white/80 text-muted-foreground opacity-0 backdrop-blur-sm transition-all group-hover:opacity-100 hover:border-amber-300 hover:text-amber-600 dark:bg-black/60"
+                    aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark article'}
+                  >
+                    {isBookmarked ? (
+                      <BookmarkCheck className="h-4 w-4 text-amber-500" />
+                    ) : (
+                      <Bookmark className="h-4 w-4" />
+                    )}
+                  </button>
                   {blog.featured_image ? (
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <Image

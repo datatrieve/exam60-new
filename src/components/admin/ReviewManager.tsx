@@ -15,6 +15,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogFooter,
@@ -172,6 +173,7 @@ export function AdminReviewManager() {
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>{editId ? 'Edit Review' : 'Add New Review'}</DialogTitle>
+            <DialogDescription className="sr-only">{editId ? 'Edit the review details' : 'Add a new student review'}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
@@ -309,8 +311,11 @@ export function AdminReviewManager() {
       )}
 
       <Dialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
-        <DialogContent>
-          <DialogHeader><DialogTitle>Delete Review</DialogTitle></DialogHeader>
+        <DialogContent aria-describedby={undefined}>
+          <DialogHeader>
+            <DialogTitle>Delete Review</DialogTitle>
+            <DialogDescription className="sr-only">Confirm deletion of this review</DialogDescription>
+          </DialogHeader>
           <p className="text-sm text-muted-foreground">Are you sure you want to delete this review?</p>
           <DialogFooter>
             <Button variant="outline" onClick={() => setDeleteId(null)}>Cancel</Button>

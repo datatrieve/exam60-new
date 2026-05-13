@@ -16,6 +16,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogFooter,
@@ -162,6 +163,7 @@ export function AdminFAQManager() {
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>{editId ? 'Edit FAQ' : 'Add New FAQ'}</DialogTitle>
+            <DialogDescription className="sr-only">{editId ? 'Edit the FAQ question and answer' : 'Create a new FAQ entry'}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
@@ -274,8 +276,11 @@ export function AdminFAQManager() {
       )}
 
       <Dialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
-        <DialogContent>
-          <DialogHeader><DialogTitle>Delete FAQ</DialogTitle></DialogHeader>
+        <DialogContent aria-describedby={undefined}>
+          <DialogHeader>
+            <DialogTitle>Delete FAQ</DialogTitle>
+            <DialogDescription className="sr-only">Confirm deletion of this FAQ item</DialogDescription>
+          </DialogHeader>
           <p className="text-sm text-muted-foreground">Are you sure you want to delete this FAQ?</p>
           <DialogFooter>
             <Button variant="outline" onClick={() => setDeleteId(null)}>Cancel</Button>

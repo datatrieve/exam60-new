@@ -16,6 +16,7 @@ import { Plus, Pencil, Trash2, ArrowLeft } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogFooter,
@@ -177,9 +178,12 @@ export function AdminBlogList() {
 
       {/* Delete confirmation */}
       <Dialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
-        <DialogContent>
+        <DialogContent aria-describedby={undefined}>
           <DialogHeader>
             <DialogTitle>Delete Blog</DialogTitle>
+            <DialogDescription className="sr-only">
+              Confirm deletion of this blog post
+            </DialogDescription>
           </DialogHeader>
           <p className="text-sm text-muted-foreground">
             Are you sure you want to delete this blog post? This action cannot be

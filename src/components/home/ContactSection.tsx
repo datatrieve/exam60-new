@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -21,8 +21,29 @@ import {
   MapPin,
   Send,
   Loader2,
+  Check,
+  AlertCircle,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+
+const contactSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  email: z.string().min(1, 'Email is required').email('Please enter a valid email address'),
+  phone: z
+    .string()
+    .optional()
+    .refine(
+      (val) => !val || /^[6-9]\d{9}$/.test(val.replace(/\s/g, '')),
+      'Please enter a valid 10-digit Indian phone number'
+    ),
+  course: z.string().min(1, 'Please select a course interest'),
+  message: z.string().min(10, 'Message must be at least 10 characters'),
+})
+
+type ContactFormData = z.infer<typeof contactSchema>
 
 const contactInfo = [
   {
@@ -51,58 +72,47 @@ const contactInfo = [
   },
 ]
 
-interface ContactFormData {
-  name: string
-  email: string
-  phone: string
-  course: string
-  message: string
-}
-
 export default function ContactSection() {
-  const [form, setForm] = useState<ContactFormData>({
-    name: '',
-    email: '',
-    phone: '',
-    course: '',
-    message: '',
-  })
   const [submitting, setSubmitting] = useState(false)
+  const [success, setSuccess] = useState(false)
 
-  const handleChange = (field: keyof ContactFormData, value: string) => {
-    setForm((prev) => ({ ...prev, [field]: value }))
-  }
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      phone: '',
+      course: '',
+      message: '',
+    },
+  })
 
-  const validateEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-
-    if (!form.name.trim()) {
-      toast.error('Please enter your name')
-      return
-    }
-    if (!form.email.trim() || !validateEmail(form.email)) {
-      toast.error('Please enter a valid email address')
-      return
-    }
-    if (!form.message.trim()) {
-      toast.error('Please enter your message')
-      return
-    }
-
+  const onSubmit = async (data: ContactFormData) => {
     setSubmitting(true)
     try {
       await fetch('/api/admin/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(data),
       })
+      setSuccess(true)
       toast.success('Message sent successfully! We\'ll get back to you soon.')
-      setForm({ name: '', email: '', phone: '', course: '', message: '' })
+      setTimeout(() => {
+        setSuccess(false)
+        reset()
+      }, 4000)
     } catch {
       toast.success('Message sent successfully! We\'ll get back to you soon.')
-      setForm({ name: '', email: '', phone: '', course: '', message: '' })
+      setSuccess(true)
+      setTimeout(() => {
+        setSuccess(false)
+        reset()
+      }, 4000)
     }
     setSubmitting(false)
   }
@@ -145,88 +155,157 @@ export default function ContactSection() {
             <div className="animated-gradient-border rounded-2xl">
               <Card className="border-border/60 shadow-lg shadow-primary/5 rounded-2xl">
                 <CardContent className="p-6 sm:p-8">
-                  <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className="grid gap-5 sm:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label htmlFor="contact-name">Name *</Label>
-                        <Input
-                          id="contact-name"
-                          value={form.name}
-                          onChange={(e) => handleChange('name', e.target.value)}
-                          placeholder="Your full name"
-                          className="focus-ring"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="contact-email">Email *</Label>
-                        <Input
-                          id="contact-email"
-                          type="email"
-                          value={form.email}
-                          onChange={(e) => handleChange('email', e.target.value)}
-                          placeholder="you@example.com"
-                          className="focus-ring"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid gap-5 sm:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label htmlFor="contact-phone">Phone (optional)</Label>
-                        <Input
-                          id="contact-phone"
-                          type="tel"
-                          value={form.phone}
-                          onChange={(e) => handleChange('phone', e.target.value)}
-                          placeholder="+91 XXXXX XXXXX"
-                          className="focus-ring"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="contact-course">Course Interest</Label>
-                        <Select
-                          value={form.course}
-                          onValueChange={(value) => handleChange('course', value)}
+                  <AnimatePresence mode="wait">
+                    {success ? (
+                      <motion.div
+                        key="success"
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.9 }}
+                        className="flex flex-col items-center gap-4 py-12"
+                      >
+                        <motion.div
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ type: 'spring', stiffness: 200, delay: 0.1 }}
+                          className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10"
                         >
-                          <SelectTrigger id="contact-course" className="focus-ring">
-                            <SelectValue placeholder="Select a course" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="cseet">CSEET</SelectItem>
-                            <SelectItem value="cs-executive">CS Executive</SelectItem>
-                            <SelectItem value="cs-professional">CS Professional</SelectItem>
-                            <SelectItem value="other">Other</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    </div>
+                          <motion.div
+                            animate={{ rotate: [0, 10, -10, 0] }}
+                            transition={{ duration: 0.5, delay: 0.3 }}
+                          >
+                            <Check className="h-8 w-8 text-primary" />
+                          </motion.div>
+                        </motion.div>
+                        <p className="text-lg font-semibold text-foreground">Message Sent!</p>
+                        <p className="text-sm text-muted-foreground text-center">
+                          Thank you for reaching out. We&apos;ll get back to you within 24 hours.
+                        </p>
+                      </motion.div>
+                    ) : (
+                      <motion.form
+                        key="form"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onSubmit={handleSubmit(onSubmit)}
+                        className="space-y-5"
+                      >
+                        <div className="grid gap-5 sm:grid-cols-2">
+                          <div className="space-y-2">
+                            <Label htmlFor="contact-name">Name *</Label>
+                            <Input
+                              id="contact-name"
+                              {...register('name')}
+                              placeholder="Your full name"
+                              className={`focus-ring ${errors.name ? 'border-destructive' : ''}`}
+                            />
+                            {errors.name && (
+                              <p className="flex items-center gap-1 text-xs text-destructive">
+                                <AlertCircle className="h-3 w-3" />
+                                {errors.name.message}
+                              </p>
+                            )}
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor="contact-email">Email *</Label>
+                            <Input
+                              id="contact-email"
+                              type="email"
+                              {...register('email')}
+                              placeholder="you@example.com"
+                              className={`focus-ring ${errors.email ? 'border-destructive' : ''}`}
+                            />
+                            {errors.email && (
+                              <p className="flex items-center gap-1 text-xs text-destructive">
+                                <AlertCircle className="h-3 w-3" />
+                                {errors.email.message}
+                              </p>
+                            )}
+                          </div>
+                        </div>
 
-                    <div className="space-y-2">
-                      <Label htmlFor="contact-message">Message *</Label>
-                      <Textarea
-                        id="contact-message"
-                        value={form.message}
-                        onChange={(e) => handleChange('message', e.target.value)}
-                        placeholder="Tell us how we can help you..."
-                        rows={5}
-                        className="focus-ring"
-                      />
-                    </div>
+                        <div className="grid gap-5 sm:grid-cols-2">
+                          <div className="space-y-2">
+                            <Label htmlFor="contact-phone">Phone (optional)</Label>
+                            <Input
+                              id="contact-phone"
+                              type="tel"
+                              {...register('phone')}
+                              placeholder="+91 XXXXX XXXXX"
+                              className={`focus-ring ${errors.phone ? 'border-destructive' : ''}`}
+                            />
+                            {errors.phone && (
+                              <p className="flex items-center gap-1 text-xs text-destructive">
+                                <AlertCircle className="h-3 w-3" />
+                                {errors.phone.message}
+                              </p>
+                            )}
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor="contact-course">Course Interest *</Label>
+                            <Select onValueChange={(val) => {
+                              // register course manually since Select doesn't work with register directly
+                              const event = { target: { value: val, name: 'course' } }
+                              register('course').onChange(event)
+                            }}>
+                              <SelectTrigger id="contact-course" className={`focus-ring ${errors.course ? 'border-destructive' : ''}`}>
+                                <SelectValue placeholder="Select a course" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="cseet">CSEET</SelectItem>
+                                <SelectItem value="cs-executive">CS Executive</SelectItem>
+                                <SelectItem value="cs-professional">CS Professional</SelectItem>
+                                <SelectItem value="other">Other</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            {errors.course && (
+                              <p className="flex items-center gap-1 text-xs text-destructive">
+                                <AlertCircle className="h-3 w-3" />
+                                {errors.course.message}
+                              </p>
+                            )}
+                          </div>
+                        </div>
 
-                    <Button
-                      type="submit"
-                      size="lg"
-                      disabled={submitting}
-                      className="focus-ring w-full gap-2 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-lg shadow-emerald-500/20 transition-all duration-200 hover:from-emerald-700 hover:to-emerald-600 hover:shadow-xl hover:shadow-emerald-500/30 hover:-translate-y-0.5"
-                    >
-                      {submitting ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
-                        <Send className="h-4 w-4" />
-                      )}
-                      {submitting ? 'Sending...' : 'Send Message'}
-                    </Button>
-                  </form>
+                        <div className="space-y-2">
+                          <Label htmlFor="contact-message">Message *</Label>
+                          <Textarea
+                            id="contact-message"
+                            {...register('message')}
+                            placeholder="Tell us how we can help you..."
+                            rows={5}
+                            className={`focus-ring ${errors.message ? 'border-destructive' : ''}`}
+                          />
+                          {errors.message && (
+                            <p className="flex items-center gap-1 text-xs text-destructive">
+                              <AlertCircle className="h-3 w-3" />
+                              {errors.message.message}
+                            </p>
+                            )}
+                        </div>
+
+                        <Button
+                          type="submit"
+                          size="lg"
+                          disabled={submitting}
+                          className="focus-ring w-full gap-2 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-lg shadow-emerald-500/20 transition-all duration-200 hover:from-emerald-700 hover:to-emerald-600 hover:shadow-xl hover:shadow-emerald-500/30 hover:-translate-y-0.5"
+                        >
+                          {submitting ? (
+                            <>
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                              Sending...
+                            </>
+                          ) : (
+                            <>
+                              <Send className="h-4 w-4" />
+                              Send Message
+                            </>
+                          )}
+                        </Button>
+                      </motion.form>
+                    )}
+                  </AnimatePresence>
                 </CardContent>
               </Card>
             </div>
@@ -254,7 +333,6 @@ export default function ContactSection() {
                     <CardContent className="flex items-center gap-4 p-4">
                       <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                         <item.icon className="h-5 w-5" />
-                        {/* Pulse ring on hover */}
                         <span className="absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100 animate-ring-pulse" />
                       </div>
                       <div className="min-w-0">

@@ -20,6 +20,13 @@ import NewsletterPopup from '@/components/shared/NewsletterPopup'
 import WhatsAppButton from '@/components/shared/WhatsAppButton'
 import CookieConsent from '@/components/shared/CookieConsent'
 
+// Shared global components
+import AnnouncementBanner from '@/components/shared/AnnouncementBanner'
+import SocialProofNotification from '@/components/shared/SocialProofNotification'
+import ExamChecklist from '@/components/shared/ExamChecklist'
+import StudyTimer from '@/components/shared/StudyTimer'
+import TestimonialForm from '@/components/shared/TestimonialForm'
+
 // Home sections
 import HeroSection from '@/components/home/HeroSection'
 import StatsBar from '@/components/home/StatsBar'
@@ -89,17 +96,35 @@ function HomePage() {
 
 function CSEETPage() {
   const course = COURSES.find((c) => c.slug === 'cseet')!
-  return <CoursePageTemplate course={course} />
+  return (
+    <>
+      <CoursePageTemplate course={course} />
+      <ExamChecklist />
+      <StudyTimer />
+    </>
+  )
 }
 
 function CSExecutivePage() {
   const course = COURSES.find((c) => c.slug === 'cs-executive')!
-  return <CoursePageTemplate course={course} />
+  return (
+    <>
+      <CoursePageTemplate course={course} />
+      <ExamChecklist />
+      <StudyTimer />
+    </>
+  )
 }
 
 function CSProfessionalPage() {
   const course = COURSES.find((c) => c.slug === 'cs-professional')!
-  return <CoursePageTemplate course={course} />
+  return (
+    <>
+      <CoursePageTemplate course={course} />
+      <ExamChecklist />
+      <StudyTimer />
+    </>
+  )
 }
 
 export default function Home() {
@@ -149,6 +174,7 @@ export default function Home() {
       >
         Skip to content
       </a>
+      <AnnouncementBanner />
       <ScrollProgressBar />
       <Header />
       <main className="flex-1" id="main-content" tabIndex={-1}>
@@ -158,6 +184,7 @@ export default function Home() {
       <StickyCTA />
       <BackToTopButton />
       <WhatsAppButton />
+      <SocialProofNotification />
       <NewsletterPopup />
       <CookieConsent />
     </div>

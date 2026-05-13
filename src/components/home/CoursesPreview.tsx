@@ -4,8 +4,15 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { ArrowRight } from 'lucide-react'
-import { COURSES } from '@/lib/constants'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog'
+import { ArrowRight, Eye, Check } from 'lucide-react'
+import { COURSES, ENROLL_URL } from '@/lib/constants'
 import { useAppStore } from '@/lib/store'
 
 const courseBadges: Record<string, { label: string; variant: 'popular' | 'new' }> = {
@@ -17,6 +24,7 @@ const courseBadges: Record<string, { label: string; variant: 'popular' | 'new' }
 export default function CoursesPreview() {
   const { navigate } = useAppStore()
   const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set())
+  const [quickViewCourse, setQuickViewCourse] = useState<typeof COURSES[0] | null>(null)
 
   return (
     <section className="bg-muted/40 py-16 sm:py-20">
@@ -92,20 +100,96 @@ export default function CoursesPreview() {
                         onwards
                       </span>
                     </span>
-                    <Button
-                      variant="ghost"
-                      className="gap-1 text-primary hover:text-primary/80 hover:bg-primary/10"
-                      onClick={() => navigate(course.page)}
-                    >
-                      Explore
-                      <ArrowRight className="h-4 w-4" />
-                    </Button>
+                    <div className="flex items-center gap-1">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="focus-ring gap-1 text-primary hover:text-primary/80 hover:bg-primary/10"
+                        onClick={() => setQuickViewCourse(course)}
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        <span className="hidden sm:inline">Quick View</span>
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="focus-ring gap-1 text-primary hover:text-primary/80 hover:bg-primary/10"
+                        onClick={() => navigate(course.page)}
+                      >
+                        Explore
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </motion.div>
             )
           })}
         </div>
+
+        {/* Quick View Dialog */}
+        <Dialog open={!!quickViewCourse} onOpenChange={(open) => { if (!open) setQuickViewCourse(null) }}>
+          <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+            {quickViewCourse && (
+              <>
+                <DialogHeader>
+                  <DialogTitle className="text-xl">{quickViewCourse.title}</DialogTitle>
+                  <DialogDescription>{quickViewCourse.subtitle}</DialogDescription>
+                </DialogHeader>
+                <div className="mt-4 space-y-4">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {quickViewCourse.description}
+                  </p>
+
+                  {/* Key features */}
+                  <div>
+                    <h4 className="mb-2 text-sm font-semibold text-foreground">Key Features</h4>
+                    <ul className="space-y-2">
+                      {quickViewCourse.features.slice(0, 5).map((f) => (
+                        <li key={f.title} className="flex items-start gap-2 text-sm text-muted-foreground">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                          <span><span className="font-medium text-foreground">{f.title}:</span> {f.description}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Starting price */}
+                  <div className="rounded-lg border border-border bg-muted/50 p-4">
+                    <p className="text-xs text-muted-foreground">Starting at</p>
+                    <p className="text-3xl font-bold text-primary">
+                      ₹{quickViewCourse.plans[0].price}
+                      <span className="text-sm font-normal text-muted-foreground"> onwards</span>
+                    </p>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="flex gap-3">
+                    <Button
+                      variant="outline"
+                      className="focus-ring flex-1"
+                      onClick={() => {
+                        setQuickViewCourse(null)
+                        navigate(quickViewCourse.page)
+                      }}
+                    >
+                      View Full Details
+                      <ArrowRight className="ml-1 h-4 w-4" />
+                    </Button>
+                    <Button
+                      className="focus-ring flex-1 bg-primary shadow-lg shadow-primary/25 hover:bg-primary/90"
+                      onClick={() => {
+                        window.open(ENROLL_URL, '_blank', 'noopener,noreferrer')
+                      }}
+                    >
+                      Enroll Now
+                    </Button>
+                  </div>
+                </div>
+              </>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </section>
   )

@@ -60,6 +60,23 @@ function TypingText({ text, isInView }: { text: string; isInView: boolean }) {
 
 export default function CTASection() {
   const [isInView, setIsInView] = useState(false)
+  const sectionRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.2 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <section className="relative overflow-hidden bg-primary py-16 sm:py-20">
@@ -161,9 +178,7 @@ export default function CTASection() {
         }}
       />
 
-      <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8"
-        onViewportEnter={() => setIsInView(true)}
-      >
+      <div ref={sectionRef} className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

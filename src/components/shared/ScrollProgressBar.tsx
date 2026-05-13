@@ -39,7 +39,7 @@ export default function ScrollProgressBar() {
     <div className="fixed top-0 left-0 z-[60] h-[3px] w-full">
       <div
         ref={barRef}
-        className="h-full w-0 bg-gradient-to-r from-emerald-500 to-emerald-600 transition-[width] duration-150 ease-out"
+        className="scroll-progress-glow h-full w-0 bg-gradient-to-r from-emerald-500 to-emerald-600 transition-[width] duration-150 ease-out"
       />
     </div>
   )

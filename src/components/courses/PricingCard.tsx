@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Check, Star, GitCompareArrows } from 'lucide-react'
+import { Check, Star, GitCompareArrows, Tag } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ENROLL_URL, SCHEDULE_URL } from '@/lib/constants'
@@ -57,8 +57,9 @@ export default function PricingCard({ plan }: PricingCardProps) {
 
       {/* Discount badge */}
       {hasDiscount && (
-        <Badge className="absolute left-4 top-4 bg-accent text-accent-foreground font-bold shadow-sm">
-          {discountPercent}% OFF
+        <Badge className="absolute left-4 top-4 bg-accent text-accent-foreground font-bold shadow-sm gap-1">
+          <Tag className="h-3 w-3" />
+          Save {discountPercent}%
         </Badge>
       )}
 
@@ -81,12 +82,16 @@ export default function PricingCard({ plan }: PricingCardProps) {
           One-time payment, lifetime access
         </p>
 
-        {/* Features with hover checkmark animation */}
+        {/* Features with staggered scroll-in animation */}
         <ul className="mt-6 space-y-3">
-          {plan.features.map((feature) => (
-            <li
+          {plan.features.map((feature, idx) => (
+            <motion.li
               key={feature}
               className="flex items-start gap-2.5"
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-20px' }}
+              transition={{ duration: 0.3, delay: idx * 0.08 }}
             >
               <motion.div
                 className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 transition-colors duration-200"
@@ -96,10 +101,17 @@ export default function PricingCard({ plan }: PricingCardProps) {
                 }}
                 transition={{ duration: 0.2 }}
               >
-                <Check className="h-3 w-3 text-primary group-hover:text-primary-foreground" />
+                <motion.div
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: idx * 0.08 + 0.15, type: 'spring', stiffness: 200 }}
+                >
+                  <Check className="h-3 w-3 text-primary group-hover:text-primary-foreground" />
+                </motion.div>
               </motion.div>
               <span className="text-sm text-muted-foreground">{feature}</span>
-            </li>
+            </motion.li>
           ))}
         </ul>
       </div>
