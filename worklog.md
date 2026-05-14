@@ -1,4 +1,34 @@
 ---
+## Session: Setup Wizard Fixes (Input + Route Gating)
+
+### Task ID: setup-wizard-fix
+Agent: Main Orchestrator
+Task: Fix SetupWizard input not accepting input, show wizard only on admin route
+
+#### Work Log:
+- Diagnosed input issue: framer-motion `AnimatePresence mode="wait"` animations blocking interaction during step transitions, and `autoFocus` firing before mount
+- Rewrote `SetupWizard.tsx` completely: removed all framer-motion imports, replaced with CSS transitions (`transition-all duration-200`)
+- Added programmatic focus via `useRef` + `useEffect` with 350ms delay after step change
+- Added explicit `pointer-events-auto` on interactive container
+- Added `style={{ pointerEvents: visible ? 'auto' : 'none' }}` on outer overlay for safe fade-in
+- Changed step transitions to opacity + translateX CSS transitions (no framer-motion)
+- Gated SetupWizard rendering in `page.tsx` to only admin pages: `(currentPage as string).startsWith('admin')`
+- Removed `autoFocus` from all inputs, using `useEffect` focus instead
+- Verified with agent-browser: wizard does NOT appear on homepage, DOES appear on #admin
+- Tested input interaction: typed "testpass123" in both password and confirm fields successfully
+- Navigated through all 4 wizard steps, verified each step renders and accepts input
+
+#### Files Modified:
+- `src/components/shared/SetupWizard.tsx` — Complete rewrite, removed framer-motion, CSS transitions, programmatic focus
+- `src/app/page.tsx` — Gated SetupWizard to admin pages only
+
+#### Stage Summary:
+- SetupWizard input fields now accept keyboard input correctly
+- SetupWizard only renders on admin routes (#admin, #admin-blogs, etc.)
+- Removed framer-motion dependency from SetupWizard (simpler, more reliable)
+- Zero lint errors, verified with agent-browser
+
+---
 ## Session: Black & White Theme Migration + Dark Mode Removal
 
 ### Task ID: theme-bw-migration

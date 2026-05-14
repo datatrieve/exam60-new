@@ -1,7 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import {
   GraduationCap,
   Lock,
@@ -25,28 +24,15 @@ import { toast } from 'sonner'
 
 const TOTAL_STEPS = 4
 
-const stepVariants = {
-  enter: (direction: number) => ({
-    x: direction > 0 ? 300 : -300,
-    opacity: 0,
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
-  },
-  exit: (direction: number) => ({
-    x: direction < 0 ? 300 : -300,
-    opacity: 0,
-  }),
-}
-
 export default function SetupWizard() {
   const [currentStep, setCurrentStep] = useState(0)
-  const [direction, setDirection] = useState(1)
   const [loading, setLoading] = useState(false)
   const [checking, setChecking] = useState(true)
   const [setupDone, setSetupDone] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const [stepVisible, setStepVisible] = useState(true)
   const navigate = useAppStore((s) => s.navigate)
+  const containerRef = useRef<HTMLDivElement>(null)
 
   // Form state
   const [password, setPassword] = useState('')
@@ -62,6 +48,25 @@ export default function SetupWizard() {
   useEffect(() => {
     checkSetup()
   }, [])
+
+  // Fade in the overlay after mount
+  useEffect(() => {
+    if (!checking && !setupDone) {
+      requestAnimationFrame(() => setVisible(true))
+    }
+  }, [checking, setupDone])
+
+  // Focus first input after step transition
+  useEffect(() => {
+    if (!visible) return
+    const timer = setTimeout(() => {
+      const container = containerRef.current
+      if (!container) return
+      const input = container.querySelector<HTMLInputElement>('input:not([type="hidden"]):not([aria-hidden])')
+      if (input) input.focus()
+    }, 350) // after step transition completes
+    return () => clearTimeout(timer)
+  }, [currentStep, visible])
 
   const checkSetup = async () => {
     try {
@@ -84,14 +89,21 @@ export default function SetupWizard() {
     if (currentStep === 2) {
       if (!validateSiteConfig()) return
     }
-    setDirection(1)
-    setCurrentStep((prev) => prev + 1)
+    // Animate step out then switch
+    setStepVisible(false)
+    setTimeout(() => {
+      setCurrentStep((prev) => prev + 1)
+      setStepVisible(true)
+    }, 200)
   }
 
   const goBack = () => {
-    setDirection(-1)
-    setCurrentStep((prev) => prev - 1)
-    setErrors({})
+    setStepVisible(false)
+    setTimeout(() => {
+      setCurrentStep((prev) => prev - 1)
+      setErrors({})
+      setStepVisible(true)
+    }, 200)
   }
 
   const validatePassword = () => {
@@ -151,11 +163,9 @@ export default function SetupWizard() {
   if (checking || setupDone) return null
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-50 p-4"
+    <div
+      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-50 p-4 transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+      style={{ pointerEvents: visible ? 'auto' : 'none' }}
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -163,7 +173,7 @@ export default function SetupWizard() {
         <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-gray-200/30 blur-3xl" />
       </div>
 
-      <div className="relative z-10 w-full max-w-md">
+      <div ref={containerRef} className="relative z-10 w-full max-w-md pointer-events-auto">
         {/* Progress bar */}
         <div className="mb-6">
           <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
@@ -173,29 +183,16 @@ export default function SetupWizard() {
           <Progress value={((currentStep + 1) / TOTAL_STEPS) * 100} className="h-1.5" />
         </div>
 
-        <Card className="border-gray-100/80 bg-white/80 shadow-xl shadow-gray-100/50 backdrop-blur-sm">
+        <Card className="border-gray-100/80 bg-white shadow-xl shadow-gray-200/50">
           <CardContent className="p-6 sm:p-8">
-            <AnimatePresence mode="wait" custom={direction}>
+            <div className={`transition-all duration-200 ${stepVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'}`}>
+
               {/* Step 1: Welcome */}
               {currentStep === 0 && (
-                <motion.div
-                  key="step-0"
-                  custom={direction}
-                  variants={stepVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.3, ease: 'easeInOut' }}
-                  className="flex flex-col items-center text-center"
-                >
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.1 }}
-                    className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-gray-400 to-gray-500 shadow-lg shadow-gray-300/50"
-                  >
+                <div className="flex flex-col items-center text-center">
+                  <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-gray-600 to-gray-800 shadow-lg shadow-gray-300/50">
                     <GraduationCap className="h-10 w-10 text-white" />
-                  </motion.div>
+                  </div>
 
                   <h1 className="mb-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                     Welcome to Mission CS
@@ -209,44 +206,33 @@ export default function SetupWizard() {
                       { icon: Lock, label: 'Set your admin password' },
                       { icon: Globe, label: 'Configure your site details' },
                       { icon: Rocket, label: 'Launch your platform' },
-                    ].map((item, i) => (
-                      <motion.div
+                    ].map((item) => (
+                      <div
                         key={item.label}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.3 + i * 0.1 }}
                         className="flex items-center gap-3 rounded-lg border border-gray-100 bg-gray-50/50 p-3 text-sm text-gray-700"
                       >
                         <item.icon className="h-4 w-4 shrink-0" />
                         <span>{item.label}</span>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
 
                   <Button
                     onClick={goNext}
-                    className="w-full bg-gray-600 hover:bg-gray-700 text-white shadow-lg shadow-gray-300/50"
+                    className="w-full bg-gray-900 hover:bg-gray-800 text-white shadow-lg"
                     size="lg"
                   >
                     Let&apos;s Get Started
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
-                </motion.div>
+                </div>
               )}
 
               {/* Step 2: Set Password */}
               {currentStep === 1 && (
-                <motion.div
-                  key="step-1"
-                  custom={direction}
-                  variants={stepVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.3, ease: 'easeInOut' }}
-                >
+                <div>
                   <div className="mb-6 flex flex-col items-center text-center">
-                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-gray-400 to-gray-500 shadow-md shadow-gray-300/50">
+                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-gray-600 to-gray-800 shadow-md shadow-gray-300/50">
                       <Shield className="h-7 w-7 text-white" />
                     </div>
                     <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -259,10 +245,10 @@ export default function SetupWizard() {
 
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <Label htmlFor="password">Password</Label>
+                      <Label htmlFor="setup-password">Password</Label>
                       <div className="relative">
                         <Input
-                          id="password"
+                          id="setup-password"
                           type={showPassword ? 'text' : 'password'}
                           placeholder="Enter admin password"
                           value={password}
@@ -271,12 +257,11 @@ export default function SetupWizard() {
                             if (errors.password) setErrors((prev) => ({ ...prev, password: '' }))
                           }}
                           className="pr-10"
-                          autoFocus
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                           tabIndex={-1}
                           aria-label={showPassword ? 'Hide password' : 'Show password'}
                         >
@@ -284,13 +269,7 @@ export default function SetupWizard() {
                         </button>
                       </div>
                       {errors.password && (
-                        <motion.p
-                          initial={{ opacity: 0, y: -4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="text-xs text-red-500"
-                        >
-                          {errors.password}
-                        </motion.p>
+                        <p className="text-xs text-red-500">{errors.password}</p>
                       )}
                       {password.length > 0 && password.length < 6 && (
                         <p className="text-xs text-muted-foreground">
@@ -300,10 +279,10 @@ export default function SetupWizard() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="confirm-password">Confirm Password</Label>
+                      <Label htmlFor="setup-confirm-password">Confirm Password</Label>
                       <div className="relative">
                         <Input
-                          id="confirm-password"
+                          id="setup-confirm-password"
                           type={showConfirm ? 'text' : 'password'}
                           placeholder="Re-enter your password"
                           value={confirmPassword}
@@ -316,7 +295,7 @@ export default function SetupWizard() {
                         <button
                           type="button"
                           onClick={() => setShowConfirm(!showConfirm)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                           tabIndex={-1}
                           aria-label={showConfirm ? 'Hide password' : 'Show password'}
                         >
@@ -324,23 +303,13 @@ export default function SetupWizard() {
                         </button>
                       </div>
                       {errors.confirmPassword && (
-                        <motion.p
-                          initial={{ opacity: 0, y: -4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="text-xs text-red-500"
-                        >
-                          {errors.confirmPassword}
-                        </motion.p>
+                        <p className="text-xs text-red-500">{errors.confirmPassword}</p>
                       )}
                       {confirmPassword.length > 0 && password === confirmPassword && (
-                        <motion.p
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          className="flex items-center gap-1 text-xs text-gray-600"
-                        >
+                        <p className="flex items-center gap-1 text-xs text-gray-600">
                           <Check className="h-3 w-3" />
                           Passwords match
-                        </motion.p>
+                        </p>
                       )}
                     </div>
                   </div>
@@ -349,36 +318,28 @@ export default function SetupWizard() {
                     <Button
                       variant="outline"
                       onClick={goBack}
-                      className="flex-1"
+                      className="flex-1 cursor-pointer"
                       disabled={loading}
                     >
                       Back
                     </Button>
                     <Button
                       onClick={goNext}
-                      className="flex-1 bg-gray-600 hover:bg-gray-700 text-white"
+                      className="flex-1 bg-gray-900 hover:bg-gray-800 text-white cursor-pointer"
                       disabled={loading}
                     >
                       Continue
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </div>
-                </motion.div>
+                </div>
               )}
 
               {/* Step 3: Site Config */}
               {currentStep === 2 && (
-                <motion.div
-                  key="step-2"
-                  custom={direction}
-                  variants={stepVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.3, ease: 'easeInOut' }}
-                >
+                <div>
                   <div className="mb-6 flex flex-col items-center text-center">
-                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-gray-400 to-gray-500 shadow-md shadow-gray-300/50">
+                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-gray-600 to-gray-800 shadow-md shadow-gray-300/50">
                       <Globe className="h-7 w-7 text-white" />
                     </div>
                     <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -391,9 +352,9 @@ export default function SetupWizard() {
 
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <Label htmlFor="site-name">Site Name</Label>
+                      <Label htmlFor="setup-site-name">Site Name</Label>
                       <Input
-                        id="site-name"
+                        id="setup-site-name"
                         type="text"
                         placeholder="Your site name"
                         value={siteName}
@@ -401,24 +362,17 @@ export default function SetupWizard() {
                           setSiteName(e.target.value)
                           if (errors.siteName) setErrors((prev) => ({ ...prev, siteName: '' }))
                         }}
-                        autoFocus
                       />
                       {errors.siteName && (
-                        <motion.p
-                          initial={{ opacity: 0, y: -4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="text-xs text-red-500"
-                        >
-                          {errors.siteName}
-                        </motion.p>
+                        <p className="text-xs text-red-500">{errors.siteName}</p>
                       )}
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="admin-email">Admin Email</Label>
+                      <Label htmlFor="setup-admin-email">Admin Email</Label>
                       <div className="relative">
                         <Input
-                          id="admin-email"
+                          id="setup-admin-email"
                           type="email"
                           placeholder="admin@example.com"
                           value={adminEmail}
@@ -428,16 +382,10 @@ export default function SetupWizard() {
                           }}
                           className="pl-10"
                         />
-                        <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground pointer-events-none" />
                       </div>
                       {errors.adminEmail && (
-                        <motion.p
-                          initial={{ opacity: 0, y: -4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="text-xs text-red-500"
-                        >
-                          {errors.adminEmail}
-                        </motion.p>
+                        <p className="text-xs text-red-500">{errors.adminEmail}</p>
                       )}
                     </div>
                   </div>
@@ -446,101 +394,69 @@ export default function SetupWizard() {
                     <Button
                       variant="outline"
                       onClick={goBack}
-                      className="flex-1"
+                      className="flex-1 cursor-pointer"
                       disabled={loading}
                     >
                       Back
                     </Button>
                     <Button
                       onClick={goNext}
-                      className="flex-1 bg-gray-600 hover:bg-gray-700 text-white"
+                      className="flex-1 bg-gray-900 hover:bg-gray-800 text-white cursor-pointer"
                       disabled={loading}
                     >
                       Continue
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </div>
-                </motion.div>
+                </div>
               )}
 
               {/* Step 4: Complete */}
               {currentStep === 3 && (
-                <motion.div
-                  key="step-3"
-                  custom={direction}
-                  variants={stepVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.3, ease: 'easeInOut' }}
-                  className="flex flex-col items-center text-center"
-                >
-                  <motion.div
-                    initial={{ scale: 0, rotate: -180 }}
-                    animate={{ scale: 1, rotate: 0 }}
-                    transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.1 }}
-                    className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-gray-400 to-gray-500 shadow-lg shadow-gray-300/50"
-                  >
+                <div className="flex flex-col items-center text-center">
+                  <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-gray-600 to-gray-800 shadow-lg shadow-gray-300/50">
                     <Check className="h-10 w-10 text-white" strokeWidth={3} />
-                  </motion.div>
+                  </div>
 
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.3 }}
-                  >
-                    <h2 className="mb-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                      All Done!
-                    </h2>
-                    <p className="mb-8 text-sm text-muted-foreground leading-relaxed">
-                      Your platform is ready to go. You can access the admin panel anytime by navigating to <span className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">#admin</span>
-                    </p>
-                  </motion.div>
+                  <h2 className="mb-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                    All Done!
+                  </h2>
+                  <p className="mb-8 text-sm text-muted-foreground leading-relaxed">
+                    Your platform is ready to go. You can access the admin panel anytime by navigating to{' '}
+                    <span className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">#admin</span>
+                  </p>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 }}
-                    className="mb-6 w-full space-y-2"
-                  >
+                  <div className="mb-6 w-full space-y-2">
                     <div className="flex items-center gap-2 rounded-lg border border-gray-100 bg-gray-50/50 p-3 text-sm">
                       <Sparkles className="h-4 w-4 text-gray-600" />
                       <span className="text-gray-700">Setup completed successfully</span>
                     </div>
-                  </motion.div>
+                  </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.7 }}
-                    className="w-full"
+                  <Button
+                    onClick={handleFinish}
+                    className="w-full bg-gray-900 hover:bg-gray-800 text-white shadow-lg cursor-pointer"
+                    size="lg"
+                    disabled={loading}
                   >
-                    <Button
-                      onClick={handleFinish}
-                      className="w-full bg-gray-600 hover:bg-gray-700 text-white shadow-lg shadow-gray-300/50"
-                      size="lg"
-                      disabled={loading}
-                    >
-                      {loading ? (
-                        <motion.div
-                          animate={{ rotate: 360 }}
-                          transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-                          className="h-4 w-4 rounded-full border-2 border-white border-t-transparent"
-                        />
-                      ) : (
-                        <>
-                          Launch Dashboard
-                          <Rocket className="ml-2 h-4 w-4" />
-                        </>
-                      )}
-                    </Button>
-                  </motion.div>
-                </motion.div>
+                    {loading ? (
+                      <span className="flex items-center gap-2">
+                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                        Saving...
+                      </span>
+                    ) : (
+                      <>
+                        Launch Dashboard
+                        <Rocket className="ml-2 h-4 w-4" />
+                      </>
+                    )}
+                  </Button>
+                </div>
               )}
-            </AnimatePresence>
+            </div>
           </CardContent>
         </Card>
       </div>
-    </motion.div>
+    </div>
   )
 }

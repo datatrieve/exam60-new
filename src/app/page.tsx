@@ -211,7 +211,9 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <SetupWizard />
+      {/* SetupWizard only renders on admin pages */}
+      {(currentPage as string).startsWith('admin') && <SetupWizard />}
+      {/* AnnouncementBanner renders on all pages */}
       <AnnouncementBanner />
       <ScrollProgressBar />
       <Header />
