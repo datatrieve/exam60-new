@@ -86,8 +86,8 @@ export default function StudyStats() {
       icon: BookOpen,
       label: 'Sessions',
       value: stats.totalSessions,
-      gradient: 'from-emerald-500 to-emerald-600',
-      bgGlow: 'shadow-emerald-500/20',
+      gradient: 'from-gray-500 to-gray-600',
+      bgGlow: 'shadow-gray-500/20',
     },
     {
       icon: Clock,
@@ -95,15 +95,15 @@ export default function StudyStats() {
       value: stats.totalMinutes < 60
         ? `${stats.totalMinutes}m`
         : `${Math.floor(stats.totalMinutes / 60)}h ${stats.totalMinutes % 60}m`,
-      gradient: 'from-amber-500 to-amber-600',
-      bgGlow: 'shadow-amber-500/20',
+      gradient: 'from-gray-500 to-gray-600',
+      bgGlow: 'shadow-gray-500/20',
     },
     {
       icon: Flame,
       label: 'Streak',
       value: `${stats.currentStreak}d`,
-      gradient: 'from-rose-500 to-orange-500',
-      bgGlow: 'shadow-rose-500/20',
+      gradient: 'from-gray-500 to-gray-500',
+      bgGlow: 'shadow-gray-500/20',
     },
   ]
 

@@ -2,12 +2,11 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { GraduationCap, Menu, X, Sun, Moon, MessageCircle } from 'lucide-react'
+import { GraduationCap, Menu, X, MessageCircle } from 'lucide-react'
 import NotificationBell from '@/components/shared/NotificationBell'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
 import { useAppStore, type Page } from '@/lib/store'
-import { useTheme } from 'next-themes'
 
 const navLinks: { label: string; page: Page }[] = [
   { label: 'Home', page: 'home' },
@@ -23,7 +22,6 @@ export default function Header() {
   const { currentPage, navigate } = useAppStore()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { theme, setTheme } = useTheme()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -105,37 +103,6 @@ export default function Header() {
         {/* Desktop CTA */}
         <div className="hidden items-center gap-2 lg:flex">
           <NotificationBell />
-          <motion.button
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            whileHover={{ scale: 1.1, rotate: 15 }}
-            whileTap={{ scale: 0.9 }}
-            className="relative rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            aria-label="Toggle dark mode"
-          >
-            <AnimatePresence mode="wait">
-              {theme === 'dark' ? (
-                <motion.div
-                  key="sun"
-                  initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
-                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                  exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Sun className="h-4 w-4" />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="moon"
-                  initial={{ rotate: 90, opacity: 0, scale: 0.5 }}
-                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                  exit={{ rotate: -90, opacity: 0, scale: 0.5 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Moon className="h-4 w-4" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.button>
           <motion.a
             href="https://missioncstestseries.com/cstestseriesschedule"
             target="_blank"
@@ -248,7 +215,7 @@ export default function Header() {
                     hidden: { opacity: 0, x: 20 },
                     visible: { opacity: 1, x: 0 },
                   }}
-                  className="rounded-md px-3 py-2.5 text-left text-sm font-medium text-emerald-600 transition-colors hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-900/20"
+                  className="rounded-md px-3 py-2.5 text-left text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50"
                 >
                   <span className="flex items-center gap-2">
                     <MessageCircle className="h-4 w-4" />

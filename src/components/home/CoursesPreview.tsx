@@ -70,8 +70,8 @@ export default function CoursesPreview() {
                     <div className="absolute top-3 right-3">
                       <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-md ${
                         badge.variant === 'popular'
-                          ? 'bg-gradient-to-r from-amber-400 to-amber-500'
-                          : 'bg-gradient-to-r from-primary to-emerald-500'
+                          ? 'bg-gradient-to-r from-gray-400 to-gray-500'
+                          : 'bg-gradient-to-r from-primary to-gray-500'
                       }`}>
                         {badge.label}
                       </span>

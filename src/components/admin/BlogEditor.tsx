@@ -248,7 +248,7 @@ export function AdminBlogCreate() {
               <div className="min-h-[400px] max-h-[600px] overflow-y-auto rounded-lg border border-border bg-background p-6">
                 {form.content ? (
                   <div
-                    className="prose prose-sm dark:prose-invert max-w-none"
+                    className="prose prose-sm max-w-none"
                     dangerouslySetInnerHTML={{ __html: form.content }}
                   />
                 ) : (
@@ -524,7 +524,7 @@ export function AdminBlogEdit() {
               <div className="min-h-[400px] max-h-[600px] overflow-y-auto rounded-lg border border-border bg-background p-6">
                 {form.content ? (
                   <div
-                    className="prose prose-sm dark:prose-invert max-w-none"
+                    className="prose prose-sm max-w-none"
                     dangerouslySetInnerHTML={{ __html: form.content }}
                   />
                 ) : (

@@ -62,7 +62,7 @@ export default function PricingCard({ plan }: PricingCardProps) {
             initial={{ scale: 0.8, x: 10 }}
             animate={{ scale: 1, x: 0 }}
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-            className="tag-glow-pulse bg-gradient-to-r from-primary to-emerald-600 px-4 py-1.5 text-xs font-bold text-primary-foreground rounded-bl-xl flex items-center gap-1.5 shadow-md"
+            className="tag-glow-pulse bg-gradient-to-r from-primary to-gray-600 px-4 py-1.5 text-xs font-bold text-primary-foreground rounded-bl-xl flex items-center gap-1.5 shadow-md"
           >
             <motion.div
               animate={{ rotate: [0, 15, -15, 0] }}

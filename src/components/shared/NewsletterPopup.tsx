@@ -58,9 +58,9 @@ export default function NewsletterPopup() {
           className="fixed bottom-6 right-6 z-50 w-[340px] sm:w-[380px]"
         >
           {/* Glass morphism card */}
-          <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-white/80 p-6 shadow-2xl shadow-black/10 backdrop-blur-xl dark:border-white/10 dark:bg-gray-900/80 dark:shadow-black/30">
+          <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-white/80 p-6 shadow-2xl shadow-black/10 backdrop-blur-xl">
             {/* Gradient accent at top */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-emerald-600" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gray-500 to-gray-600" />
 
             {/* Close button */}
             <button
@@ -73,7 +73,7 @@ export default function NewsletterPopup() {
 
             <div className="space-y-4">
               {/* Icon */}
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-lg shadow-emerald-500/25">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-gray-500 to-gray-600 text-white shadow-lg shadow-gray-500/25">
                 <Mail className="h-6 w-6" />
               </div>
 
@@ -81,7 +81,7 @@ export default function NewsletterPopup() {
               <div>
                 <h3 className="flex items-center gap-2 text-lg font-bold text-foreground">
                   Stay Updated!
-                  <Sparkles className="h-4 w-4 text-amber-500" />
+                  <Sparkles className="h-4 w-4 text-gray-500" />
                 </h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   Get CS exam tips, study guides, and exclusive offers delivered to your inbox.
@@ -103,7 +103,7 @@ export default function NewsletterPopup() {
                 <button
                   onClick={handleSubscribe}
                   disabled={subscribing}
-                  className="h-10 w-full rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-500 text-sm font-semibold text-white transition-all hover:from-emerald-700 hover:to-emerald-600 hover:shadow-lg hover:shadow-emerald-500/25 disabled:opacity-60"
+                  className="h-10 w-full rounded-lg bg-gradient-to-r from-gray-600 to-gray-500 text-sm font-semibold text-white transition-all hover:from-gray-700 hover:to-gray-600 hover:shadow-lg hover:shadow-gray-500/25 disabled:opacity-60"
                 >
                   {subscribing ? 'Subscribing...' : 'Subscribe'}
                 </button>

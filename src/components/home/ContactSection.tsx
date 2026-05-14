@@ -342,7 +342,7 @@ export default function ContactSection() {
                           type="submit"
                           size="lg"
                           disabled={submitting}
-                          className="btn-shine focus-ring w-full gap-2 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-lg shadow-emerald-500/20 transition-all duration-200 hover:from-emerald-700 hover:to-emerald-600 hover:shadow-xl hover:shadow-emerald-500/30 hover:-translate-y-0.5"
+                          className="btn-shine focus-ring w-full gap-2 bg-gradient-to-r from-gray-600 to-gray-500 text-white shadow-lg shadow-gray-500/20 transition-all duration-200 hover:from-gray-700 hover:to-gray-600 hover:shadow-xl hover:shadow-gray-500/30 hover:-translate-y-0.5"
                         >
                           {submitting ? (
                             <>

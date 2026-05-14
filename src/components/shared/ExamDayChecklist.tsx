@@ -44,7 +44,7 @@ const INITIAL_SECTIONS: ChecklistSection[] = [
     id: 'documents',
     title: 'Documents to Carry',
     icon: <FileText className="h-5 w-5" />,
-    color: 'text-blue-600 dark:text-blue-400',
+    color: 'text-gray-600',
     items: [
       { id: 'doc-1', text: 'Admit Card / Hall Ticket (2 copies)', checked: false },
       { id: 'doc-2', text: 'Student ID Card / College ID', checked: false },
@@ -58,7 +58,7 @@ const INITIAL_SECTIONS: ChecklistSection[] = [
     id: 'stationery',
     title: 'Stationery & Items',
     icon: <Pen className="h-5 w-5" />,
-    color: 'text-emerald-600 dark:text-emerald-400',
+    color: 'text-gray-600',
     items: [
       { id: 'stat-1', text: 'Black & Blue ballpoint pens (4-5 extra)', checked: false },
       { id: 'stat-2', text: 'Pencils (2), eraser, sharpener', checked: false },
@@ -72,7 +72,7 @@ const INITIAL_SECTIONS: ChecklistSection[] = [
     id: 'pre-exam',
     title: 'Pre-Exam Preparation',
     icon: <Clock className="h-5 w-5" />,
-    color: 'text-amber-600 dark:text-amber-400',
+    color: 'text-gray-600',
     items: [
       { id: 'pre-1', text: 'Sleep 7-8 hours the night before', checked: false },
       { id: 'pre-2', text: 'Review key topics and formulas', checked: false },
@@ -87,7 +87,7 @@ const INITIAL_SECTIONS: ChecklistSection[] = [
     id: 'time-mgmt',
     title: 'Time Management Tips',
     icon: <Lightbulb className="h-5 w-5" />,
-    color: 'text-purple-600 dark:text-purple-400',
+    color: 'text-gray-600',
     items: [
       { id: 'tm-1', text: 'Read all questions first (5 min)', checked: false },
       { id: 'tm-2', text: 'Start with confident/easy questions', checked: false },
@@ -101,7 +101,7 @@ const INITIAL_SECTIONS: ChecklistSection[] = [
     id: 'post-exam',
     title: 'Post-Exam Actions',
     icon: <GraduationCap className="h-5 w-5" />,
-    color: 'text-rose-600 dark:text-rose-400',
+    color: 'text-gray-600',
     items: [
       { id: 'post-1', text: 'Don\'t discuss answers immediately', checked: false },
       { id: 'post-2', text: 'Keep admit card safe for future reference', checked: false },
@@ -236,12 +236,12 @@ export default function ExamDayChecklist() {
           transition={{ delay: 0.1 }}
           className="mt-8"
         >
-          <Card className={`border-2 transition-all ${isComplete ? 'border-emerald-400 bg-gradient-to-br from-emerald-50/50 to-emerald-50/20 dark:from-emerald-950/20 dark:to-emerald-950/10' : 'border-primary/20 bg-gradient-to-br from-primary/5 via-transparent to-primary/5'}`}>
+          <Card className={`border-2 transition-all ${isComplete ? 'border-gray-400 bg-gradient-to-br from-gray-50/50 to-gray-50/20' : 'border-primary/20 bg-gradient-to-br from-primary/5 via-transparent to-primary/5'}`}>
             <CardContent className="p-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   {isComplete ? (
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-500">
                       <Star className="h-5 w-5 text-white" />
                     </div>
                   ) : (
@@ -259,7 +259,7 @@ export default function ExamDayChecklist() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`text-2xl font-extrabold ${isComplete ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground'}`}>
+                  <span className={`text-2xl font-extrabold ${isComplete ? 'text-gray-600' : 'text-foreground'}`}>
                     {overallPercent}%
                   </span>
                 </div>
@@ -269,7 +269,7 @@ export default function ExamDayChecklist() {
                   initial={{ width: 0 }}
                   animate={{ width: `${overallPercent}%` }}
                   transition={{ duration: 0.8, ease: 'easeOut' }}
-                  className={`h-full rounded-full ${isComplete ? 'bg-gradient-to-r from-emerald-400 to-emerald-600' : 'bg-gradient-to-r from-primary to-emerald-500'}`}
+                  className={`h-full rounded-full ${isComplete ? 'bg-gradient-to-r from-gray-400 to-gray-600' : 'bg-gradient-to-r from-primary to-gray-500'}`}
                 />
               </div>
             </CardContent>
@@ -291,14 +291,14 @@ export default function ExamDayChecklist() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 + sIdx * 0.05 }}
               >
-                <Card className={`overflow-hidden transition-all ${sectionComplete ? 'border-emerald-200 dark:border-emerald-900' : ''}`}>
+                <Card className={`overflow-hidden transition-all ${sectionComplete ? 'border-gray-300' : ''}`}>
                   <button
                     onClick={() => toggleSection(section.id)}
                     className="flex w-full items-center justify-between p-4 sm:p-5 text-left"
                   >
                     <div className="flex items-center gap-3">
-                      <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${sectionComplete ? 'bg-emerald-100 dark:bg-emerald-950/40' : 'bg-muted'}`}>
-                        <span className={sectionComplete ? 'text-emerald-600 dark:text-emerald-400' : section.color}>
+                      <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${sectionComplete ? 'bg-gray-100' : 'bg-muted'}`}>
+                        <span className={sectionComplete ? 'text-gray-600' : section.color}>
                           {sectionComplete ? <CheckCircle2 className="h-5 w-5" /> : section.icon}
                         </span>
                       </div>
@@ -309,7 +309,7 @@ export default function ExamDayChecklist() {
                     </div>
                     <div className="flex items-center gap-2">
                       {sectionComplete && (
-                        <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-400">
+                        <Badge className="bg-gray-100 text-gray-700 hover:bg-gray-100">
                           Done
                         </Badge>
                       )}
@@ -381,12 +381,12 @@ export default function ExamDayChecklist() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="mt-6 rounded-xl border border-amber-200 bg-amber-50/50 p-4 dark:border-amber-900/50 dark:bg-amber-950/20"
+          className="mt-6 rounded-xl border border-gray-300 bg-gray-50/50 p-4"
         >
           <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-gray-600" />
             <div className="text-xs text-muted-foreground">
-              <p className="font-semibold text-amber-700 dark:text-amber-400">Important Reminder</p>
+              <p className="font-semibold text-gray-700">Important Reminder</p>
               <p className="mt-1">
                 Reach the exam center at least 30 minutes early. Carry all original documents.
                 Electronic items (phones, smartwatches) are usually not allowed inside the exam hall.

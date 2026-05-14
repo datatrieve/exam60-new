@@ -209,7 +209,7 @@ export default function StudyReminder() {
         if (r.enabled && r.time === currentTime && !notifiedReminders.has(r.id)) {
           toast(r.label, {
             description: `Study reminder: ${r.time}`,
-            icon: <BellRing className="h-5 w-5 text-amber-500" />,
+            icon: <BellRing className="h-5 w-5 text-gray-500" />,
             duration: 8000,
           })
           setNotifiedReminders((prev) => new Set(prev).add(r.id))
@@ -260,9 +260,9 @@ export default function StudyReminder() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10"
+            className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-500/10"
           >
-            <Bell className="h-7 w-7 text-amber-500" />
+            <Bell className="h-7 w-7 text-gray-500" />
           </motion.div>
           <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             Study Reminder
@@ -276,11 +276,11 @@ export default function StudyReminder() {
           {/* Left Column - Reminders */}
           <div className="space-y-4">
             {/* Streak Card */}
-            <Card className="border-amber-200 bg-gradient-to-br from-amber-50/50 to-transparent dark:border-amber-900">
+            <Card className="border-gray-200 bg-gradient-to-br from-gray-50/50 to-transparent">
               <CardContent className="p-5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-gray-400 to-gray-500 text-white">
                       <Flame className="h-5 w-5" />
                     </div>
                     <div>
@@ -296,7 +296,7 @@ export default function StudyReminder() {
                 <Button
                   onClick={markTodayStudied}
                   disabled={todayStudied}
-                  className="mt-4 w-full gap-2 bg-emerald-500 hover:bg-emerald-600"
+                  className="mt-4 w-full gap-2 bg-gray-500 hover:bg-gray-600"
                   size="sm"
                 >
                   {todayStudied ? (
@@ -433,7 +433,7 @@ export default function StudyReminder() {
                           : ''
                       } ${
                         isStudied
-                          ? 'bg-emerald-500 text-white'
+                          ? 'bg-gray-500 text-white'
                           : 'text-muted-foreground hover:bg-muted'
                       }`}
                     >
@@ -446,7 +446,7 @@ export default function StudyReminder() {
               {/* Legend */}
               <div className="mt-4 flex items-center gap-4 text-xs text-muted-foreground">
                 <div className="flex items-center gap-1.5">
-                  <div className="h-3 w-3 rounded-sm bg-emerald-500" />
+                  <div className="h-3 w-3 rounded-sm bg-gray-500" />
                   <span>Studied</span>
                 </div>
                 <div className="flex items-center gap-1.5">

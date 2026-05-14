@@ -10,8 +10,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog'
 import { useAppStore } from '@/lib/store'
-import { useTheme } from 'next-themes'
-import { Home, BookOpen, Star, HelpCircle, Shield, Sun, Moon, Search, Keyboard } from 'lucide-react'
+import { Home, BookOpen, Star, HelpCircle, Shield, Search, Keyboard } from 'lucide-react'
 
 const shortcuts = [
   { key: 'H', label: 'Home', icon: Home, action: 'home' as const },
@@ -19,7 +18,6 @@ const shortcuts = [
   { key: 'R', label: 'Reviews', icon: Star, action: 'reviews' as const },
   { key: 'F', label: 'FAQs', icon: HelpCircle, action: 'faqs' as const },
   { key: 'A', label: 'Admin', icon: Shield, action: 'admin' as const },
-  { key: 'D', label: 'Toggle Dark Mode', icon: Sun, action: 'dark-mode' as const },
   { key: '/', label: 'Focus Blog Search', icon: Search, action: 'blog-search' as const },
   { key: 'Esc', label: 'Close Modal', icon: Keyboard, action: 'escape' as const },
 ]
@@ -27,7 +25,6 @@ const shortcuts = [
 export default function KeyboardShortcuts() {
   const [open, setOpen] = useState(false)
   const { navigate, currentPage } = useAppStore()
-  const { theme, setTheme } = useTheme()
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -72,10 +69,6 @@ export default function KeyboardShortcuts() {
           e.preventDefault()
           navigate('admin')
           break
-        case 'd':
-          e.preventDefault()
-          setTheme(theme === 'dark' ? 'light' : 'dark')
-          break
         case '/':
           e.preventDefault()
           navigate('blog')
@@ -86,7 +79,7 @@ export default function KeyboardShortcuts() {
           break
       }
     },
-    [navigate, theme, setTheme, open]
+    [navigate, open]
   )
 
   useEffect(() => {

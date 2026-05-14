@@ -194,9 +194,9 @@ export default function PricingCalculator() {
                 Discount Coupon
               </label>
               {appliedCoupon ? (
-                <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-800 dark:bg-emerald-950/30">
+                <div className="flex items-center justify-between rounded-xl border border-gray-200 bg-gray-50 p-3">
                   <div className="flex items-center gap-2">
-                    <Badge variant="secondary" className="bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">
+                    <Badge variant="secondary" className="bg-gray-100 text-gray-700">
                       <Percent className="mr-1 h-3 w-3" />
                       {COUPONS[appliedCoupon].label}
                     </Badge>
@@ -259,11 +259,11 @@ export default function PricingCalculator() {
 
                 {calculation.discount > 0 && (
                   <div className="flex items-center justify-between text-sm">
-                    <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+                    <span className="flex items-center gap-1.5 text-gray-600">
                       <Sparkles className="h-3.5 w-3.5" />
                       Discount ({calculation.discount}%)
                     </span>
-                    <span className="font-medium text-emerald-600 dark:text-emerald-400">
+                    <span className="font-medium text-gray-600">
                       -<IndianRupee className="inline h-3.5 w-3.5" />
                       {calculation.discountAmount.toLocaleString('en-IN')}
                     </span>
@@ -282,7 +282,7 @@ export default function PricingCalculator() {
 
                 {calculation.discount > 0 && (
                   <p className="flex items-center justify-center gap-1 text-xs text-muted-foreground">
-                    <Sparkles className="h-3 w-3 text-emerald-500" />
+                    <Sparkles className="h-3 w-3 text-gray-500" />
                     You save <IndianRupee className="inline h-3 w-3" />
                     {calculation.discountAmount.toLocaleString('en-IN')} with this coupon!
                   </p>

@@ -36,26 +36,26 @@ const DEFAULT_SUBJECTS: SubjectScore[] = [
 const STORAGE_KEY = 'missioncs-performance-calculator'
 
 function getGrade(percentage: number): { grade: string; color: string; description: string } {
-  if (percentage >= 75) return { grade: 'Distinction', color: 'text-emerald-600 dark:text-emerald-400', description: 'Outstanding performance! Keep it up!' }
-  if (percentage >= 60) return { grade: 'First Class', color: 'text-blue-600 dark:text-blue-400', description: 'Excellent work! Almost there!' }
-  if (percentage >= 50) return { grade: 'Second Class', color: 'text-amber-600 dark:text-amber-400', description: 'Good effort! Room for improvement.' }
-  if (percentage >= 40) return { grade: 'Pass', color: 'text-orange-600 dark:text-orange-400', description: 'You passed! Push for higher scores.' }
-  return { grade: 'Fail', color: 'text-red-600 dark:text-red-400', description: 'Don\'t give up! Try again with more focus.' }
+  if (percentage >= 75) return { grade: 'Distinction', color: 'text-gray-600', description: 'Outstanding performance! Keep it up!' }
+  if (percentage >= 60) return { grade: 'First Class', color: 'text-gray-600', description: 'Excellent work! Almost there!' }
+  if (percentage >= 50) return { grade: 'Second Class', color: 'text-gray-600', description: 'Good effort! Room for improvement.' }
+  if (percentage >= 40) return { grade: 'Pass', color: 'text-gray-600', description: 'You passed! Push for higher scores.' }
+  return { grade: 'Fail', color: 'text-red-600', description: 'Don\'t give up! Try again with more focus.' }
 }
 
 function getBarColor(score: number): string {
-  if (score >= 75) return 'bg-emerald-500'
-  if (score >= 60) return 'bg-blue-500'
-  if (score >= 50) return 'bg-amber-500'
-  if (score >= 40) return 'bg-orange-500'
+  if (score >= 75) return 'bg-gray-500'
+  if (score >= 60) return 'bg-gray-500'
+  if (score >= 50) return 'bg-gray-500'
+  if (score >= 40) return 'bg-gray-500'
   return 'bg-red-500'
 }
 
 function getBarGradient(score: number): string {
-  if (score >= 75) return 'from-emerald-400 to-emerald-600'
-  if (score >= 60) return 'from-blue-400 to-blue-600'
-  if (score >= 50) return 'from-amber-400 to-amber-600'
-  if (score >= 40) return 'from-orange-400 to-orange-600'
+  if (score >= 75) return 'from-gray-400 to-gray-600'
+  if (score >= 60) return 'from-gray-400 to-gray-600'
+  if (score >= 50) return 'from-gray-400 to-gray-600'
+  if (score >= 40) return 'from-gray-400 to-gray-600'
   return 'from-red-400 to-red-600'
 }
 
@@ -275,8 +275,8 @@ export default function PerformanceCalculator() {
                             />
                             <defs>
                               <linearGradient id="passGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stopColor="#10b981" />
-                                <stop offset="100%" stopColor="#059669" />
+                                <stop offset="0%" stopColor="#374151" />
+                                <stop offset="100%" stopColor="#1f2937" />
                               </linearGradient>
                             </defs>
                           </svg>
@@ -287,7 +287,7 @@ export default function PerformanceCalculator() {
                         </div>
                         <Badge
                           variant={isPassed ? 'default' : 'destructive'}
-                          className={`text-sm ${isPassed ? 'bg-emerald-500 hover:bg-emerald-600' : ''}`}
+                          className={`text-sm ${isPassed ? 'bg-gray-500 hover:bg-gray-600' : ''}`}
                         >
                           {isPassed ? (
                             <><CheckCircle2 className="mr-1 h-3 w-3" /> PASSED</>
@@ -314,7 +314,7 @@ export default function PerformanceCalculator() {
                           </div>
                           <div className="rounded-lg bg-muted/50 p-3 text-center">
                             <p className="text-xs text-muted-foreground">Subjects Passed</p>
-                            <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{passedCount}</p>
+                            <p className="text-lg font-bold text-gray-600">{passedCount}</p>
                           </div>
                           <div className="rounded-lg bg-muted/50 p-3 text-center">
                             <p className="text-xs text-muted-foreground">Highest Score</p>

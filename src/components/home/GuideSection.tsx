@@ -213,8 +213,8 @@ export default function GuideSection() {
                     whileTap={{ scale: 0.9 }}
                     className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-200 ${
                       bookmarked
-                        ? 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400'
-                        : 'bg-muted text-muted-foreground hover:bg-amber-100 hover:text-amber-600 dark:hover:bg-amber-900/30 dark:hover:text-amber-400'
+                        ? 'bg-gray-100 text-gray-600'
+                        : 'bg-muted text-muted-foreground hover:bg-gray-100 hover:text-gray-600'
                     }`}
                     aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark article'}
                   >

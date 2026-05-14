@@ -245,7 +245,7 @@ export default function TestimonialForm() {
                       <Star
                         className={`h-7 w-7 transition-colors ${
                           star <= rating
-                            ? 'fill-amber-400 text-amber-400'
+                            ? 'fill-gray-400 text-gray-400'
                             : 'text-muted-foreground/30'
                         }`}
                       />

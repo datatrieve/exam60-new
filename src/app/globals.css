@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -45,71 +43,37 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.985 0.002 155);
-  --foreground: oklch(0.185 0.02 160);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.185 0.02 160);
+  --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.185 0.02 160);
-  --primary: oklch(0.596 0.145 163.225);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.145 0 0);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.96 0.02 155);
-  --secondary-foreground: oklch(0.25 0.05 160);
-  --muted: oklch(0.96 0.01 155);
-  --muted-foreground: oklch(0.5 0.02 160);
-  --accent: oklch(0.82 0.18 84);
-  --accent-foreground: oklch(0.25 0.08 60);
+  --secondary: oklch(0.965 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.965 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.965 0 0);
+  --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0.02 155);
-  --input: oklch(0.91 0.02 155);
-  --ring: oklch(0.596 0.145 163.225);
-  --chart-1: oklch(0.596 0.145 163.225);
-  --chart-2: oklch(0.82 0.18 84);
-  --chart-3: oklch(0.65 0.16 145);
-  --chart-4: oklch(0.75 0.15 70);
-  --chart-5: oklch(0.7 0.12 170);
-  --sidebar: oklch(0.98 0.005 155);
-  --sidebar-foreground: oklch(0.185 0.02 160);
-  --sidebar-primary: oklch(0.596 0.145 163.225);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.145 0 0);
+  --chart-1: oklch(0.205 0 0);
+  --chart-2: oklch(0.425 0 0);
+  --chart-3: oklch(0.556 0 0);
+  --chart-4: oklch(0.705 0 0);
+  --chart-5: oklch(0.845 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.96 0.02 155);
-  --sidebar-accent-foreground: oklch(0.25 0.05 160);
-  --sidebar-border: oklch(0.91 0.02 155);
-  --sidebar-ring: oklch(0.596 0.145 163.225);
-}
-
-.dark {
-  --background: oklch(0.145 0.015 160);
-  --foreground: oklch(0.985 0.005 155);
-  --card: oklch(0.205 0.02 160);
-  --card-foreground: oklch(0.985 0.005 155);
-  --popover: oklch(0.205 0.02 160);
-  --popover-foreground: oklch(0.985 0.005 155);
-  --primary: oklch(0.65 0.17 163);
-  --primary-foreground: oklch(0.15 0.02 160);
-  --secondary: oklch(0.269 0.015 160);
-  --secondary-foreground: oklch(0.985 0.005 155);
-  --muted: oklch(0.269 0.015 160);
-  --muted-foreground: oklch(0.708 0.02 155);
-  --accent: oklch(0.82 0.18 84);
-  --accent-foreground: oklch(0.25 0.08 60);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.65 0.17 163);
-  --chart-1: oklch(0.65 0.17 163);
-  --chart-2: oklch(0.82 0.18 84);
-  --chart-3: oklch(0.7 0.14 145);
-  --chart-4: oklch(0.75 0.15 70);
-  --chart-5: oklch(0.72 0.12 170);
-  --sidebar: oklch(0.205 0.02 160);
-  --sidebar-foreground: oklch(0.985 0.005 155);
-  --sidebar-primary: oklch(0.65 0.17 163);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0.015 160);
-  --sidebar-accent-foreground: oklch(0.985 0.005 155);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.65 0.17 163);
+  --sidebar-accent: oklch(0.965 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.145 0 0);
 }
 
 @layer base {
@@ -126,7 +90,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar - thin emerald */
+/* Custom scrollbar - thin black */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--primary) transparent;
@@ -139,11 +103,11 @@ html {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.55 0.14 163 / 0.4);
+  background: oklch(0.55 0 0 / 0.4);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.5 0.13 163);
+  background: oklch(0.4 0 0);
 }
 
 /* Shimmer animation for promo banner */
@@ -217,12 +181,6 @@ html {
   -webkit-backdrop-filter: blur(12px);
 }
 
-.dark .glass {
-  background: rgba(0,0,0,0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
 /* Number badge decorative */
 .number-badge::before {
   content: attr(data-number);
@@ -249,8 +207,8 @@ html {
 
 /* Ring animation for avatar */
 @keyframes ring-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 oklch(0.596 0.145 163.225 / 0.4); }
-  50% { box-shadow: 0 0 0 6px oklch(0.596 0.145 163.225 / 0); }
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.145 0 0 / 0.4); }
+  50% { box-shadow: 0 0 0 6px oklch(0.145 0 0 / 0); }
 }
 
 .animate-ring-pulse {
@@ -293,7 +251,7 @@ textarea:focus-visible {
 
 /* Gradient text: primary to accent */
 .gradient-text {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, var(--foreground), var(--muted-foreground));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -305,7 +263,7 @@ textarea:focus-visible {
 }
 .card-hover-lift:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 40px -8px oklch(0.596 0.145 163.225 / 0.15);
+  box-shadow: 0 12px 40px -8px oklch(0.145 0 0 / 0.15);
 }
 
 /* Shine/shimmer sweep on hover */
@@ -328,10 +286,6 @@ textarea:focus-visible {
   left: 100%;
 }
 
-.dark .shine-effect::after {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
-}
-
 /* Focus ring for accessibility */
 .focus-ring:focus-visible {
   outline: 2px solid var(--primary);
@@ -350,8 +304,8 @@ textarea:focus-visible {
 
 /* Pulse glow on step circles */
 @keyframes step-glow {
-  0%, 100% { box-shadow: 0 0 0 0 oklch(0.596 0.145 163.225 / 0.3); }
-  50% { box-shadow: 0 0 0 12px oklch(0.596 0.145 163.225 / 0); }
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.145 0 0 / 0.3); }
+  50% { box-shadow: 0 0 0 12px oklch(0.145 0 0 / 0); }
 }
 
 .animate-step-glow {
@@ -373,7 +327,7 @@ textarea:focus-visible {
   position: absolute;
   inset: -2px;
   border-radius: inherit;
-  background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary), var(--accent));
+  background: linear-gradient(135deg, var(--primary), var(--muted-foreground), var(--primary), var(--muted-foreground));
   background-size: 300% 300%;
   animation: gradient-border 4s ease infinite;
   z-index: -1;
@@ -416,18 +370,14 @@ textarea:focus-visible {
 
 /* World map pattern background */
 .world-map-pattern {
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2310b981' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
-
-.dark .world-map-pattern {
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2310b981' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* Grid pattern overlay */
 .grid-pattern-overlay {
   background-image:
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -451,7 +401,7 @@ textarea:focus-visible {
   width: 48px;
   height: 3px;
   border-radius: 2px;
-  background: linear-gradient(to right, var(--primary), var(--accent));
+  background: linear-gradient(to right, var(--foreground), var(--muted-foreground));
 }
 
 .prose-custom h3 {
@@ -466,16 +416,12 @@ textarea:focus-visible {
   padding: 1em 1.25em 1em 1.5em;
   border-left: 4px solid var(--primary);
   border-radius: 0 8px 8px 0;
-  background: oklch(0.96 0.015 155);
+  background: oklch(0.965 0 0);
   font-style: italic;
-  color: oklch(0.35 0.02 160);
-}
-.dark .prose-custom blockquote {
-  background: oklch(0.22 0.015 160);
-  color: oklch(0.85 0.01 155);
+  color: oklch(0.35 0 0);
 }
 
-/* Lists with custom emerald bullets */
+/* Lists with custom bullets */
 .prose-custom ul {
   list-style: none;
   padding-left: 0;
@@ -531,14 +477,10 @@ textarea:focus-visible {
   margin: 1.5em 0;
   padding: 1.25em 1.5em;
   border-radius: 10px;
-  background: oklch(0.15 0.02 160);
-  color: oklch(0.9 0.01 155);
+  background: oklch(0.15 0 0);
+  color: oklch(0.9 0 0);
   overflow-x: auto;
-  border: 1px solid oklch(0.25 0.02 160);
-}
-.dark .prose-custom pre {
-  background: oklch(0.12 0.015 160);
-  border-color: oklch(0.25 0.02 160);
+  border: 1px solid oklch(0.25 0 0);
 }
 .prose-custom code {
   font-family: var(--font-mono), ui-monospace, monospace;
@@ -547,13 +489,9 @@ textarea:focus-visible {
 .prose-custom :not(pre) > code {
   padding: 0.15em 0.4em;
   border-radius: 4px;
-  background: oklch(0.94 0.015 155);
-  color: var(--primary);
+  background: oklch(0.94 0 0);
+  color: var(--foreground);
   font-weight: 500;
-}
-.dark .prose-custom :not(pre) > code {
-  background: oklch(0.25 0.02 160);
-  color: oklch(0.75 0.15 163);
 }
 
 /* Article end divider */
@@ -579,10 +517,10 @@ textarea:focus-visible {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, var(--foreground), var(--muted-foreground));
   color: var(--primary-foreground);
   font-size: 14px;
-  box-shadow: 0 0 0 4px oklch(0.596 0.145 163.225 / 0.1);
+  box-shadow: 0 0 0 4px oklch(0.145 0 0 / 0.1);
 }
 
 /* Footer link hover underline animation */
@@ -615,7 +553,7 @@ textarea:focus-visible {
   position: absolute;
   inset: -2px;
   border-radius: inherit;
-  background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary));
+  background: linear-gradient(135deg, var(--foreground), var(--muted-foreground), var(--foreground));
   opacity: 0;
   transition: opacity 0.3s ease;
   z-index: -1;
@@ -633,26 +571,11 @@ textarea:focus-visible {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), oklch(0.55 0.16 163));
+  background: linear-gradient(135deg, var(--foreground), oklch(0.35 0 0));
   color: var(--primary-foreground);
   font-size: 14px;
   font-weight: 700;
-  box-shadow: 0 0 0 4px oklch(0.596 0.145 163.225 / 0.12);
-}
-
-/* Dark mode specific shadows */
-.dark .card-hover-lift:hover {
-  box-shadow: 0 12px 40px -8px oklch(0.65 0.17 163 / 0.12);
-}
-
-/* Dark mode card hover border glow */
-.dark .shine-effect:hover {
-  border-color: oklch(0.65 0.17 163 / 0.3);
-}
-
-/* Dark mode scroll progress bar glow */
-.dark .scroll-progress-glow {
-  box-shadow: 0 0 8px oklch(0.65 0.17 163 / 0.6), 0 0 16px oklch(0.65 0.17 163 / 0.3);
+  box-shadow: 0 0 0 4px oklch(0.145 0 0 / 0.12);
 }
 
 /* ============================
@@ -663,7 +586,7 @@ textarea:focus-visible {
 .notification-gradient-border {
   position: relative;
   border-left: 3px solid transparent;
-  border-image: linear-gradient(to bottom, var(--primary), oklch(0.65 0.17 163)) 1;
+  border-image: linear-gradient(to bottom, var(--foreground), oklch(0.35 0 0)) 1;
 }
 
 /* Shine sweep animation for banners */
@@ -688,10 +611,6 @@ textarea:focus-visible {
   pointer-events: none;
 }
 
-.dark .shine-sweep::after {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
-}
-
 /* Typing dots animation */
 @keyframes typing-dots {
   0%, 20% { opacity: 0.2; transform: scale(0.8); }
@@ -712,10 +631,6 @@ textarea:focus-visible {
 }
 .typing-dots span:nth-child(3) {
   animation-delay: 0.4s;
-}
-
-.dark .typing-dots span {
-  background: oklch(0.65 0.17 163);
 }
 
 /* Confetti particle effect */
@@ -740,11 +655,7 @@ textarea:focus-visible {
 
 /* Progress ring glow */
 .progress-ring-glow {
-  filter: drop-shadow(0 0 8px oklch(0.596 0.145 163.225 / 0.4));
-}
-
-.dark .progress-ring-glow {
-  filter: drop-shadow(0 0 8px oklch(0.65 0.17 163 / 0.35));
+  filter: drop-shadow(0 0 8px oklch(0.145 0 0 / 0.4));
 }
 
 /* Gradient animated banner background */
@@ -786,18 +697,12 @@ textarea:focus-visible {
 }
 .hover-scale-float:hover {
   transform: scale(1.03) translateY(-4px);
-  box-shadow: 0 16px 48px -12px oklch(0.596 0.145 163.225 / 0.2);
-}
-.dark .hover-scale-float:hover {
-  box-shadow: 0 16px 48px -12px oklch(0.65 0.17 163 / 0.15);
+  box-shadow: 0 16px 48px -12px oklch(0.145 0 0 / 0.2);
 }
 
 /* Text shadow using primary color for headings */
 .text-shadow-primary {
-  text-shadow: 0 0 30px oklch(0.596 0.145 163.225 / 0.15), 0 0 60px oklch(0.596 0.145 163.225 / 0.08);
-}
-.dark .text-shadow-primary {
-  text-shadow: 0 0 30px oklch(0.65 0.17 163 / 0.2), 0 0 60px oklch(0.65 0.17 163 / 0.1);
+  text-shadow: 0 0 30px oklch(0.145 0 0 / 0.15), 0 0 60px oklch(0.145 0 0 / 0.08);
 }
 
 /* Animated gradient border for featured cards */
@@ -816,7 +721,7 @@ textarea:focus-visible {
   position: absolute;
   inset: -2px;
   border-radius: inherit;
-  background: linear-gradient(135deg, var(--primary), var(--accent), oklch(0.55 0.16 145), var(--primary));
+  background: linear-gradient(135deg, var(--foreground), var(--muted-foreground), oklch(0.35 0 0), var(--foreground));
   background-size: 300% 300%;
   animation: border-gradient-spin 4s ease infinite;
   z-index: -1;
@@ -840,22 +745,13 @@ textarea:focus-visible {
   background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.06), inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
   transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .glass-card:hover {
-  border-color: oklch(0.596 0.145 163.225 / 0.3);
-  box-shadow: 0 12px 40px -8px oklch(0.596 0.145 163.225 / 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
-}
-.dark .glass-card {
-  background: rgba(0, 0, 0, 0.5);
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.3), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
-}
-.dark .glass-card:hover {
-  border-color: oklch(0.65 0.17 163 / 0.25);
-  box-shadow: 0 12px 40px -8px oklch(0.65 0.17 163 / 0.1), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  border-color: oklch(0.145 0 0 / 0.3);
+  box-shadow: 0 12px 40px -8px oklch(0.145 0 0 / 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
 }
 
 /* Scroll snap utilities */
@@ -904,15 +800,15 @@ textarea:focus-visible {
 }
 .aurora-effect::before {
   background:
-    radial-gradient(ellipse 600px 400px at 20% 30%, oklch(0.65 0.17 163 / 0.3), transparent 70%),
-    radial-gradient(ellipse 500px 350px at 70% 60%, oklch(0.82 0.18 84 / 0.2), transparent 70%),
-    radial-gradient(ellipse 400px 300px at 50% 80%, oklch(0.55 0.16 145 / 0.2), transparent 70%);
+    radial-gradient(ellipse 600px 400px at 20% 30%, oklch(0.205 0 0 / 0.15), transparent 70%),
+    radial-gradient(ellipse 500px 350px at 70% 60%, oklch(0.425 0 0 / 0.1), transparent 70%),
+    radial-gradient(ellipse 400px 300px at 50% 80%, oklch(0.556 0 0 / 0.1), transparent 70%);
   animation: aurora-1 12s ease-in-out infinite;
 }
 .aurora-effect::after {
   background:
-    radial-gradient(ellipse 500px 300px at 80% 20%, oklch(0.7 0.15 170 / 0.2), transparent 70%),
-    radial-gradient(ellipse 450px 350px at 30% 70%, oklch(0.82 0.18 84 / 0.15), transparent 70%);
+    radial-gradient(ellipse 500px 300px at 80% 20%, oklch(0.35 0 0 / 0.1), transparent 70%),
+    radial-gradient(ellipse 450px 350px at 30% 70%, oklch(0.425 0 0 / 0.08), transparent 70%);
   animation: aurora-2 15s ease-in-out infinite;
 }
 
@@ -965,11 +861,7 @@ textarea:focus-visible {
   height: 8px;
   border-radius: 50%;
   background: var(--primary);
-  box-shadow: 0 0 6px var(--primary), 0 0 12px oklch(0.596 0.145 163.225 / 0.3);
-}
-.dark .glow-dot {
-  background: oklch(0.65 0.17 163);
-  box-shadow: 0 0 6px oklch(0.65 0.17 163), 0 0 12px oklch(0.65 0.17 163 / 0.3);
+  box-shadow: 0 0 6px var(--primary), 0 0 12px oklch(0.145 0 0 / 0.3);
 }
 
 /* Shimmer effect for price tags */
@@ -978,7 +870,7 @@ textarea:focus-visible {
   100% { background-position: 200% center; }
 }
 .price-shimmer {
-  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 25%, var(--primary) 50%, var(--accent) 75%, var(--primary) 100%);
+  background: linear-gradient(90deg, var(--foreground) 0%, var(--muted-foreground) 25%, var(--foreground) 50%, var(--muted-foreground) 75%, var(--foreground) 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1005,17 +897,10 @@ textarea:focus-visible {
 /* Gradient mesh background */
 .gradient-mesh {
   background:
-    radial-gradient(at 20% 30%, oklch(0.596 0.145 163.225 / 0.08) 0px, transparent 50%),
-    radial-gradient(at 80% 20%, oklch(0.82 0.18 84 / 0.06) 0px, transparent 50%),
-    radial-gradient(at 40% 80%, oklch(0.65 0.16 145 / 0.06) 0px, transparent 50%),
-    radial-gradient(at 90% 80%, oklch(0.55 0.14 163 / 0.05) 0px, transparent 50%);
-}
-.dark .gradient-mesh {
-  background:
-    radial-gradient(at 20% 30%, oklch(0.65 0.17 163 / 0.1) 0px, transparent 50%),
-    radial-gradient(at 80% 20%, oklch(0.82 0.18 84 / 0.06) 0px, transparent 50%),
-    radial-gradient(at 40% 80%, oklch(0.7 0.14 145 / 0.07) 0px, transparent 50%),
-    radial-gradient(at 90% 80%, oklch(0.65 0.17 163 / 0.06) 0px, transparent 50%);
+    radial-gradient(at 20% 30%, oklch(0.145 0 0 / 0.06) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, oklch(0.425 0 0 / 0.04) 0px, transparent 50%),
+    radial-gradient(at 40% 80%, oklch(0.556 0 0 / 0.04) 0px, transparent 50%),
+    radial-gradient(at 90% 80%, oklch(0.35 0 0 / 0.03) 0px, transparent 50%);
 }
 
 /* Dotted pattern background */
@@ -1023,9 +908,6 @@ textarea:focus-visible {
   background-image: radial-gradient(circle, var(--primary) 0.8px, transparent 0.8px);
   background-size: 24px 24px;
   opacity: 0.06;
-}
-.dark .dotted-pattern {
-  opacity: 0.08;
 }
 
 /* Floating badge animation */
@@ -1048,8 +930,8 @@ textarea:focus-visible {
 
 /* Animated "Most Popular" tag pulse */
 @keyframes tag-glow-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 oklch(0.82 0.18 84 / 0.4); }
-  50% { box-shadow: 0 0 12px 4px oklch(0.82 0.18 84 / 0.15); }
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.425 0 0 / 0.4); }
+  50% { box-shadow: 0 0 12px 4px oklch(0.425 0 0 / 0.15); }
 }
 .tag-glow-pulse {
   animation: tag-glow-pulse 2s ease-in-out infinite;
@@ -1076,22 +958,19 @@ textarea:focus-visible {
   animation: btn-shine 3s ease-in-out infinite;
   pointer-events: none;
 }
-.dark .btn-shine::after {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-}
 
 /* Rank medal gradient styles */
 .medal-gold {
-  background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
-  box-shadow: 0 2px 8px oklch(0.82 0.18 84 / 0.4);
+  background: linear-gradient(135deg, #e2e8f0, #cbd5e1, #94a3b8);
+  box-shadow: 0 2px 8px oklch(0.35 0 0 / 0.3);
 }
 .medal-silver {
-  background: linear-gradient(135deg, #e2e8f0, #cbd5e1, #94a3b8);
-  box-shadow: 0 2px 8px oklch(0.85 0.005 260 / 0.3);
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0, #cbd5e1);
+  box-shadow: 0 2px 8px oklch(0.55 0 0 / 0.2);
 }
 .medal-bronze {
-  background: linear-gradient(135deg, #fb923c, #f97316, #ea580c);
-  box-shadow: 0 2px 8px oklch(0.7 0.17 60 / 0.3);
+  background: linear-gradient(135deg, #cbd5e1, #94a3b8, #64748b);
+  box-shadow: 0 2px 8px oklch(0.25 0 0 / 0.2);
 }
 
 /* Parallax section subtle background shift */
@@ -1099,20 +978,12 @@ textarea:focus-visible {
   background-attachment: fixed;
 }
 
-/* Improved dark mode section backgrounds */
-.dark .section-dark-enhanced {
-  background-image: radial-gradient(at 50% 50%, oklch(0.65 0.17 163 / 0.03) 0px, transparent 70%);
-}
-
 /* Feature card gradient border glow on hover */
 .feature-card-glow {
   transition: box-shadow 0.4s ease, border-color 0.4s ease;
 }
 .feature-card-glow:hover {
-  box-shadow: 0 0 0 1px oklch(0.596 0.145 163.225 / 0.2), 0 8px 24px -8px oklch(0.596 0.145 163.225 / 0.12);
-}
-.dark .feature-card-glow:hover {
-  box-shadow: 0 0 0 1px oklch(0.65 0.17 163 / 0.25), 0 8px 24px -8px oklch(0.65 0.17 163 / 0.1);
+  box-shadow: 0 0 0 1px oklch(0.145 0 0 / 0.2), 0 8px 24px -8px oklch(0.145 0 0 / 0.12);
 }
 
 /* Animated checkmark for pricing features */
@@ -1130,10 +1001,7 @@ textarea:focus-visible {
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 .leaderboard-row-hover:hover {
-  background-color: oklch(0.596 0.145 163.225 / 0.04);
-}
-.dark .leaderboard-row-hover:hover {
-  background-color: oklch(0.65 0.17 163 / 0.06);
+  background-color: oklch(0.145 0 0 / 0.04);
 }
 
 /* ============================
@@ -1143,15 +1011,9 @@ textarea:focus-visible {
 /* Neon-like glow effect for headings */
 .neon-glow {
   text-shadow:
-    0 0 7px oklch(0.596 0.145 163.225 / 0.3),
-    0 0 20px oklch(0.596 0.145 163.225 / 0.15),
-    0 0 42px oklch(0.596 0.145 163.225 / 0.08);
-}
-.dark .neon-glow {
-  text-shadow:
-    0 0 7px oklch(0.65 0.17 163 / 0.4),
-    0 0 20px oklch(0.65 0.17 163 / 0.2),
-    0 0 42px oklch(0.65 0.17 163 / 0.1);
+    0 0 7px oklch(0.145 0 0 / 0.3),
+    0 0 20px oklch(0.145 0 0 / 0.15),
+    0 0 42px oklch(0.145 0 0 / 0.08);
 }
 
 /* Magnetic hover effect - subtle pull */
@@ -1166,10 +1028,7 @@ textarea:focus-visible {
 }
 .magnetic-hover:hover {
   animation: magnetic-pull 0.6s ease-in-out;
-  box-shadow: 0 4px 20px oklch(0.596 0.145 163.225 / 0.15);
-}
-.dark .magnetic-hover:hover {
-  box-shadow: 0 4px 20px oklch(0.65 0.17 163 / 0.12);
+  box-shadow: 0 4px 20px oklch(0.145 0 0 / 0.15);
 }
 
 /* Text reveal animation on scroll */
@@ -1211,7 +1070,7 @@ textarea:focus-visible {
   width: 0;
   height: 0;
   border-radius: 50%;
-  background: oklch(0.596 0.145 163.225 / 0.15);
+  background: oklch(0.145 0 0 / 0.15);
   transform: translate(-50%, -50%);
   transition: width 0.5s ease, height 0.5s ease, opacity 0.5s ease;
   opacity: 0;
@@ -1223,24 +1082,14 @@ textarea:focus-visible {
   opacity: 1;
   transition: 0s;
 }
-.dark .ripple-effect::before {
-  background: oklch(0.65 0.17 163 / 0.1);
-}
 
 /* Breathing animation for CTAs */
 @keyframes breathing {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 oklch(0.596 0.145 163.225 / 0.3); }
-  50% { transform: scale(1.03); box-shadow: 0 0 0 8px oklch(0.596 0.145 163.225 / 0); }
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 oklch(0.145 0 0 / 0.3); }
+  50% { transform: scale(1.03); box-shadow: 0 0 0 8px oklch(0.145 0 0 / 0); }
 }
 .breathing {
   animation: breathing 3s ease-in-out infinite;
-}
-.dark .breathing {
-  animation: breathing-dark 3s ease-in-out infinite;
-}
-@keyframes breathing-dark {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 oklch(0.65 0.17 163 / 0.3); }
-  50% { transform: scale(1.03); box-shadow: 0 0 0 8px oklch(0.65 0.17 163 / 0); }
 }
 
 /* Morph card - slightly changes shape on hover */
@@ -1251,10 +1100,7 @@ textarea:focus-visible {
 .morph-card:hover {
   border-radius: 20px;
   transform: translateY(-4px);
-  box-shadow: 0 16px 40px -8px oklch(0.596 0.145 163.225 / 0.18);
-}
-.dark .morph-card:hover {
-  box-shadow: 0 16px 40px -8px oklch(0.65 0.17 163 / 0.14);
+  box-shadow: 0 16px 40px -8px oklch(0.145 0 0 / 0.18);
 }
 
 /* Animated gradient text */
@@ -1264,7 +1110,7 @@ textarea:focus-visible {
   100% { background-position: 0% 50%; }
 }
 .gradient-text-animated {
-  background: linear-gradient(135deg, var(--primary), var(--accent), oklch(0.55 0.16 145), var(--primary));
+  background: linear-gradient(135deg, var(--foreground), var(--muted-foreground), oklch(0.35 0 0), var(--foreground));
   background-size: 300% 300%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1280,7 +1126,7 @@ textarea:focus-visible {
 .skeleton-shine {
   position: relative;
   overflow: hidden;
-  background: oklch(0.94 0.005 155);
+  background: oklch(0.94 0 0);
 }
 .skeleton-shine::after {
   content: '';
@@ -1288,12 +1134,6 @@ textarea:focus-visible {
   inset: 0;
   background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.5), transparent);
   animation: skeleton-shine-move 1.5s ease-in-out infinite;
-}
-.dark .skeleton-shine {
-  background: oklch(0.22 0.015 160);
-}
-.dark .skeleton-shine::after {
-  background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.06), transparent);
 }
 
 /* Slide in blur entrance animation */
@@ -1324,7 +1164,7 @@ textarea:focus-visible {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(to right, transparent, var(--primary), var(--accent), var(--primary), transparent);
+  background: linear-gradient(to right, transparent, var(--primary), var(--muted-foreground), var(--primary), transparent);
   border-radius: 1px;
 }
 
@@ -1334,11 +1174,7 @@ textarea:focus-visible {
 }
 .input-animated:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px oklch(0.596 0.145 163.225 / 0.12);
-}
-.dark .input-animated:focus {
-  border-color: oklch(0.65 0.17 163);
-  box-shadow: 0 0 0 3px oklch(0.65 0.17 163 / 0.15);
+  box-shadow: 0 0 0 3px oklch(0.145 0 0 / 0.12);
 }
 
 /* Nav link animated underline */
@@ -1370,13 +1206,7 @@ textarea:focus-visible {
   transition: box-shadow 0.3s ease, background 0.3s ease;
 }
 .header-glass.scrolled {
-  box-shadow: 0 1px 12px oklch(0.596 0.145 163.225 / 0.08);
-}
-.dark .header-glass {
-  background: rgba(0, 0, 0, 0.75);
-}
-.dark .header-glass.scrolled {
-  box-shadow: 0 1px 12px oklch(0.65 0.17 163 / 0.08);
+  box-shadow: 0 1px 12px oklch(0.145 0 0 / 0.08);
 }
 
 /* Quiz option selected animation */
@@ -1386,67 +1216,20 @@ textarea:focus-visible {
   100% { transform: scale(1); }
 }
 .option-selected {
-  animation: option-select 0.3s ease;
+  animation: option-select 0.3s ease-out;
 }
 
-/* Progress bar gradient fill */
-.progress-gradient {
-  background: linear-gradient(90deg, var(--primary), oklch(0.65 0.17 163), var(--accent));
-  background-size: 200% 100%;
-  animation: progress-gradient-shift 2s ease infinite;
-}
-@keyframes progress-gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-/* Checkmark spring animation */
-@keyframes checkmark-spring {
-  0% { transform: scale(0) rotate(-45deg); opacity: 0; }
-  50% { transform: scale(1.3) rotate(5deg); opacity: 1; }
-  70% { transform: scale(0.9) rotate(-2deg); }
-  100% { transform: scale(1) rotate(0deg); opacity: 1; }
-}
-.checkmark-spring {
-  animation: checkmark-spring 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-/* Back to top floating link */
-.back-to-top-float {
-  position: relative;
-  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.back-to-top-float:hover {
-  color: var(--primary);
-  transform: translateY(-2px);
-}
-.back-to-top-float::before {
-  content: '';
+/* Skip to content accessibility link */
+.skip-to-content {
   position: absolute;
-  bottom: -2px;
+  top: -40px;
   left: 0;
-  width: 0;
-  height: 1.5px;
   background: var(--primary);
-  transition: width 0.3s ease;
+  color: var(--primary-foreground);
+  padding: 8px 16px;
+  z-index: 100;
+  transition: top 0.3s ease;
 }
-.back-to-top-float:hover::before {
-  width: 100%;
-}
-
-/* Category filter chip animation */
-.chip-active {
-  position: relative;
-  overflow: hidden;
-}
-.chip-active::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--primary), oklch(0.55 0.16 163));
-  z-index: 0;
-}
-.chip-active > * {
-  position: relative;
-  z-index: 1;
+.skip-to-content:focus {
+  top: 0;
 }

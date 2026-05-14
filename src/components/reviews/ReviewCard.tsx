@@ -22,15 +22,15 @@ interface Review {
 }
 
 const courseColors: Record<string, string> = {
-  cseet: 'bg-emerald-100 text-emerald-700 border-emerald-200',
-  'cs-executive': 'bg-amber-100 text-amber-700 border-amber-200',
-  'cs-professional': 'bg-rose-100 text-rose-700 border-rose-200',
+  cseet: 'bg-gray-100 text-gray-700 border-gray-200',
+  'cs-executive': 'bg-gray-100 text-gray-700 border-gray-200',
+  'cs-professional': 'bg-gray-100 text-gray-700 border-gray-200',
 }
 
 const courseGradients: Record<string, string> = {
-  cseet: 'from-emerald-500 to-emerald-700',
-  'cs-executive': 'from-amber-500 to-orange-600',
-  'cs-professional': 'from-rose-500 to-pink-600',
+  cseet: 'from-gray-500 to-gray-700',
+  'cs-executive': 'from-gray-500 to-gray-600',
+  'cs-professional': 'from-gray-500 to-gray-600',
 }
 
 const helpfulCounts: Record<string, number> = {
@@ -172,7 +172,7 @@ export function ReviewsPage() {
                 </span>
                 <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
                   <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-amber-400 to-amber-500"
+                    className="h-full rounded-full bg-gradient-to-r from-gray-400 to-gray-500"
                     initial={{ width: 0 }}
                     animate={{
                       width: `${starDistribution[5 - star]}%`,
@@ -274,10 +274,10 @@ export function ReviewsPage() {
                                 initial={{ scale: 0 }}
                                 animate={{ scale: 1 }}
                                 transition={{ type: 'spring', stiffness: 300, delay: 0.2 + i * 0.05 }}
-                                className="flex items-center gap-0.5 rounded-full bg-amber-100 px-2 py-0.5 text-amber-700"
+                                className="flex items-center gap-0.5 rounded-full bg-gray-100 px-2 py-0.5 text-gray-700"
                                 title="Top Reviewer"
                               >
-                                <Crown className="h-3 w-3 fill-amber-500 text-amber-500" />
+                                <Crown className="h-3 w-3 fill-gray-500 text-gray-500" />
                                 <span className="text-[10px] font-bold">TOP</span>
                               </motion.div>
                             )}

@@ -65,35 +65,35 @@ const testimonials = [
     initials: 'PS',
     rank: 'AIR 12 - CSEET',
     quote: 'The test series was incredibly accurate. My mock scores matched my actual exam score within 5 marks!',
-    gradient: 'from-emerald-500 to-emerald-700',
+    gradient: 'from-gray-500 to-gray-700',
   },
   {
     name: 'Rahul Mehta',
     initials: 'RM',
     rank: 'AIR 8 - CS Executive',
     quote: 'Detailed evaluation and suggested answers helped me understand exactly where I was going wrong. Highly recommend!',
-    gradient: 'from-amber-500 to-orange-600',
+    gradient: 'from-gray-500 to-gray-600',
   },
   {
     name: 'Ananya Reddy',
     initials: 'AR',
     rank: 'CS Professional Qualified',
     quote: '24-48 hour turnaround is a game changer. I could improve before the next test. Best decision ever!',
-    gradient: 'from-rose-500 to-pink-600',
+    gradient: 'from-gray-500 to-gray-600',
   },
   {
     name: 'Vikram Patel',
     initials: 'VP',
     rank: 'AIR 15 - CS Executive',
     quote: 'Mission CS gave me the confidence to face the actual exam. The pattern matching was spot on!',
-    gradient: 'from-teal-500 to-emerald-600',
+    gradient: 'from-gray-500 to-gray-600',
   },
   {
     name: 'Sneha Gupta',
     initials: 'SG',
     rank: 'CSEET Qualified',
     quote: 'Affordable and high quality — the perfect combination for exam prep. Would recommend to everyone.',
-    gradient: 'from-orange-500 to-amber-600',
+    gradient: 'from-gray-500 to-gray-600',
   },
 ]
 
@@ -328,19 +328,19 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
                 icon: TargetIcon,
                 title: '4-5 Marks Accuracy',
                 description: 'Our evaluations match ICSI standards within 4-5 marks',
-                gradient: 'from-emerald-500 to-emerald-600',
+                gradient: 'from-gray-500 to-gray-600',
               },
               {
                 icon: Zap,
                 title: '24-48 Hour Turnaround',
                 description: 'Fastest evaluation in the industry',
-                gradient: 'from-emerald-500 to-emerald-600',
+                gradient: 'from-gray-500 to-gray-600',
               },
               {
                 icon: MessageSquareHeart,
                 title: 'Personalized Feedback',
                 description: 'Every answer gets specific improvement suggestions',
-                gradient: 'from-emerald-500 to-emerald-600',
+                gradient: 'from-gray-500 to-gray-600',
               },
             ].map((item, i) => (
               <motion.div
@@ -352,7 +352,7 @@ export default function CoursePageTemplate({ course }: CoursePageTemplateProps) 
                 whileHover={{ y: -6, transition: { duration: 0.2 } }}
                 className="shine-effect morph-card group rounded-2xl border border-border bg-card p-8 text-center transition-all hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5"
               >
-                <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white shadow-lg shadow-emerald-500/20 transition-transform duration-300 group-hover:scale-110 group-hover:shadow-xl group-hover:shadow-emerald-500/30`}>
+                <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white shadow-lg shadow-gray-500/20 transition-transform duration-300 group-hover:scale-110 group-hover:shadow-xl group-hover:shadow-gray-500/30`}>
                   <item.icon className="h-7 w-7" />
                 </div>
                 <h3 className="mt-5 text-lg font-bold text-foreground transition-colors group-hover:text-primary">

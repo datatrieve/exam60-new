@@ -118,9 +118,9 @@ function saveData(subjects: Subject[]) {
 function getStatusIcon(status: TopicStatus) {
   switch (status) {
     case 'completed':
-      return <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+      return <CheckCircle2 className="h-4 w-4 text-gray-500" />
     case 'in_progress':
-      return <Clock className="h-4 w-4 text-amber-500" />
+      return <Clock className="h-4 w-4 text-gray-500" />
     default:
       return <Circle className="h-4 w-4 text-muted-foreground/50" />
   }
@@ -129,9 +129,9 @@ function getStatusIcon(status: TopicStatus) {
 function getStatusBadge(status: TopicStatus) {
   switch (status) {
     case 'completed':
-      return <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-400">Completed</Badge>
+      return <Badge className="bg-gray-100 text-gray-700 hover:bg-gray-100">Completed</Badge>
     case 'in_progress':
-      return <Badge className="bg-amber-100 text-amber-700 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-400">In Progress</Badge>
+      return <Badge className="bg-gray-100 text-gray-700 hover:bg-gray-100">In Progress</Badge>
     default:
       return <Badge variant="secondary">Not Started</Badge>
   }
@@ -245,8 +245,8 @@ export default function SyllabusTracker() {
                     />
                     <defs>
                       <linearGradient id="syllabusGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#10b981" />
-                        <stop offset="100%" stopColor="#059669" />
+                        <stop offset="0%" stopColor="#374151" />
+                        <stop offset="100%" stopColor="#1f2937" />
                       </linearGradient>
                     </defs>
                   </svg>
@@ -262,12 +262,12 @@ export default function SyllabusTracker() {
                     <p className="text-xl font-bold text-foreground">{totalTopics}</p>
                     <p className="text-xs text-muted-foreground">Total Topics</p>
                   </div>
-                  <div className="rounded-lg bg-emerald-50 p-3 dark:bg-emerald-950/20">
-                    <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{completedTopics}</p>
+                  <div className="rounded-lg bg-gray-50 p-3">
+                    <p className="text-xl font-bold text-gray-600">{completedTopics}</p>
                     <p className="text-xs text-muted-foreground">Completed</p>
                   </div>
-                  <div className="rounded-lg bg-amber-50 p-3 dark:bg-amber-950/20">
-                    <p className="text-xl font-bold text-amber-600 dark:text-amber-400">{inProgressTopics}</p>
+                  <div className="rounded-lg bg-gray-50 p-3">
+                    <p className="text-xl font-bold text-gray-600">{inProgressTopics}</p>
                     <p className="text-xs text-muted-foreground">In Progress</p>
                   </div>
                 </div>
@@ -328,8 +328,8 @@ export default function SyllabusTracker() {
                       <CardContent className="p-4 sm:p-5">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
-                            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${sPercent === 100 ? 'bg-emerald-100 dark:bg-emerald-950/40' : 'bg-primary/10'}`}>
-                              <BookOpen className={`h-4 w-4 ${sPercent === 100 ? 'text-emerald-600 dark:text-emerald-400' : 'text-primary'}`} />
+                            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${sPercent === 100 ? 'bg-gray-100' : 'bg-primary/10'}`}>
+                              <BookOpen className={`h-4 w-4 ${sPercent === 100 ? 'text-gray-600' : 'text-primary'}`} />
                             </div>
                             <div>
                               <h3 className="text-sm font-semibold text-foreground">{subject.name}</h3>
@@ -368,7 +368,7 @@ export default function SyllabusTracker() {
                                   {getStatusIcon(topic.status)}
                                   <span className={`flex-1 text-xs font-medium ${
                                     topic.status === 'completed' ? 'text-muted-foreground line-through' :
-                                    topic.status === 'in_progress' ? 'text-amber-700 dark:text-amber-400' :
+                                    topic.status === 'in_progress' ? 'text-gray-700' :
                                     'text-foreground'
                                   }`}>
                                     {topic.name}

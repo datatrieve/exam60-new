@@ -17,12 +17,12 @@ interface Review {
 }
 
 const avatarGradients = [
-  'from-emerald-400 to-emerald-600',
-  'from-amber-400 to-amber-600',
-  'from-teal-400 to-teal-600',
-  'from-rose-400 to-rose-600',
-  'from-violet-400 to-violet-600',
-  'from-cyan-400 to-cyan-600',
+  'from-gray-400 to-gray-600',
+  'from-gray-400 to-gray-600',
+  'from-gray-400 to-gray-600',
+  'from-gray-400 to-gray-600',
+  'from-gray-400 to-gray-600',
+  'from-gray-400 to-gray-600',
 ]
 
 const courseLabel = (type: string) => {
@@ -212,8 +212,8 @@ export default function TestimonialsSection() {
                             {reviews[currentIndex].authorName}
                           </p>
                           <span className="relative flex h-2.5 w-2.5" title="Verified Student">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gray-400 opacity-75" />
+                            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gray-500" />
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
@@ -317,8 +317,8 @@ export default function TestimonialsSection() {
                       <div className="flex items-center gap-1.5">
                         <p className="text-sm font-semibold text-foreground">{review.authorName}</p>
                         <span className="relative flex h-2.5 w-2.5" title="Verified Student">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gray-400 opacity-75" />
+                          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gray-500" />
                         </span>
                       </div>
                       <span className="inline-flex items-center gap-0.5 rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">

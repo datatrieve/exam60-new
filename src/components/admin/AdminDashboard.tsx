@@ -164,7 +164,7 @@ export default function AdminDashboard() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Gradient Header Banner */}
-      <div className="relative -mx-4 -mt-12 mb-10 overflow-hidden bg-gradient-to-br from-primary via-emerald-700 to-emerald-900 px-4 py-10 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 lg:py-14">
+      <div className="relative -mx-4 -mt-12 mb-10 overflow-hidden bg-gradient-to-br from-primary via-gray-700 to-gray-900 px-4 py-10 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 lg:py-14">
         {/* Overlay pattern */}
         <div className="absolute inset-0 opacity-10" style={{
           backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
@@ -181,7 +181,7 @@ export default function AdminDashboard() {
               </div>
               <h1 className="text-2xl font-bold text-white sm:text-3xl">Dashboard</h1>
             </div>
-            <p className="mt-1 text-sm text-emerald-100/80">Manage your content and monitor performance</p>
+            <p className="mt-1 text-sm text-gray-100/80">Manage your content and monitor performance</p>
           </div>
           <Button
             variant="outline"
@@ -205,7 +205,7 @@ export default function AdminDashboard() {
               className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-all ${
                 activeSection === item.id
                   ? 'bg-white/20 text-white'
-                  : 'text-emerald-100/70 hover:bg-white/10 hover:text-white'
+                  : 'text-gray-100/70 hover:bg-white/10 hover:text-white'
               }`}
             >
               {item.label}
@@ -281,7 +281,7 @@ export default function AdminDashboard() {
                       <div
                         className={`w-full rounded-t-md transition-all duration-300 hover:brightness-110 ${
                           isHighest
-                            ? 'bg-gradient-to-t from-primary to-emerald-400 shadow-sm shadow-primary/20'
+                            ? 'bg-gradient-to-t from-primary to-gray-400 shadow-sm shadow-primary/20'
                             : 'bg-gradient-to-t from-primary/70 to-primary/50 hover:from-primary hover:to-primary'
                         }`}
                         style={{
@@ -349,8 +349,8 @@ export default function AdminDashboard() {
                         <span
                           className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                             blog.status === 'published'
-                              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
-                              : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+                              ? 'bg-gray-100 text-gray-700'
+                              : 'bg-gray-100 text-gray-700'
                           }`}
                         >
                           {blog.status}

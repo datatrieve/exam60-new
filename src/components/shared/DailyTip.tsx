@@ -80,15 +80,15 @@ export default function DailyTip() {
   }
 
   const categoryColors: Record<string, string> = {
-    'Study Strategy': 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300',
-    'Time Management': 'bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300',
-    'Exam Prep': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300',
-    'Revision': 'bg-violet-100 text-violet-700 dark:bg-violet-900 dark:text-violet-300',
-    'Subject Focus': 'bg-rose-100 text-rose-700 dark:bg-rose-900 dark:text-rose-300',
-    'Collaboration': 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900 dark:text-cyan-300',
-    'Current Affairs': 'bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-300',
-    'Wellness': 'bg-teal-100 text-teal-700 dark:bg-teal-900 dark:text-teal-300',
-    'Improvement': 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300',
+    'Study Strategy': 'bg-gray-100 text-gray-700',
+    'Time Management': 'bg-gray-100 text-gray-700',
+    'Exam Prep': 'bg-gray-100 text-gray-700',
+    'Revision': 'bg-gray-100 text-gray-700',
+    'Subject Focus': 'bg-gray-100 text-gray-700',
+    'Collaboration': 'bg-gray-100 text-gray-700',
+    'Current Affairs': 'bg-gray-100 text-gray-700',
+    'Wellness': 'bg-gray-100 text-gray-700',
+    'Improvement': 'bg-gray-100 text-gray-700',
   }
 
   return (
@@ -99,11 +99,11 @@ export default function DailyTip() {
       transition={{ duration: 0.4 }}
     >
       <Card className="border-border/60 overflow-hidden">
-        <div className="bg-gradient-to-r from-amber-500/10 via-primary/5 to-emerald-500/10">
+        <div className="bg-gradient-to-r from-gray-500/10 via-primary/5 to-gray-500/10">
           <CardContent className="p-5 sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3 min-w-0">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-white shadow-md shadow-amber-500/20">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-gray-400 to-gray-500 text-white shadow-md shadow-gray-500/20">
                   <Lightbulb className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">

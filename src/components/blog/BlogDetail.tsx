@@ -389,8 +389,8 @@ export function BlogDetail() {
                   onClick={toggleBookmark}
                   className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all ${
                     bookmarked
-                      ? 'border-amber-300 bg-amber-50 text-amber-600 dark:border-amber-600 dark:bg-amber-950 dark:text-amber-400'
-                      : 'border-border text-muted-foreground hover:border-amber-300 hover:text-amber-600'
+                      ? 'border-gray-300 bg-gray-50 text-gray-600'
+                      : 'border-border text-muted-foreground hover:border-gray-300 hover:text-gray-600'
                   }`}
                 >
                   {bookmarked ? (
@@ -469,7 +469,7 @@ export function BlogDetail() {
                   href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${shareTitle} ${shareUrl}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-emerald-600 transition-colors hover:bg-emerald-50 hover:text-emerald-700"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-700"
                   aria-label="Share on WhatsApp"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
@@ -631,7 +631,7 @@ export function BlogDetail() {
               fill="white"
               stroke="currentColor"
               strokeWidth="3"
-              className="text-border dark:text-card"
+              className="text-border"
             />
             <motion.circle
               cx="26"
@@ -648,8 +648,8 @@ export function BlogDetail() {
             />
             <defs>
               <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#10b981" />
-                <stop offset="100%" stopColor="#059669" />
+                <stop offset="0%" stopColor="#374151" />
+                <stop offset="100%" stopColor="#1f2937" />
               </linearGradient>
             </defs>
           </svg>

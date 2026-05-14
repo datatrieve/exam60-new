@@ -19,10 +19,10 @@ const messages = [
 ]
 
 const avatarGradients = [
-  'from-emerald-400 to-emerald-600',
-  'from-amber-400 to-amber-600',
-  'from-rose-400 to-rose-600',
-  'from-teal-400 to-teal-600',
+  'from-gray-400 to-gray-600',
+  'from-gray-400 to-gray-600',
+  'from-gray-400 to-gray-600',
+  'from-gray-400 to-gray-600',
 ]
 
 function getInitials(name: string): string {
@@ -227,7 +227,7 @@ export default function SocialProofNotification() {
                 transition={{ delay: 0.3 }}
                 className="mt-2 flex items-center gap-1"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                <span className="h-1.5 w-1.5 rounded-full bg-gray-500" />
                 <span className="text-[10px] text-muted-foreground">Verified enrollment</span>
               </motion.div>
             )}
@@ -239,7 +239,7 @@ export default function SocialProofNotification() {
                 className="absolute bottom-0 left-0 right-0 h-0.5 origin-left rounded-full bg-primary/20 overflow-hidden"
               >
                 <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-primary to-emerald-400"
+                  className="h-full rounded-full bg-gradient-to-r from-primary to-gray-400"
                   style={{ width: `${countdownProgress}%` }}
                   transition={{ duration: 0.1 }}
                 />

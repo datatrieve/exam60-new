@@ -124,12 +124,12 @@ const quizData: Record<string, QuizQuestion[]> = {
 }
 
 const CONFETTI_COLORS = [
-  'bg-emerald-400',
-  'bg-emerald-500',
-  'bg-amber-400',
-  'bg-amber-500',
-  'bg-teal-400',
-  'bg-rose-400',
+  'bg-gray-400',
+  'bg-gray-500',
+  'bg-gray-400',
+  'bg-gray-500',
+  'bg-gray-400',
+  'bg-gray-400',
   'bg-primary',
 ]
 
@@ -298,7 +298,7 @@ export default function QuickQuiz({ course }: QuickQuizProps) {
                       initial={{ opacity: 0, scale: 0 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ type: 'spring', stiffness: 300, delay: 0.3 }}
-                      className="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-amber-400 text-white shadow-md"
+                      className="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-gray-400 text-white shadow-md"
                     >
                       <Sparkles className="h-3.5 w-3.5" />
                     </motion.div>
@@ -378,7 +378,7 @@ export default function QuickQuiz({ course }: QuickQuizProps) {
                         variant="outline"
                         size="sm"
                         onClick={handleWhatsAppShare}
-                        className="gap-2 border-emerald-200 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-300 hover:shadow-sm dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950 transition-all duration-200"
+                        className="gap-2 border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-gray-800 hover:border-gray-300 hover:shadow-sm transition-all duration-200"
                       >
                         <MessageCircle className="h-4 w-4" />
                         Share on WhatsApp
@@ -433,9 +433,9 @@ export default function QuickQuiz({ course }: QuickQuizProps) {
 
                     if (answered) {
                       if (isCorrect) {
-                        optionStyle = 'border-emerald-300 bg-emerald-50 dark:border-emerald-700 dark:bg-emerald-950/30'
+                        optionStyle = 'border-gray-300 bg-gray-50'
                       } else if (isSelected && !isCorrect) {
-                        optionStyle = 'border-red-300 bg-red-50 dark:border-red-700 dark:bg-red-950/30'
+                        optionStyle = 'border-red-300 bg-red-50'
                       } else {
                         optionStyle = 'border-border/50 bg-muted/30 opacity-60'
                       }
@@ -452,9 +452,9 @@ export default function QuickQuiz({ course }: QuickQuizProps) {
                       >
                         <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold transition-all duration-200 ${
                           answered && isCorrect
-                            ? 'border-emerald-500 bg-emerald-500 text-white shadow-sm shadow-emerald-200 dark:shadow-emerald-900'
+                            ? 'border-gray-500 bg-gray-500 text-white shadow-sm shadow-gray-200'
                             : answered && isSelected && !isCorrect
-                              ? 'border-red-500 bg-red-500 text-white shadow-sm shadow-red-200 dark:shadow-red-900'
+                              ? 'border-red-500 bg-red-500 text-white shadow-sm shadow-red-200'
                               : 'border-border text-muted-foreground'
                         }`}>
                           {answered && isCorrect ? (

@@ -56,7 +56,7 @@ const ACHIEVEMENTS_DEF: Achievement[] = [
     title: 'First Quiz',
     description: 'Complete your first quiz attempt',
     icon: <Target className="h-6 w-6" />,
-    gradient: 'from-emerald-400 to-emerald-600',
+    gradient: 'from-gray-400 to-gray-600',
     category: 'Quiz',
     requirement: 'Complete 1 quiz',
     maxValue: 1,
@@ -67,7 +67,7 @@ const ACHIEVEMENTS_DEF: Achievement[] = [
     title: 'Perfect Score',
     description: 'Score 100% on any quiz',
     icon: <Star className="h-6 w-6" />,
-    gradient: 'from-amber-400 to-amber-600',
+    gradient: 'from-gray-400 to-gray-600',
     category: 'Quiz',
     requirement: 'Score 100% on 1 quiz',
     maxValue: 1,
@@ -78,7 +78,7 @@ const ACHIEVEMENTS_DEF: Achievement[] = [
     title: 'Quiz Master',
     description: 'Complete 10 quiz attempts',
     icon: <Brain className="h-6 w-6" />,
-    gradient: 'from-purple-400 to-purple-600',
+    gradient: 'from-gray-400 to-gray-600',
     category: 'Quiz',
     requirement: 'Complete 10 quizzes',
     maxValue: 10,
@@ -89,7 +89,7 @@ const ACHIEVEMENTS_DEF: Achievement[] = [
     title: 'Week Warrior',
     description: 'Maintain a 7-day study streak',
     icon: <Flame className="h-6 w-6" />,
-    gradient: 'from-orange-400 to-red-500',
+    gradient: 'from-gray-400 to-red-500',
     category: 'Consistency',
     requirement: '7 consecutive study days',
     maxValue: 7,
@@ -100,7 +100,7 @@ const ACHIEVEMENTS_DEF: Achievement[] = [
     title: 'Monthly Champion',
     description: 'Maintain a 30-day study streak',
     icon: <Medal className="h-6 w-6" />,
-    gradient: 'from-amber-500 to-orange-500',
+    gradient: 'from-gray-500 to-gray-500',
     category: 'Consistency',
     requirement: '30 consecutive study days',
     maxValue: 30,
@@ -111,7 +111,7 @@ const ACHIEVEMENTS_DEF: Achievement[] = [
     title: 'Bookworm',
     description: 'Read 5 blog articles completely',
     icon: <BookOpen className="h-6 w-6" />,
-    gradient: 'from-blue-400 to-blue-600',
+    gradient: 'from-gray-400 to-gray-600',
     category: 'Reading',
     requirement: 'Read 5 articles',
     maxValue: 5,
@@ -122,7 +122,7 @@ const ACHIEVEMENTS_DEF: Achievement[] = [
     title: 'Early Bird',
     description: 'Study before 7 AM, 5 days in a row',
     icon: <Clock className="h-6 w-6" />,
-    gradient: 'from-rose-400 to-rose-600',
+    gradient: 'from-gray-400 to-gray-600',
     category: 'Consistency',
     requirement: '5 early morning study sessions',
     maxValue: 5,
@@ -133,7 +133,7 @@ const ACHIEVEMENTS_DEF: Achievement[] = [
     title: 'Social Butterfly',
     description: 'Make 3 referrals',
     icon: <Users className="h-6 w-6" />,
-    gradient: 'from-teal-400 to-teal-600',
+    gradient: 'from-gray-600 to-gray-800',
     category: 'Social',
     requirement: '3 referrals made',
     maxValue: 3,
@@ -144,7 +144,7 @@ const ACHIEVEMENTS_DEF: Achievement[] = [
     title: 'Speed Demon',
     description: 'Complete a quiz in under 2 minutes',
     icon: <Zap className="h-6 w-6" />,
-    gradient: 'from-yellow-400 to-amber-500',
+    gradient: 'from-gray-400 to-gray-500',
     category: 'Quiz',
     requirement: '1 quiz under 2 min',
     maxValue: 1,
@@ -155,7 +155,7 @@ const ACHIEVEMENTS_DEF: Achievement[] = [
     title: 'Syllabus Master',
     description: 'Complete 50% of the syllabus tracker',
     icon: <CheckCircle2 className="h-6 w-6" />,
-    gradient: 'from-emerald-500 to-teal-500',
+    gradient: 'from-gray-500 to-gray-500',
     category: 'Progress',
     requirement: '50% syllabus completed',
     maxValue: 50,
@@ -166,7 +166,7 @@ const ACHIEVEMENTS_DEF: Achievement[] = [
     title: 'Fully Prepared',
     description: 'Complete the entire exam day checklist',
     icon: <Award className="h-6 w-6" />,
-    gradient: 'from-violet-500 to-purple-600',
+    gradient: 'from-gray-500 to-gray-600',
     category: 'Preparation',
     requirement: '100% checklist completed',
     maxValue: 100,
@@ -177,7 +177,7 @@ const ACHIEVEMENTS_DEF: Achievement[] = [
     title: 'Analyst',
     description: 'Use the Performance Calculator 3 times',
     icon: <Trophy className="h-6 w-6" />,
-    gradient: 'from-indigo-400 to-indigo-600',
+    gradient: 'from-gray-400 to-gray-600',
     category: 'Engagement',
     requirement: 'Use calculator 3 times',
     maxValue: 3,
@@ -300,9 +300,9 @@ export default function AchievementBadges() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10"
+            className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-500/10"
           >
-            <Trophy className="h-7 w-7 text-amber-500" />
+            <Trophy className="h-7 w-7 text-gray-500" />
           </motion.div>
           <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             Achievement Badges
@@ -319,7 +319,7 @@ export default function AchievementBadges() {
           transition={{ delay: 0.1 }}
           className="mt-8"
         >
-          <Card className="border-amber-200 bg-gradient-to-br from-amber-50/80 via-card to-amber-50/30 dark:border-amber-900/50 dark:from-amber-950/20">
+          <Card className="border-gray-300 bg-gradient-to-br from-gray-50/80 via-card to-gray-50/30">
             <CardContent className="p-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -338,8 +338,8 @@ export default function AchievementBadges() {
                       />
                       <defs>
                         <linearGradient id="achGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#f59e0b" />
-                          <stop offset="100%" stopColor="#d97706" />
+                          <stop offset="0%" stopColor="#6b7280" />
+                          <stop offset="100%" stopColor="#4b5563" />
                         </linearGradient>
                       </defs>
                     </svg>
@@ -369,7 +369,7 @@ export default function AchievementBadges() {
           <button
             onClick={() => setFilterCategory(null)}
             className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-              filterCategory === null ? 'bg-amber-500 text-white' : 'bg-muted text-muted-foreground hover:bg-muted/80'
+              filterCategory === null ? 'bg-gray-500 text-white' : 'bg-muted text-muted-foreground hover:bg-muted/80'
             }`}
           >
             All ({totalCount})
@@ -382,7 +382,7 @@ export default function AchievementBadges() {
                 key={cat}
                 onClick={() => setFilterCategory(filterCategory === cat ? null : cat)}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                  filterCategory === cat ? 'bg-amber-500 text-white' : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                  filterCategory === cat ? 'bg-gray-500 text-white' : 'bg-muted text-muted-foreground hover:bg-muted/80'
                 }`}
               >
                 {cat} ({catUnlocked}/{catCount})
@@ -409,7 +409,7 @@ export default function AchievementBadges() {
                     className="cursor-pointer"
                   >
                     <Card className={`group overflow-hidden transition-all hover:shadow-md hover:-translate-y-0.5 ${
-                      isUnlocked ? 'border-amber-200 dark:border-amber-900' : 'border-border opacity-80'
+                      isUnlocked ? 'border-gray-300' : 'border-border opacity-80'
                     }`}>
                       <CardContent className="flex flex-col items-center p-4 text-center">
                         {/* Badge Icon */}
@@ -432,7 +432,7 @@ export default function AchievementBadges() {
                             <motion.div
                               initial={{ scale: 0 }}
                               animate={{ scale: 1 }}
-                              className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 shadow-sm"
+                              className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-gray-500 shadow-sm"
                             >
                               <CheckCircle2 className="h-3 w-3 text-white" />
                             </motion.div>
@@ -453,13 +453,13 @@ export default function AchievementBadges() {
                             <motion.div
                               initial={{ width: 0 }}
                               animate={{ width: `${progress}%` }}
-                              className="h-full rounded-full bg-amber-400"
+                              className="h-full rounded-full bg-gray-400"
                             />
                           </div>
                         )}
 
                         {isUnlocked && (
-                          <Badge variant="secondary" className="mt-2 bg-amber-100 text-amber-700 text-[9px] dark:bg-amber-950/40 dark:text-amber-400">
+                          <Badge variant="secondary" className="mt-2 bg-gray-100 text-gray-700 text-[9px]">
                             Unlocked
                           </Badge>
                         )}
@@ -504,7 +504,7 @@ export default function AchievementBadges() {
                     </div>
                     <div className="rounded-lg bg-muted/50 p-3 text-center">
                       <p className="text-xs text-muted-foreground">Status</p>
-                      <p className={`text-sm font-semibold ${selectedBadge.currentValue >= selectedBadge.maxValue ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground'}`}>
+                      <p className={`text-sm font-semibold ${selectedBadge.currentValue >= selectedBadge.maxValue ? 'text-gray-600' : 'text-muted-foreground'}`}>
                         {selectedBadge.currentValue >= selectedBadge.maxValue ? 'Unlocked ✓' : 'Locked'}
                       </p>
                     </div>
@@ -529,8 +529,8 @@ export default function AchievementBadges() {
                         }}
                         className={`h-full rounded-full ${
                           selectedBadge.currentValue >= selectedBadge.maxValue
-                            ? 'bg-emerald-500'
-                            : 'bg-amber-400'
+                            ? 'bg-gray-500'
+                            : 'bg-gray-400'
                         }`}
                       />
                     </div>

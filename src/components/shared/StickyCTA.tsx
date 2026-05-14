@@ -24,7 +24,7 @@ export default function StickyCTA() {
       >
         <div className="flex items-center gap-2 px-3 py-3">
           <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="shrink-0">
-            <Button variant="outline" className="w-full gap-2 border-emerald-200 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800">
+            <Button variant="outline" className="w-full gap-2 border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-gray-800">
               <MessageCircle className="h-4 w-4" />
               <span className="hidden sm:inline">WhatsApp</span>
             </Button>

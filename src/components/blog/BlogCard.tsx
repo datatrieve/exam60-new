@@ -85,7 +85,7 @@ function estimateReadTime(html: string): number {
 
 function AuthorAvatar() {
   return (
-    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-[10px] font-bold text-white shadow-sm">
+    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-gray-400 to-gray-600 text-[10px] font-bold text-white shadow-sm">
       M
     </div>
   )
@@ -254,7 +254,7 @@ export function BlogPage() {
               <motion.span
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
-                className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 text-[9px] font-bold text-white shadow-sm"
+                className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-gray-500 text-[9px] font-bold text-white shadow-sm"
               >
                 {bookmarks.length}
               </motion.span>
@@ -408,13 +408,13 @@ export function BlogPage() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.08 }}
                   className={`group relative overflow-hidden rounded-xl border bg-card transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 hover-scale-float ${
-                    isFeatured ? 'border-amber-300 hover:border-amber-400 dark:border-amber-700' : 'border-border hover:border-primary/30'
+                    isFeatured ? 'border-gray-300 hover:border-gray-400' : 'border-border hover:border-primary/30'
                   }`}
                 >
                   {/* Featured badge */}
                   {isFeatured && (
                     <div className="absolute left-3 top-3 z-10">
-                      <Badge className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-600 text-white shadow-sm gap-1">
+                      <Badge className="bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-500 hover:to-gray-600 text-white shadow-sm gap-1">
                         <Star className="h-3 w-3" />
                         Featured
                       </Badge>
@@ -424,7 +424,7 @@ export function BlogPage() {
                   {/* Trending badge */}
                   {isTrending && !isFeatured && (
                     <div className="absolute left-3 top-3 z-10">
-                      <Badge variant="secondary" className="bg-rose-100 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-400 gap-1">
+                      <Badge variant="secondary" className="bg-gray-100 text-gray-700 hover:bg-gray-100 gap-1">
                         <TrendingUp className="h-3 w-3" />
                         Trending
                       </Badge>
@@ -440,11 +440,11 @@ export function BlogPage() {
                         : { scale: 1 }
                     }
                     transition={{ duration: 0.4, ease: 'easeInOut' }}
-                    className={`focus-ring absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-white/80 text-muted-foreground backdrop-blur-sm transition-all duration-300 ${isBookmarked ? 'opacity-100 !border-amber-300 !text-amber-500 shadow-sm shadow-amber-200/50' : 'opacity-0 group-hover:opacity-100 hover:border-amber-300 hover:text-amber-600'} dark:bg-black/60`}
+                    className={`focus-ring absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-white/80 text-muted-foreground backdrop-blur-sm transition-all duration-300 ${isBookmarked ? 'opacity-100 !border-gray-300 !text-gray-500 shadow-sm shadow-gray-200/50' : 'opacity-0 group-hover:opacity-100 hover:border-gray-300 hover:text-gray-600'}`}
                     aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark article'}
                   >
                     {isBookmarked ? (
-                      <BookmarkCheck className="h-4 w-4 text-amber-500" />
+                      <BookmarkCheck className="h-4 w-4 text-gray-500" />
                     ) : (
                       <Bookmark className="h-4 w-4" />
                     )}
@@ -462,7 +462,7 @@ export function BlogPage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                     </div>
                   ) : (
-                    <div className="relative flex aspect-[16/10] items-end overflow-hidden bg-gradient-to-br from-primary/10 via-primary/5 to-emerald-50">
+                    <div className="relative flex aspect-[16/10] items-end overflow-hidden bg-gradient-to-br from-primary/10 via-primary/5 to-gray-50">
                       <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
                       <div className="relative p-4">
                         <Badge variant="secondary" className="text-primary">

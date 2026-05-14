@@ -155,12 +155,12 @@ export default function SetupWizard() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-4 dark:from-gray-950 dark:via-gray-900 dark:to-emerald-950/30"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-50 p-4"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-emerald-200/30 blur-3xl dark:bg-emerald-800/20" />
-        <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-teal-200/30 blur-3xl dark:bg-teal-800/20" />
+        <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-gray-300/30 blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-gray-200/30 blur-3xl" />
       </div>
 
       <div className="relative z-10 w-full max-w-md">
@@ -173,7 +173,7 @@ export default function SetupWizard() {
           <Progress value={((currentStep + 1) / TOTAL_STEPS) * 100} className="h-1.5" />
         </div>
 
-        <Card className="border-emerald-100/80 bg-white/80 shadow-xl shadow-emerald-100/50 backdrop-blur-sm dark:border-emerald-900/50 dark:bg-gray-900/80 dark:shadow-emerald-900/20">
+        <Card className="border-gray-100/80 bg-white/80 shadow-xl shadow-gray-100/50 backdrop-blur-sm">
           <CardContent className="p-6 sm:p-8">
             <AnimatePresence mode="wait" custom={direction}>
               {/* Step 1: Welcome */}
@@ -192,7 +192,7 @@ export default function SetupWizard() {
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.1 }}
-                    className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 shadow-lg shadow-emerald-200/50 dark:shadow-emerald-900/30"
+                    className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-gray-400 to-gray-500 shadow-lg shadow-gray-300/50"
                   >
                     <GraduationCap className="h-10 w-10 text-white" />
                   </motion.div>
@@ -215,7 +215,7 @@ export default function SetupWizard() {
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.3 + i * 0.1 }}
-                        className="flex items-center gap-3 rounded-lg border border-emerald-100 bg-emerald-50/50 p-3 text-sm text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/20 dark:text-emerald-300"
+                        className="flex items-center gap-3 rounded-lg border border-gray-100 bg-gray-50/50 p-3 text-sm text-gray-700"
                       >
                         <item.icon className="h-4 w-4 shrink-0" />
                         <span>{item.label}</span>
@@ -225,7 +225,7 @@ export default function SetupWizard() {
 
                   <Button
                     onClick={goNext}
-                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-200/50 dark:shadow-emerald-900/30"
+                    className="w-full bg-gray-600 hover:bg-gray-700 text-white shadow-lg shadow-gray-300/50"
                     size="lg"
                   >
                     Let&apos;s Get Started
@@ -246,7 +246,7 @@ export default function SetupWizard() {
                   transition={{ duration: 0.3, ease: 'easeInOut' }}
                 >
                   <div className="mb-6 flex flex-col items-center text-center">
-                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 shadow-md shadow-emerald-200/50 dark:shadow-emerald-900/30">
+                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-gray-400 to-gray-500 shadow-md shadow-gray-300/50">
                       <Shield className="h-7 w-7 text-white" />
                     </div>
                     <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -336,7 +336,7 @@ export default function SetupWizard() {
                         <motion.p
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          className="flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400"
+                          className="flex items-center gap-1 text-xs text-gray-600"
                         >
                           <Check className="h-3 w-3" />
                           Passwords match
@@ -356,7 +356,7 @@ export default function SetupWizard() {
                     </Button>
                     <Button
                       onClick={goNext}
-                      className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white"
+                      className="flex-1 bg-gray-600 hover:bg-gray-700 text-white"
                       disabled={loading}
                     >
                       Continue
@@ -378,7 +378,7 @@ export default function SetupWizard() {
                   transition={{ duration: 0.3, ease: 'easeInOut' }}
                 >
                   <div className="mb-6 flex flex-col items-center text-center">
-                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 shadow-md shadow-emerald-200/50 dark:shadow-emerald-900/30">
+                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-gray-400 to-gray-500 shadow-md shadow-gray-300/50">
                       <Globe className="h-7 w-7 text-white" />
                     </div>
                     <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -453,7 +453,7 @@ export default function SetupWizard() {
                     </Button>
                     <Button
                       onClick={goNext}
-                      className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white"
+                      className="flex-1 bg-gray-600 hover:bg-gray-700 text-white"
                       disabled={loading}
                     >
                       Continue
@@ -479,7 +479,7 @@ export default function SetupWizard() {
                     initial={{ scale: 0, rotate: -180 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.1 }}
-                    className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 shadow-lg shadow-emerald-200/50 dark:shadow-emerald-900/30"
+                    className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-gray-400 to-gray-500 shadow-lg shadow-gray-300/50"
                   >
                     <Check className="h-10 w-10 text-white" strokeWidth={3} />
                   </motion.div>
@@ -503,9 +503,9 @@ export default function SetupWizard() {
                     transition={{ delay: 0.5 }}
                     className="mb-6 w-full space-y-2"
                   >
-                    <div className="flex items-center gap-2 rounded-lg border border-emerald-100 bg-emerald-50/50 p-3 text-sm dark:border-emerald-900/50 dark:bg-emerald-950/20">
-                      <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-emerald-700 dark:text-emerald-300">Setup completed successfully</span>
+                    <div className="flex items-center gap-2 rounded-lg border border-gray-100 bg-gray-50/50 p-3 text-sm">
+                      <Sparkles className="h-4 w-4 text-gray-600" />
+                      <span className="text-gray-700">Setup completed successfully</span>
                     </div>
                   </motion.div>
 
@@ -517,7 +517,7 @@ export default function SetupWizard() {
                   >
                     <Button
                       onClick={handleFinish}
-                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-200/50 dark:shadow-emerald-900/30"
+                      className="w-full bg-gray-600 hover:bg-gray-700 text-white shadow-lg shadow-gray-300/50"
                       size="lg"
                       disabled={loading}
                     >

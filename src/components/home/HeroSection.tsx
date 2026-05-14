@@ -21,8 +21,8 @@ export default function HeroSection() {
       {/* Aurora mesh layer */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="animate-blob absolute -top-24 -left-24 h-96 w-96 rounded-full bg-primary/20 blur-[100px]" />
-        <div className="animate-blob animation-delay-2000 absolute top-1/4 -right-24 h-80 w-80 rounded-full bg-amber-400/15 blur-[100px]" />
-        <div className="animate-blob animation-delay-4000 absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-teal-400/15 blur-[100px]" />
+        <div className="animate-blob animation-delay-2000 absolute top-1/4 -right-24 h-80 w-80 rounded-full bg-gray-400/15 blur-[100px]" />
+        <div className="animate-blob animation-delay-4000 absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-gray-400/15 blur-[100px]" />
       </div>
 
       {/* Dotted pattern overlay */}
@@ -95,10 +95,10 @@ export default function HeroSection() {
             <div className="flex items-center gap-6 pt-2">
               <div className="flex -space-x-3">
                 {[
-                  { initials: 'AR', gradient: 'from-emerald-400 to-emerald-600' },
-                  { initials: 'RK', gradient: 'from-amber-400 to-amber-600' },
-                  { initials: 'PS', gradient: 'from-rose-400 to-rose-600' },
-                  { initials: 'VM', gradient: 'from-teal-400 to-teal-600' },
+                  { initials: 'AR', gradient: 'from-gray-400 to-gray-600' },
+                  { initials: 'RK', gradient: 'from-gray-400 to-gray-600' },
+                  { initials: 'PS', gradient: 'from-gray-400 to-gray-600' },
+                  { initials: 'VM', gradient: 'from-gray-400 to-gray-600' },
                 ].map((avatar, i) => (
                   <div
                     key={i}
@@ -186,8 +186,8 @@ export default function HeroSection() {
               style={{ animationDelay: '1.5s' }}
             >
               <div className="flex items-center gap-2">
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-400/20">
-                  <Sparkles className="h-3 w-3 text-amber-500" />
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-400/20">
+                  <Sparkles className="h-3 w-3 text-gray-500" />
                 </div>
                 <div>
                   <p className="text-xs font-bold text-foreground">4.9/5</p>

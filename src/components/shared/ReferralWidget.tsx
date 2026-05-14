@@ -60,12 +60,12 @@ function saveReferralData(data: ReferralData) {
 
 const REFERRAL_BENEFITS = [
   {
-    icon: <IndianRupee className="h-5 w-5 text-emerald-500" />,
+    icon: <IndianRupee className="h-5 w-5 text-gray-500" />,
     title: '₹100 Cashback',
     description: 'Get ₹100 cashback for each friend who enrolls',
   },
   {
-    icon: <BookOpen className="h-5 w-5 text-blue-500" />,
+    icon: <BookOpen className="h-5 w-5 text-gray-500" />,
     title: 'Free Mock Test',
     description: 'Earn a free mock test for every 3 referrals',
   },
@@ -75,7 +75,7 @@ const REFERRAL_BENEFITS = [
     description: 'Get 1 month premium access at 10 referrals',
   },
   {
-    icon: <Sparkles className="h-5 w-5 text-amber-500" />,
+    icon: <Sparkles className="h-5 w-5 text-gray-500" />,
     title: 'Exclusive Resources',
     description: 'Access to exclusive study materials at 25 referrals',
   },
@@ -167,9 +167,9 @@ export default function ReferralWidget() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10"
+            className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-500/10"
           >
-            <Gift className="h-7 w-7 text-amber-500" />
+            <Gift className="h-7 w-7 text-gray-500" />
           </motion.div>
           <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             Refer & Earn
@@ -186,15 +186,15 @@ export default function ReferralWidget() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
           >
-            <Card className="border-amber-200 bg-gradient-to-br from-amber-50/80 via-card to-amber-50/30 dark:border-amber-900/50 dark:from-amber-950/20">
+            <Card className="border-gray-200 bg-gradient-to-br from-gray-50/80 via-card to-gray-50/30">
               <CardContent className="p-6">
                 <div className="mb-4 flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-amber-500" />
+                  <Sparkles className="h-5 w-5 text-gray-500" />
                   <h3 className="text-lg font-bold text-foreground">Your Referral Code</h3>
                 </div>
 
                 {/* Code Display */}
-                <div className="flex items-center gap-3 rounded-xl border-2 border-dashed border-amber-300 bg-white p-4 dark:border-amber-800 dark:bg-black/30">
+                <div className="flex items-center gap-3 rounded-xl border-2 border-dashed border-gray-300 bg-white p-4">
                   <div className="flex-1 text-center">
                     <p className="text-2xl font-extrabold tracking-widest text-foreground sm:text-3xl">
                       {referralData.code}
@@ -203,7 +203,7 @@ export default function ReferralWidget() {
                   </div>
                   <button
                     onClick={copyCode}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700 transition-colors hover:bg-amber-200 dark:bg-amber-900/40 dark:text-amber-400 dark:hover:bg-amber-900/60"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-700 transition-colors hover:bg-gray-200"
                     aria-label="Copy referral code"
                   >
                     {copied ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}
@@ -226,7 +226,7 @@ export default function ReferralWidget() {
 
                 {/* Share Buttons */}
                 <div className="mt-4 flex gap-2">
-                  <Button onClick={shareWhatsApp} className="flex-1 gap-2 bg-emerald-500 hover:bg-emerald-600" size="sm">
+                  <Button onClick={shareWhatsApp} className="flex-1 gap-2 bg-gray-500 hover:bg-gray-600" size="sm">
                     <MessageCircle className="h-4 w-4" />
                     WhatsApp
                   </Button>
@@ -298,7 +298,7 @@ export default function ReferralWidget() {
           <Card>
             <CardContent className="p-6">
               <h3 className="mb-4 flex items-center gap-2 text-base font-bold text-foreground">
-                <Sparkles className="h-4 w-4 text-amber-500" />
+                <Sparkles className="h-4 w-4 text-gray-500" />
                 Referral Milestones
               </h3>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -310,12 +310,12 @@ export default function ReferralWidget() {
                       key={milestone.count}
                       className={`relative overflow-hidden rounded-xl border p-4 text-center transition-all ${
                         isUnlocked
-                          ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/20'
+                          ? 'border-gray-300 bg-gray-50'
                           : 'border-border bg-card'
                       }`}
                     >
                       <div className="mb-2 flex items-center justify-center gap-2">
-                        <span className={`text-2xl font-extrabold ${isUnlocked ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground'}`}>
+                        <span className={`text-2xl font-extrabold ${isUnlocked ? 'text-gray-600' : 'text-foreground'}`}>
                           {milestone.count}
                         </span>
                         <Users className="h-4 w-4 text-muted-foreground" />
@@ -330,7 +330,7 @@ export default function ReferralWidget() {
                         </div>
                       )}
                       {isUnlocked && (
-                        <Badge className="mt-2 bg-emerald-500 hover:bg-emerald-600">
+                        <Badge className="mt-2 bg-gray-500 hover:bg-gray-600">
                           <Check className="mr-1 h-3 w-3" /> Unlocked
                         </Badge>
                       )}

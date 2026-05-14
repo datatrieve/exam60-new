@@ -26,7 +26,7 @@ export default function StarRating({
           key={i}
           className={`${sizeClass} ${
             i < Math.round(rating)
-              ? 'fill-amber-400 text-amber-400'
+              ? 'fill-gray-400 text-gray-400'
               : 'fill-muted text-muted'
           }`}
         />

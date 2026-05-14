@@ -63,8 +63,8 @@ function YoutubeIcon({ className }: { className?: string }) {
 }
 
 const socialIcons = [
-  { Icon: InstagramIcon, label: 'Instagram', color: 'hover:bg-pink-500 hover:border-pink-500 hover:text-white' },
-  { Icon: TwitterIcon, label: 'Twitter / X', color: 'hover:bg-gray-800 hover:border-gray-800 hover:text-white dark:hover:bg-white dark:hover:text-gray-900' },
+  { Icon: InstagramIcon, label: 'Instagram', color: 'hover:bg-gray-500 hover:border-gray-500 hover:text-white' },
+  { Icon: TwitterIcon, label: 'Twitter / X', color: 'hover:bg-gray-800 hover:border-gray-800 hover:text-white' },
   { Icon: LinkedinIcon, label: 'LinkedIn', color: 'hover:bg-blue-600 hover:border-blue-600 hover:text-white' },
   { Icon: YoutubeIcon, label: 'YouTube', color: 'hover:bg-red-600 hover:border-red-600 hover:text-white' },
 ]
@@ -132,7 +132,7 @@ export default function Footer() {
               <Button
                 type="submit"
                 className={`subscribe-glow breathing h-11 rounded-lg bg-primary px-6 text-primary-foreground transition-all duration-300 ${
-                  subscribed ? 'bg-emerald-500!' : 'hover:bg-primary/90'
+                  subscribed ? 'bg-gray-500!' : 'hover:bg-primary/90'
                 }`}
               >
                 <motion.span

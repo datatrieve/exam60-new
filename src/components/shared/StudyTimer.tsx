@@ -209,11 +209,11 @@ export default function StudyTimer() {
                           {mode === 'study' ? (
                             <Timer className="h-4 w-4 text-primary" />
                           ) : (
-                            <Coffee className="h-4 w-4 text-amber-500" />
+                            <Coffee className="h-4 w-4 text-gray-500" />
                           )}
                         </motion.div>
                         <span className={`text-xs font-bold uppercase tracking-wider ${
-                          mode === 'study' ? 'text-primary' : 'text-amber-500'
+                          mode === 'study' ? 'text-primary' : 'text-gray-500'
                         }`}>
                           {modeText}
                           {isAnimatingMode && <span className="typing-cursor" />}
@@ -245,7 +245,7 @@ export default function StudyTimer() {
                             stroke="currentColor"
                             strokeWidth="4"
                             strokeLinecap="round"
-                            className={mode === 'study' ? 'text-primary' : 'text-amber-500'}
+                            className={mode === 'study' ? 'text-primary' : 'text-gray-500'}
                             strokeDasharray={circumference}
                             initial={{ strokeDashoffset: circumference }}
                             animate={{ strokeDashoffset }}
@@ -269,7 +269,7 @@ export default function StudyTimer() {
                               {formatTime(timeLeft)}
                             </motion.span>
                           </AnimatePresence>
-                          <span className={`text-[10px] font-medium ${mode === 'study' ? 'text-primary/60' : 'text-amber-500/60'}`}>
+                          <span className={`text-[10px] font-medium ${mode === 'study' ? 'text-primary/60' : 'text-gray-500/60'}`}>
                             {mode === 'study' ? 'Focusing' : 'Resting'}
                           </span>
                         </div>
@@ -292,7 +292,7 @@ export default function StudyTimer() {
                         className={`focus-ring h-10 w-10 gap-2 ${
                           mode === 'study'
                             ? 'bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25'
-                            : 'bg-amber-500 hover:bg-amber-600 shadow-lg shadow-amber-500/25'
+                            : 'bg-gray-500 hover:bg-gray-600 shadow-lg shadow-gray-500/25'
                         } text-white`}
                       >
                         {isRunning ? (

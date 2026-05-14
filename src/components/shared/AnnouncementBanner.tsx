@@ -49,7 +49,7 @@ export default function AnnouncementBanner() {
           animate={{ height: 'auto', opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.3, ease: 'easeInOut' }}
-          className="relative overflow-hidden border-l-4 border-l-primary/60 gradient-bg-animate bg-gradient-to-r from-primary/10 via-emerald-500/10 to-primary/10"
+          className="relative overflow-hidden border-l-4 border-l-primary/60 gradient-bg-animate bg-gradient-to-r from-primary/10 via-gray-500/10 to-primary/10"
         >
           {/* Shine sweep effect */}
           <div className="shine-sweep absolute inset-0" />
@@ -59,8 +59,8 @@ export default function AnnouncementBanner() {
             className="absolute inset-0"
             animate={{
               background: [
-                'linear-gradient(90deg, transparent 0%, rgba(16,185,129,0.06) 50%, transparent 100%)',
-                'linear-gradient(90deg, transparent 50%, rgba(16,185,129,0.1) 100%, transparent 100%)',
+                'linear-gradient(90deg, transparent 0%, rgba(55,65,81,0.06) 50%, transparent 100%)',
+                'linear-gradient(90deg, transparent 50%, rgba(55,65,81,0.1) 100%, transparent 100%)',
               ],
               backgroundPosition: ['0% 0%', '200% 0%'],
             }}

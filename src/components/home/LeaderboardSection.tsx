@@ -16,32 +16,32 @@ const students: LeaderboardStudent[] = [
   { rank: 1, name: 'Aditya Krishnan', score: 96, courseType: 'CSEET', initials: 'AK', gradient: 'medal-gold' },
   { rank: 2, name: 'Priya Sharma', score: 94, courseType: 'CS Executive', initials: 'PS', gradient: 'medal-silver' },
   { rank: 3, name: 'Rahul Verma', score: 92, courseType: 'CS Professional', initials: 'RV', gradient: 'medal-bronze' },
-  { rank: 4, name: 'Ananya Reddy', score: 91, courseType: 'CSEET', initials: 'AR', gradient: 'from-emerald-500 to-emerald-700' },
-  { rank: 5, name: 'Vikram Patel', score: 89, courseType: 'CS Executive', initials: 'VP', gradient: 'from-emerald-500 to-emerald-700' },
-  { rank: 6, name: 'Sneha Gupta', score: 88, courseType: 'CS Professional', initials: 'SG', gradient: 'from-emerald-500 to-emerald-700' },
-  { rank: 7, name: 'Karthik Iyer', score: 87, courseType: 'CS Executive', initials: 'KI', gradient: 'from-emerald-500 to-emerald-700' },
-  { rank: 8, name: 'Neha Joshi', score: 85, courseType: 'CSEET', initials: 'NJ', gradient: 'from-emerald-500 to-emerald-700' },
-  { rank: 9, name: 'Arjun Nair', score: 84, courseType: 'CS Professional', initials: 'AN', gradient: 'from-emerald-500 to-emerald-700' },
-  { rank: 10, name: 'Divya Menon', score: 83, courseType: 'CS Executive', initials: 'DM', gradient: 'from-emerald-500 to-emerald-700' },
+  { rank: 4, name: 'Ananya Reddy', score: 91, courseType: 'CSEET', initials: 'AR', gradient: 'from-gray-500 to-gray-700' },
+  { rank: 5, name: 'Vikram Patel', score: 89, courseType: 'CS Executive', initials: 'VP', gradient: 'from-gray-500 to-gray-700' },
+  { rank: 6, name: 'Sneha Gupta', score: 88, courseType: 'CS Professional', initials: 'SG', gradient: 'from-gray-500 to-gray-700' },
+  { rank: 7, name: 'Karthik Iyer', score: 87, courseType: 'CS Executive', initials: 'KI', gradient: 'from-gray-500 to-gray-700' },
+  { rank: 8, name: 'Neha Joshi', score: 85, courseType: 'CSEET', initials: 'NJ', gradient: 'from-gray-500 to-gray-700' },
+  { rank: 9, name: 'Arjun Nair', score: 84, courseType: 'CS Professional', initials: 'AN', gradient: 'from-gray-500 to-gray-700' },
+  { rank: 10, name: 'Divya Menon', score: 83, courseType: 'CS Executive', initials: 'DM', gradient: 'from-gray-500 to-gray-700' },
 ]
 
 const courseBadgeColors: Record<string, string> = {
-  CSEET: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
-  'CS Executive': 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
-  'CS Professional': 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400',
+  CSEET: 'bg-gray-100 text-gray-700',
+  'CS Executive': 'bg-gray-100 text-gray-700',
+  'CS Professional': 'bg-gray-100 text-gray-700',
 }
 
 function getRankIcon(rank: number) {
-  if (rank === 1) return <Trophy className="h-5 w-5 text-amber-500" />
+  if (rank === 1) return <Trophy className="h-5 w-5 text-gray-500" />
   if (rank === 2) return <Medal className="h-5 w-5 text-slate-400" />
-  if (rank === 3) return <Award className="h-5 w-5 text-orange-500" />
+  if (rank === 3) return <Award className="h-5 w-5 text-gray-500" />
   return null
 }
 
 function getRankStyle(rank: number) {
-  if (rank === 1) return 'border-amber-300/50 bg-amber-50/50 dark:border-amber-700/30 dark:bg-amber-950/20'
-  if (rank === 2) return 'border-slate-300/50 bg-slate-50/50 dark:border-slate-700/30 dark:bg-slate-950/20'
-  if (rank === 3) return 'border-orange-300/50 bg-orange-50/50 dark:border-orange-700/30 dark:bg-orange-950/20'
+  if (rank === 1) return 'border-gray-300/50 bg-gray-50/50'
+  if (rank === 2) return 'border-slate-300/50 bg-slate-50/50'
+  if (rank === 3) return 'border-gray-300/50 bg-gray-50/50'
   return ''
 }
 
@@ -56,7 +56,7 @@ function SparkleEffect({ delay }: { delay: number }) {
   return (
     <div className="pointer-events-none absolute -top-1 -right-1" aria-hidden="true">
       <Sparkles
-        className="h-3.5 w-3.5 text-amber-400 sparkle-burst"
+        className="h-3.5 w-3.5 text-gray-400 sparkle-burst"
         style={{ animationDelay: `${delay}s` }}
       />
     </div>
@@ -149,7 +149,7 @@ export default function LeaderboardSection() {
                       <div className="flex items-center gap-3">
                         <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
                           <motion.div
-                            className={`h-full rounded-full ${student.rank === 1 ? 'bg-gradient-to-r from-amber-400 to-amber-500' : 'bg-gradient-to-r from-primary to-emerald-400'}`}
+                            className={`h-full rounded-full ${student.rank === 1 ? 'bg-gradient-to-r from-gray-400 to-gray-500' : 'bg-gradient-to-r from-primary to-gray-400'}`}
                             initial={{ width: 0 }}
                             whileInView={{ width: `${(student.score / maxScore) * 100}%` }}
                             viewport={{ once: true }}
@@ -217,7 +217,7 @@ export default function LeaderboardSection() {
                   {/* Mini bar */}
                   <div className="h-1.5 w-20 overflow-hidden rounded-full bg-muted">
                     <motion.div
-                      className={`h-full rounded-full ${student.rank === 1 ? 'bg-gradient-to-r from-amber-400 to-amber-500' : 'bg-gradient-to-r from-primary to-emerald-400'}`}
+                      className={`h-full rounded-full ${student.rank === 1 ? 'bg-gradient-to-r from-gray-400 to-gray-500' : 'bg-gradient-to-r from-primary to-gray-400'}`}
                       initial={{ width: 0 }}
                       whileInView={{ width: `${(student.score / maxScore) * 100}%` }}
                       viewport={{ once: true }}

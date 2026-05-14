@@ -126,8 +126,8 @@ function FAQVoteButtons({ faqId }: { faqId: string }) {
           onClick={() => handleVote('up')}
           className={`focus-ring flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition-all ${
             votes.userVote === 'up'
-              ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400'
-              : 'border-border text-muted-foreground hover:border-emerald-300 hover:text-emerald-600'
+              ? 'border-gray-300 bg-gray-50 text-gray-700'
+              : 'border-border text-muted-foreground hover:border-gray-300 hover:text-gray-600'
           }`}
           aria-label="Helpful"
         >
@@ -138,7 +138,7 @@ function FAQVoteButtons({ faqId }: { faqId: string }) {
           onClick={() => handleVote('down')}
           className={`focus-ring flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition-all ${
             votes.userVote === 'down'
-              ? 'border-red-300 bg-red-50 text-red-700 dark:border-red-700 dark:bg-red-950/30 dark:text-red-400'
+              ? 'border-red-300 bg-red-50 text-red-700'
               : 'border-border text-muted-foreground hover:border-red-300 hover:text-red-600'
           }`}
           aria-label="Not helpful"

@@ -193,7 +193,7 @@ export default function StudyPlanner() {
             </div>
           </div>
           {streak > 0 && (
-            <Badge variant="secondary" className="gap-1 bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300">
+            <Badge variant="secondary" className="gap-1 bg-gray-100 text-gray-700">
               <Flame className="h-3 w-3" />
               {streak} day streak
             </Badge>
@@ -239,12 +239,12 @@ export default function StudyPlanner() {
               <p className="text-[10px] text-muted-foreground">Target</p>
             </div>
             <div className="rounded-lg border border-border bg-muted/50 p-3 text-center">
-              <Clock className="mx-auto h-4 w-4 text-emerald-500" />
+              <Clock className="mx-auto h-4 w-4 text-gray-500" />
               <p className="mt-1 text-lg font-bold text-foreground">{totalActualHours}h</p>
               <p className="text-[10px] text-muted-foreground">Actual</p>
             </div>
             <div className="rounded-lg border border-border bg-muted/50 p-3 text-center">
-              <Check className="mx-auto h-4 w-4 text-amber-500" />
+              <Check className="mx-auto h-4 w-4 text-gray-500" />
               <p className="mt-1 text-lg font-bold text-foreground">{completedDays}/7</p>
               <p className="text-[10px] text-muted-foreground">Days</p>
             </div>
@@ -260,7 +260,7 @@ export default function StudyPlanner() {
             </div>
             <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
               <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-primary to-emerald-400"
+                className="h-full rounded-full bg-gradient-to-r from-primary to-gray-400"
                 animate={{
                   width: `${totalTargetHours > 0 ? Math.min(100, (totalActualHours / totalTargetHours) * 100) : 0}%`,
                 }}
@@ -289,14 +289,14 @@ export default function StudyPlanner() {
                       isToday
                         ? 'border-primary/40 bg-primary/5'
                         : 'border-border hover:border-primary/20'
-                    } ${dayData.completed ? 'border-emerald-300/40 bg-emerald-50/50 dark:border-emerald-700/40 dark:bg-emerald-950/20' : ''}`}
+                    } ${dayData.completed ? 'border-gray-400/40 bg-gray-50/50' : ''}`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <div
                           className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${
                             dayData.completed
-                              ? 'bg-emerald-500 text-white'
+                              ? 'bg-gray-500 text-white'
                               : isToday
                                 ? 'bg-primary/20 text-primary'
                                 : 'bg-muted text-muted-foreground'
@@ -320,7 +320,7 @@ export default function StudyPlanner() {
                       </div>
                       <div className="flex items-center gap-2">
                         {dayData.actualHours > 0 && (
-                          <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                          <span className="text-xs font-medium text-gray-600">
                             {dayData.actualHours}h done
                           </span>
                         )}
@@ -407,7 +407,7 @@ export default function StudyPlanner() {
                                 actualHours: !dayData.completed ? dayData.targetHours : 0,
                               })
                             }
-                            className={`gap-1.5 w-full ${dayData.completed ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200 dark:bg-emerald-900 dark:text-emerald-300' : ''}`}
+                            className={`gap-1.5 w-full ${dayData.completed ? 'bg-gray-100 text-gray-700 hover:bg-gray-300' : ''}`}
                           >
                             <Check className="h-3.5 w-3.5" />
                             {dayData.completed ? 'Completed!' : 'Mark as Complete'}

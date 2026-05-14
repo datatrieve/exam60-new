@@ -28,12 +28,12 @@ interface ChecklistState {
 }
 
 const CONFETTI_COLORS = [
-  'bg-emerald-400',
-  'bg-emerald-500',
-  'bg-amber-400',
-  'bg-amber-500',
-  'bg-teal-400',
-  'bg-rose-400',
+  'bg-gray-400',
+  'bg-gray-500',
+  'bg-gray-400',
+  'bg-gray-500',
+  'bg-gray-400',
+  'bg-gray-400',
   'bg-primary',
 ]
 
@@ -178,9 +178,9 @@ export default function ExamChecklist() {
                       <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80">
                         <defs>
                           <linearGradient id="checklist-progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#10b981" />
-                            <stop offset="50%" stopColor="#34d399" />
-                            <stop offset="100%" stopColor="#f59e0b" />
+                            <stop offset="0%" stopColor="#374151" />
+                            <stop offset="50%" stopColor="#6b7280" />
+                            <stop offset="100%" stopColor="#6b7280" />
                           </linearGradient>
                         </defs>
                         <circle
@@ -344,7 +344,7 @@ export default function ExamChecklist() {
                     className="absolute -right-1.5 -top-1.5 h-3 w-3 rounded-full bg-primary"
                     style={{
                       background: isComplete
-                        ? 'linear-gradient(135deg, #10b981, #f59e0b)'
+                        ? 'linear-gradient(135deg, #374151, #6b7280)'
                         : 'var(--primary)',
                     }}
                   />

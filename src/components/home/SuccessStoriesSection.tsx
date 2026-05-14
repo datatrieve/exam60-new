@@ -164,7 +164,7 @@ export default function SuccessStoriesSection() {
   ]
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-primary via-emerald-600 to-primary py-16 sm:py-20">
+    <section className="relative overflow-hidden bg-gradient-to-br from-primary via-gray-600 to-primary py-16 sm:py-20">
       {/* Background decorations */}
       <div className="absolute inset-0">
         <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-white/5" />
