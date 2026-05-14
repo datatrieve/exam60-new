@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useMemo } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -77,10 +77,13 @@ function saveScores(scores: SubjectScore[]) {
 }
 
 export default function PerformanceCalculator() {
-  const [subjects, setSubjects] = useState<SubjectScore[]>(() => {
-    if (typeof window === 'undefined') return DEFAULT_SUBJECTS
-    return loadScores()
-  })
+  const [subjects, setSubjects] = useState<SubjectScore[]>(DEFAULT_SUBJECTS)
+
+  useEffect(() => {
+    // Load from localStorage after hydration to avoid mismatch
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- legitimate mount-only localStorage hydration
+    setSubjects(loadScores())
+  }, [])
   const [customSubject, setCustomSubject] = useState('')
   const showResult = useMemo(() => subjects.some((s) => s.score > 0), [subjects])
 

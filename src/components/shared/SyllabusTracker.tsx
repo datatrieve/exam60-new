@@ -146,10 +146,13 @@ function cycleStatus(current: TopicStatus): TopicStatus {
 }
 
 export default function SyllabusTracker() {
-  const [subjects, setSubjects] = useState<Subject[]>(() => {
-    if (typeof window === 'undefined') return SYLLABUS_DATA
-    return loadData()
-  })
+  const [subjects, setSubjects] = useState<Subject[]>(SYLLABUS_DATA)
+
+  useEffect(() => {
+    // Load from localStorage after hydration to avoid mismatch
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- legitimate mount-only localStorage hydration
+    setSubjects(loadData())
+  }, [])
   const [filterSubject, setFilterSubject] = useState<string | null>(null)
   const [expandedSubject, setExpandedSubject] = useState<string | null>(null)
 

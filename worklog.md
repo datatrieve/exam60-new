@@ -1,4 +1,87 @@
 ---
+## Session: Hydration Fix + Setup Wizard + Admin Hidden (Post Review #5)
+
+### Task ID: post-5-fix
+Agent: Main Orchestrator
+Task: Fix hydration mismatch error, build first-time setup wizard, hide admin from user-facing UI
+
+#### Work Log:
+- Identified hydration mismatch error in StudyReminder.tsx (streak showing 0 on server, 1 on client)
+- Found same pattern across 5 components using `typeof window === 'undefined'` in useState initializers
+- Fixed all 5 components by moving localStorage reads to useEffect (post-hydration pattern)
+- Added eslint-disable-next-line comments for legitimate mount-only localStorage hydration
+- Built first-time setup wizard with 4-step flow (Welcome → Password → Site Config → Done)
+- Added SiteConfig model to Prisma, created setup API routes
+- Modified admin auth to use dynamic password from database instead of hardcoded "admin123"
+- Removed admin panel button from Header (both desktop Shield icon and mobile Admin Panel link)
+- Admin remains accessible via direct URL hash `#admin`
+- Wired SetupWizard into page.tsx before main content
+- Created 15-minute cron job for webDevReview (ID: 149462)
+- Verified zero lint errors
+
+#### Bug Fixes (1 critical fix + 4 preventive fixes):
+1. **Hydration mismatch (StudyReminder.tsx)** — `streak` showed 0 on server, 1 on client because `typeof window` check in useState initializer returned different values on server vs client during hydration. Fixed by initializing with empty defaults and loading from localStorage in useEffect.
+2. **Same pattern in ReferralWidget.tsx** — `generateCode()` used `Math.random()` causing mismatch. Fixed with stable default "MCS-XXXXXX" + useEffect load.
+3. **Same pattern in AchievementBadges.tsx** — Fixed with ACHIEVEMENTS_DEF default + useEffect load.
+4. **Same pattern in SyllabusTracker.tsx** — Fixed with SYLLABUS_DATA default + useEffect load.
+5. **Same pattern in PerformanceCalculator.tsx** — Fixed with DEFAULT_SUBJECTS default + useEffect load.
+
+#### New Features (1 major feature + 3 modifications):
+
+1. **SetupWizard** (`/src/components/shared/SetupWizard.tsx`)
+   - 4-step wizard: Welcome → Set Admin Password → Site Configuration → Complete
+   - Beautiful emerald/teal themed design with framer-motion step transitions
+   - Password field with show/hide toggle, confirm password with match validation
+   - Site name and admin email configuration with inline validation
+   - Progress bar showing step completion (25% per step)
+   - Full-screen overlay (z-9999) with gradient background
+   - Checks GET /api/setup on mount — renders null if setup already complete
+   - POST /api/setup to save configuration
+   - Auto-redirects to home page after successful setup
+   - Tells user admin is accessible via `#admin` URL
+
+2. **SiteConfig API** (`/src/app/api/setup/route.ts`)
+   - GET: Returns `{ setupComplete: boolean }` by checking SiteConfig
+   - POST: Validates password (6+ chars), stores admin_password, site_name, admin_email, setup_complete
+   - Returns 400 if setup already completed
+   - Uses upsert for safe idempotent writes
+
+3. **Admin Auth Dynamic Password** (`/src/app/api/admin/auth/route.ts`)
+   - Replaced hardcoded "admin123" with dynamic lookup from SiteConfig table
+   - Returns 403 "Setup not completed" if no admin_password found in DB
+   - Maintains existing cookie-based session mechanism
+
+4. **Admin Hidden from UI** (`/src/components/layout/Header.tsx`)
+   - Removed Shield icon button from desktop navigation
+   - Removed "Admin Panel" button from mobile navigation sheet
+   - Admin page still accessible via `#admin` hash URL
+   - Cleaned up unused Shield import
+
+#### Files Created:
+- `/src/components/shared/SetupWizard.tsx` (547 lines)
+- `/src/app/api/setup/route.ts` (79 lines)
+
+#### Files Modified:
+- `/prisma/schema.prisma` — Added SiteConfig model (id, key unique, value, updatedAt)
+- `/src/app/api/admin/auth/route.ts` — Dynamic password from DB
+- `/src/components/shared/StudyReminder.tsx` — Hydration fix
+- `/src/components/shared/ReferralWidget.tsx` — Hydration fix
+- `/src/components/shared/AchievementBadges.tsx` — Hydration fix
+- `/src/components/shared/SyllabusTracker.tsx` — Hydration fix
+- `/src/components/shared/PerformanceCalculator.tsx` — Hydration fix + added missing useEffect import
+- `/src/components/layout/Header.tsx` — Removed admin UI buttons
+- `/src/app/page.tsx` — Added SetupWizard import and component
+
+#### Stage Summary:
+- 1 critical hydration bug fixed across 5 components
+- 1 new SetupWizard component with API backend
+- Admin panel hidden from user-facing navigation
+- Prisma schema updated (8 models now)
+- 18 API routes now (added /api/setup)
+- Zero lint errors, zero console errors
+- 15-minute cron job created for ongoing review
+
+---
 ## Cron Review #5 — Final Report
 
 ### Task ID: 5 (Cron Review #5)

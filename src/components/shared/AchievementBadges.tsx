@@ -210,10 +210,13 @@ function getAchievementsWithProgress(): Achievement[] {
 }
 
 export default function AchievementBadges() {
-  const [achievements, setAchievements] = useState<Achievement[]>(() => {
-    if (typeof window === 'undefined') return ACHIEVEMENTS_DEF
-    return getAchievementsWithProgress()
-  })
+  const [achievements, setAchievements] = useState<Achievement[]>(ACHIEVEMENTS_DEF)
+
+  useEffect(() => {
+    // Load from localStorage after hydration to avoid mismatch
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- legitimate mount-only localStorage hydration
+    setAchievements(getAchievementsWithProgress())
+  }, [])
   const [selectedBadge, setSelectedBadge] = useState<Achievement | null>(null)
   const [filterCategory, setFilterCategory] = useState<string | null>(null)
 

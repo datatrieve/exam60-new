@@ -131,14 +131,15 @@ function getMonthCalendar(year: number, month: number): (number | null)[][] {
 const DAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 
 export default function StudyReminder() {
-  const [reminders, setReminders] = useState<Reminder[]>(() => {
-    if (typeof window === 'undefined') return []
-    return loadReminders()
-  })
-  const [studyDays, setStudyDays] = useState<StudyDay[]>(() => {
-    if (typeof window === 'undefined') return []
-    return loadStudyDays()
-  })
+  const [reminders, setReminders] = useState<Reminder[]>([])
+  const [studyDays, setStudyDays] = useState<StudyDay[]>([])
+
+  useEffect(() => {
+    // Load from localStorage after hydration to avoid mismatch
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- legitimate mount-only localStorage hydration
+    setReminders(loadReminders())
+    setStudyDays(loadStudyDays())
+  }, [])
   const [newTime, setNewTime] = useState('09:00')
   const [newLabel, setNewLabel] = useState('')
   const [calMonth, setCalMonth] = useState(new Date().getMonth())

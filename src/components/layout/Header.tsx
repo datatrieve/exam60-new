@@ -1,9 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
-import { GraduationCap, Menu, X, Shield, Sun, Moon, MessageCircle } from 'lucide-react'
+import { GraduationCap, Menu, X, Sun, Moon, MessageCircle } from 'lucide-react'
 import NotificationBell from '@/components/shared/NotificationBell'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
@@ -100,15 +99,7 @@ export default function Header() {
               </motion.button>
             )
           })}
-          <motion.button
-            onClick={() => handleNav('admin')}
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.95 }}
-            className="ml-2 rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            aria-label="Admin Panel"
-          >
-            <Shield className="h-4 w-4" />
-          </motion.button>
+
         </nav>
 
         {/* Desktop CTA */}
@@ -248,20 +239,7 @@ export default function Header() {
                   )
                 })}
                 <div className="my-4 border-t border-border" />
-                <motion.button
-                  onClick={() => handleNav('admin')}
-                  variants={{
-                    hidden: { opacity: 0, x: 20 },
-                    visible: { opacity: 1, x: 0 },
-                  }}
-                  whileTap={{ scale: 0.98 }}
-                  className="rounded-md px-3 py-2.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                >
-                  <span className="flex items-center gap-2">
-                    <Shield className="h-4 w-4" />
-                    Admin Panel
-                  </span>
-                </motion.button>
+
                 <motion.a
                   href="https://wa.me/919876543210?text=Hi%20Mission%20CS!%20I'm%20interested%20in%20your%20test%20series."
                   target="_blank"

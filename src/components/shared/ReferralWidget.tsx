@@ -89,10 +89,17 @@ const MILESTONES = [
 ]
 
 export default function ReferralWidget() {
-  const [referralData, setReferralData] = useState<ReferralData>(() => {
-    if (typeof window === 'undefined') return { code: generateCode(), referralCount: 0, createdAt: new Date().toISOString() }
-    return loadReferralData()
+  const [referralData, setReferralData] = useState<ReferralData>({
+    code: 'MCS-XXXXXX',
+    referralCount: 0,
+    createdAt: new Date().toISOString(),
   })
+
+  useEffect(() => {
+    // Load from localStorage after hydration to avoid mismatch
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- legitimate mount-only localStorage hydration
+    setReferralData(loadReferralData())
+  }, [])
   const [copied, setCopied] = useState(false)
 
   const referralLink = typeof window !== 'undefined'

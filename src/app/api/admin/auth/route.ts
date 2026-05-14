@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-
-const ADMIN_PASSWORD = "admin123";
+import { db } from "@/lib/db";
 
 export async function POST(request: Request) {
   try {
@@ -14,7 +13,19 @@ export async function POST(request: Request) {
       );
     }
 
-    if (password !== ADMIN_PASSWORD) {
+    // Read password from SiteConfig
+    const config = await db.siteConfig.findUnique({
+      where: { key: "admin_password" },
+    });
+
+    if (!config) {
+      return NextResponse.json(
+        { error: "Setup not completed" },
+        { status: 403 }
+      );
+    }
+
+    if (password !== config.value) {
       return NextResponse.json(
         { error: "Invalid password" },
         { status: 401 }

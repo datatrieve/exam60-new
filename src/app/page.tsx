@@ -23,6 +23,7 @@ import KeyboardShortcuts from '@/components/shared/KeyboardShortcuts'
 import StudyStats from '@/components/shared/StudyStats'
 
 // Shared global components
+import SetupWizard from '@/components/shared/SetupWizard'
 import AnnouncementBanner from '@/components/shared/AnnouncementBanner'
 import SocialProofNotification from '@/components/shared/SocialProofNotification'
 import ExamChecklist from '@/components/shared/ExamChecklist'
@@ -210,6 +211,7 @@ export default function Home() {
       >
         Skip to content
       </a>
+      <SetupWizard />
       <AnnouncementBanner />
       <ScrollProgressBar />
       <Header />
